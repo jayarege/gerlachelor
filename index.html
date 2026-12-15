@@ -96,10 +96,12 @@ section { margin-top: 44px; }
 .ros .nm { font-weight: 600; }
 .ros .wk-c { width: 150px; }
 .ros .logos { display: inline-flex; gap: 6px; vertical-align: middle; }
-.ros .logo { width: 32px; height: 32px; object-fit: contain; padding: 3px; border-radius: 50%; background: #F7F3EA; }
-.ros .bio .logos { margin-left: 8px; }
-.ros .bio .logo { width: 24px; height: 24px; padding: 2px; }
+.ros .logo { width: 42px; height: 42px; object-fit: contain; filter: drop-shadow(0 0 1px rgba(242, 235, 221, 0.55)); }
+.ros .bio .logos { margin-right: 6px; }
+.ros .bio .logo { width: 31px; height: 31px; }
+.ros .bio { display: none; align-items: center; }
 .ros .hw-c { width: 90px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ros .sch { width: 116px; }
 .ros .bio { display: none; margin-top: 1px; font-size: 13px; font-weight: 500; color: var(--muted); }
 .ros .nm .no { margin-left: 5px; font-size: 13px; font-weight: 500; color: var(--muted); }
 .ros .why { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
@@ -150,7 +152,7 @@ section { margin-top: 44px; }
   .ros .pic { width: 48px; }
   .ros .wk-c { width: auto; }
   .ros .hw-c { display: none; }
-  .ros .bio { display: block; }
+  .ros .bio { display: flex; }
   .ros .pic img, .ros .pic .ini { width: 40px; height: 40px; }
   .st { font-size: 14px; }
   .weeks { grid-template-columns: minmax(0, 1fr); }
@@ -343,9 +345,9 @@ section { margin-top: 44px; }
           el('thead', null, el('tr', null,
             el('th', { scope: 'col' }, el('span', { class: 'vh' }, 'Photo')),
             el('th', { scope: 'col' }, 'Name'),
+            el('th', { scope: 'col', class: 'hw-c sch' }, 'School'),
             el('th', { scope: 'col', class: 'hw-c' }, 'Ht'),
             el('th', { scope: 'col', class: 'hw-c' }, 'Wt'),
-            el('th', { scope: 'col', class: 'hw-c' }, 'School'),
             cols.map(w => el('th', { scope: 'col', class: 'wk-c' }, w.label)))),
           el('tbody', null, g.list.map((p, i) => {
             const idx = model.people.indexOf(p.person);
@@ -354,11 +356,11 @@ section { margin-top: 44px; }
             return el('tr', { data: { roster: p.person, group: g.key } },
               el('td', { class: 'pic' }, pic(p.person)),
               el('td', { class: 'nm' }, p.person, el('span', { class: 'no' }, String(i + 1)),
-                (b.ht || b.wt || logos.length) && el('span', { class: 'bio' }, [b.ht, b.wt].filter(Boolean).join(', '), logos.length ? el('span', { class: 'logos' }, logos.map(x => x.cloneNode(true))) : null),
+                (b.ht || b.wt || logos.length) && el('span', { class: 'bio' }, logos.length ? el('span', { class: 'logos' }, logos.map(x => x.cloneNode(true))) : null, [b.ht, b.wt].filter(Boolean).join(', ')),
                 p.why && el('span', { class: 'why' }, p.why)),
+              el('td', { class: 'hw-c sch' }, logos.length ? el('span', { class: 'logos' }, logos) : '\u2014'),
               el('td', { class: 'hw-c' }, b.ht || '\u2014'),
               el('td', { class: 'hw-c' }, b.wt || '\u2014'),
-              el('td', { class: 'hw-c' }, logos.length ? el('span', { class: 'logos' }, logos) : '\u2014'),
               cols.map(w => { const c = w.cells[idx]; return el('td', null, el('span', { class: `st ${c.key}` }, c.key === 'event' ? c.label : shortLabel[c.key])); }));
           }))))));
   }
@@ -398,7 +400,7 @@ section { margin-top: 44px; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '4';
+  const BUILD = '5';
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {
     if (busy) return;
