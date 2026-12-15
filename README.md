@@ -43,7 +43,7 @@ If the file has a typo, the page keeps showing the last good version and says so
 - **Add a person:** add the name to `"people"`. They show as "no answer" until they have lines under `"answers"`.
 - **Add a weekend:** copy one `{ "sat": ... }` block inside `"weekends"` and change the date.
 - **Add a note:** fill in `"note"` for that weekend (a holiday, a festival). `"plans"` works the same way.
-- **Rename the page:** change `"title"`.
+- **Rename the page:** change `"title"` in `data.json`. The link preview text lives in the `og:` lines at the top of `index.html`.
 
 ## What is in here
 
@@ -51,3 +51,4 @@ If the file has a typo, the page keeps showing the last good version and says so
 - `data.json`: the people, the weekends, and every answer.
 - `fonts/`: Bricolage Grotesque and Hanken Grotesk, both under the SIL Open Font License 1.1 (license texts are in the folder).
 - `DESIGN.md`: the colors, type and layout rules the page follows.
+- `preview.jpg`: the image that shows when the link is texted. `preview-source/poster.html` draws it (Limelight and Poiret One, SIL Open Font License 1.1).
