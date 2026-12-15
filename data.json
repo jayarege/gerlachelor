@@ -35,66 +35,139 @@
   "Josh": "headshots/josh.webp",
   "Bones": "headshots/bones.webp"
  },
+ "schools": {
+  "sdsu": {
+   "name": "San Diego State",
+   "logo": "logos/sdsu.webp"
+  },
+  "ucla": {
+   "name": "UCLA",
+   "logo": "logos/ucla.webp"
+  },
+  "usc": {
+   "name": "USC",
+   "logo": "logos/usc.webp"
+  },
+  "boise": {
+   "name": "Boise State",
+   "logo": "logos/boise.webp"
+  },
+  "ucsb": {
+   "name": "UCSB",
+   "logo": "logos/ucsb.webp"
+  },
+  "asu": {
+   "name": "Arizona State",
+   "logo": "logos/asu.webp"
+  }
+ },
  "bio": {
   "Chad": {
    "ht": "5'11\"",
-   "wt": 180
+   "wt": 180,
+   "schools": [
+    "sdsu"
+   ]
   },
   "Kyle": {
    "ht": "5'10\"",
-   "wt": 170
+   "wt": 170,
+   "schools": [
+    "sdsu"
+   ]
   },
   "Tiegen": {
    "ht": "5'8\"",
-   "wt": 160
+   "wt": 160,
+   "schools": [
+    "boise"
+   ]
   },
   "Brian": {
    "ht": "6'5\"",
-   "wt": 210
+   "wt": 210,
+   "schools": [
+    "boise"
+   ]
   },
   "Dane": {
    "ht": "6'2\"",
-   "wt": 190
+   "wt": 190,
+   "schools": [
+    "sdsu"
+   ]
   },
   "Josh": {
    "ht": "5'11\"",
-   "wt": 180
+   "wt": 180,
+   "schools": [
+    "asu"
+   ]
   },
   "Patrick": {
    "ht": "6'6\"",
-   "wt": 245
+   "wt": 245,
+   "schools": [
+    "usc"
+   ]
   },
   "Cooper": {
    "ht": "5'8\"",
-   "wt": 155
+   "wt": 155,
+   "schools": [
+    "sdsu"
+   ]
   },
   "Bones": {
    "ht": "5'11\"",
-   "wt": 185
+   "wt": 185,
+   "schools": [
+    "sdsu",
+    "usc"
+   ]
   },
   "Luke": {
    "ht": "6'0\"",
-   "wt": 180
+   "wt": 180,
+   "schools": [
+    "sdsu"
+   ]
   },
   "Scotty": {
    "ht": "6'2\"",
-   "wt": 235
+   "wt": 235,
+   "schools": [
+    "sdsu"
+   ]
   },
   "Danny": {
    "ht": "6'1\"",
-   "wt": 190
+   "wt": 190,
+   "schools": [
+    "ucsb"
+   ]
   },
   "Jonny Newton": {
    "ht": "5'11\"",
-   "wt": 180
+   "wt": 180,
+   "schools": [
+    "sdsu"
+   ]
   },
   "Jagger": {
    "ht": "5'10\"",
-   "wt": 185
+   "wt": 185,
+   "schools": [
+    "sdsu"
+   ]
   },
   "Jack": {
    "ht": "6'4\"",
-   "wt": 200
+   "wt": 200,
+   "schools": [
+    "sdsu",
+    "ucla"
+   ]
   }
  },
  "weekends": [

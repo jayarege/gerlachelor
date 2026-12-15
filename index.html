@@ -95,6 +95,10 @@ section { margin-top: 44px; }
 .ros .pic .ini { display: grid; place-items: center; border: 2px solid var(--sand); background: var(--line); color: var(--sand); font: 800 20px/1 var(--display); }
 .ros .nm { font-weight: 600; }
 .ros .wk-c { width: 150px; }
+.ros .logos { display: inline-flex; gap: 6px; vertical-align: middle; }
+.ros .logo { width: 32px; height: 32px; object-fit: contain; padding: 3px; border-radius: 50%; background: #F7F3EA; }
+.ros .bio .logos { margin-left: 8px; }
+.ros .bio .logo { width: 24px; height: 24px; padding: 2px; }
 .ros .hw-c { width: 90px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ros .bio { display: none; margin-top: 1px; font-size: 13px; font-weight: 500; color: var(--muted); }
 .ros .nm .no { margin-left: 5px; font-size: 13px; font-weight: 500; color: var(--muted); }
@@ -305,9 +309,14 @@ section { margin-top: 44px; }
     }
     const bio = {};
     if (data.bio && typeof data.bio === 'object') {
-      for (const [k, v] of Object.entries(data.bio)) if (known.has(norm(k)) && v && typeof v === 'object') bio[norm(k)] = { ht: norm(v.ht), wt: Number.isFinite(+v.wt) && norm(v.wt) ? `${+v.wt} lbs` : '', school: norm(v.school) };
+      for (const [k, v] of Object.entries(data.bio)) if (known.has(norm(k)) && v && typeof v === 'object') bio[norm(k)] = { ht: norm(v.ht), wt: Number.isFinite(+v.wt) && norm(v.wt) ? `${+v.wt} lbs` : '', schools: Array.isArray(v.schools) ? v.schools.map(norm) : [] };
     }
-    return { title: norm(data.title) || "Jack's Bachelor Party", people, weekends, live, roster, warnings, monthName, photos, bio };
+    const schools = {};
+    if (data.schools && typeof data.schools === 'object') {
+      for (const [k, v] of Object.entries(data.schools)) if (v && /^logos\/[a-z0-9-]+\.(webp|png|svg)$/.test(norm(v.logo))) schools[norm(k)] = { name: norm(v.name) || norm(k), logo: norm(v.logo) };
+    }
+    for (const b of Object.values(bio)) b.schools = b.schools.filter(id => schools[id]);
+    return { title: norm(data.title) || "Jack's Bachelor Party", people, weekends, live, roster, warnings, monthName, photos, bio, schools };
   }
 
   const answerData = (w, c) => ({ sat: w.id, person: c.person, status: c.raw });
@@ -336,17 +345,20 @@ section { margin-top: 44px; }
             el('th', { scope: 'col' }, 'Name'),
             el('th', { scope: 'col', class: 'hw-c' }, 'Ht'),
             el('th', { scope: 'col', class: 'hw-c' }, 'Wt'),
+            el('th', { scope: 'col', class: 'hw-c' }, 'School'),
             cols.map(w => el('th', { scope: 'col', class: 'wk-c' }, w.label)))),
           el('tbody', null, g.list.map((p, i) => {
             const idx = model.people.indexOf(p.person);
-            const b = model.bio[p.person] || {};
+            const b = model.bio[p.person] || { schools: [] };
+            const logos = (b.schools || []).map(id => el('img', { class: 'logo', src: model.schools[id].logo, alt: model.schools[id].name, title: model.schools[id].name, width: 32, height: 32, loading: 'lazy' }));
             return el('tr', { data: { roster: p.person, group: g.key } },
               el('td', { class: 'pic' }, pic(p.person)),
               el('td', { class: 'nm' }, p.person, el('span', { class: 'no' }, String(i + 1)),
-                (b.ht || b.wt) && el('span', { class: 'bio' }, [b.ht, b.wt].filter(Boolean).join(', ')),
+                (b.ht || b.wt || logos.length) && el('span', { class: 'bio' }, [b.ht, b.wt].filter(Boolean).join(', '), logos.length ? el('span', { class: 'logos' }, logos.map(x => x.cloneNode(true))) : null),
                 p.why && el('span', { class: 'why' }, p.why)),
               el('td', { class: 'hw-c' }, b.ht || '\u2014'),
               el('td', { class: 'hw-c' }, b.wt || '\u2014'),
+              el('td', { class: 'hw-c' }, logos.length ? el('span', { class: 'logos' }, logos) : '\u2014'),
               cols.map(w => { const c = w.cells[idx]; return el('td', null, el('span', { class: `st ${c.key}` }, c.key === 'event' ? c.label : shortLabel[c.key])); }));
           }))))));
   }
