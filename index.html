@@ -86,12 +86,17 @@ section { margin-top: 44px; }
 .row-label p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
 .nw { white-space: nowrap; }
 .cnt { margin-left: 10px; font: 600 15px/1 var(--body); color: var(--muted); }
-.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
-.slot { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px; border-radius: 3px; background: var(--surface); }
-.slot .num { font-size: 13px; font-weight: 600; color: var(--muted); text-align: right; }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.slot { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 2px 12px; min-height: 72px; padding: 8px 10px; border-radius: 3px; background: var(--surface); }
+.av { position: relative; width: 56px; height: 56px; grid-row: span 2; align-self: center; }
+.av img, .av .ini { width: 56px; height: 56px; border-radius: 50%; display: block; }
+.av .ini { display: grid; place-items: center; border: 2px solid var(--sand); background: var(--line); color: var(--sand); font: 800 22px/1 var(--display); text-transform: uppercase; }
+.slot .num { position: absolute; left: -4px; bottom: -3px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: var(--canvas); border: 1px solid var(--line); font-size: 12px; font-weight: 700; line-height: 18px; color: var(--ink); text-align: center; }
 .slot .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.slot .why { grid-column: 2 / -1; margin-top: -4px; font-size: 13px; color: var(--muted); }
+.slot .why { grid-column: 1 / -1; margin-top: 6px; font-size: 13px; color: var(--muted); }
 .mini { display: flex; gap: 3px; }
+.slot .name { align-self: end; }
+.slot .mini { grid-column: 2; align-self: start; margin-top: 4px; }
 .mini .sq { width: 10px; height: 10px; }
 
 /* April */
@@ -130,8 +135,8 @@ section { margin-top: 44px; }
 @media (max-width: 599px) {
   .page { padding: 10px 12px 48px; }
   .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .slot { grid-template-columns: 16px minmax(0, 1fr); padding: 8px; }
-  .slot .mini { grid-column: 2; }
+  .slot { grid-template-columns: 48px minmax(0, 1fr); gap: 2px 8px; padding: 8px; }
+  .av, .av img, .av .ini { width: 48px; height: 48px; }
   .weeks { grid-template-columns: minmax(0, 1fr); }
   .sec-head h2 { font-size: 32px; }
 }
@@ -282,7 +287,11 @@ section { margin-top: 44px; }
       const f = weekends[0].sat, l = weekends[weekends.length - 1].sat;
       monthName = f.getMonth() === l.getMonth() ? MONTH[f.getMonth()] : `${MONTH[f.getMonth()]} to ${MONTH[l.getMonth()]}`;
     }
-    return { title: norm(data.title) || "Jack's Bachelor Party", people, weekends, live, roster, warnings, monthName };
+    const photos = {};
+    if (data.photos && typeof data.photos === 'object') {
+      for (const [k, v] of Object.entries(data.photos)) if (known.has(norm(k)) && /^headshots\/[a-z0-9-]+\.(webp|png|jpe?g)$/.test(norm(v))) photos[norm(k)] = norm(v);
+    }
+    return { title: norm(data.title) || "Jack's Bachelor Party", people, weekends, live, roster, warnings, monthName, photos };
   }
 
   const answerData = (w, c) => ({ sat: w.id, person: c.person, status: c.raw });
@@ -303,7 +312,11 @@ section { margin-top: 44px; }
           el('div', { class: 'row-label' }, el('h3', null, r.title, el('span', { class: 'cnt' }, String(r.list.length))), el('p', null, r.sub)),
           el('ol', { class: 'slots' }, r.list.map((p, i) =>
             el('li', { class: 'slot', data: { roster: p.person, group: r.key } },
-              el('span', { class: 'num' }, String(i + 1)),
+              el('span', { class: 'av' },
+                model.photos[p.person]
+                  ? el('img', { src: model.photos[p.person], alt: '', width: 56, height: 56, loading: 'lazy', decoding: 'async' })
+                  : el('span', { class: 'ini', 'aria-hidden': 'true' }, p.person.split(/\s+/).map(w => w[0]).join('').slice(0, 2)),
+                el('span', { class: 'num' }, String(i + 1))),
               el('span', { class: 'name' }, p.person),
               el('span', { class: 'mini', role: 'img', 'aria-label': p.marks.map(m => m.text).join('; ') },
                 p.marks.map(m => el('span', { class: `sq ${m.key}` }))),

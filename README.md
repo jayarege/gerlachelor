@@ -53,3 +53,10 @@ If the file has a typo, the page keeps showing the last good version and says so
 - `fonts/`: Big Shoulders Display and Hanken Grotesk, both under the SIL Open Font License 1.1 (license texts are in the folder).
 - `DESIGN.md`: the colors, type and layout rules the page follows.
 - `poster.jpg` and `preview.jpg`: the header art and the image that shows when the link is texted. `art-source/poster.html` draws both (`python3 art-source/render.py` from that folder re-renders them).
+
+## Headshots
+
+`data.json` has a `photos` list that maps a name to a file in `headshots/`
+(for example `"Chad": "headshots/chad.webp"`). Anyone without a photo gets a
+circle with their initial. To add one, drop a square image into `headshots/`
+and add the name to `photos`.
