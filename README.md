@@ -50,6 +50,6 @@ If the file has a typo, the page keeps showing the last good version and says so
 
 - `index.html`: the page, with its styles and script. No build step.
 - `data.json`: the people, the weekends, and every answer.
-- `fonts/`: Limelight, Poiret One and Hanken Grotesk, all under the SIL Open Font License 1.1 (license texts are in the folder).
+- `fonts/`: Big Shoulders Display and Hanken Grotesk, both under the SIL Open Font License 1.1 (license texts are in the folder).
 - `DESIGN.md`: the colors, type and layout rules the page follows.
-- `preview.jpg`: the image that shows when the link is texted. `preview-source/poster.html` draws it (Limelight and Poiret One, SIL Open Font License 1.1).
+- `poster.jpg` and `preview.jpg`: the header art and the image that shows when the link is texted. `art-source/poster.html` draws both (`python3 art-source/render.py` from that folder re-renders them).

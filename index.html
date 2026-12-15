@@ -16,49 +16,49 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jack's Bachelor Party, Cabo San Lucas, in black and gold Art Deco with the El Arco rock and a setting sun">
+<meta property="og:image:alt" content="Jack's Bachelor Party, Cabo San Lucas: a beer with a lime and a golf flag on a green above the ocean, sun setting by El Arco">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jack's Bachelor Party">
 <meta name="twitter:image" content="https://jayarege.github.io/bachelor-party/preview.jpg">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0D0F13">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%230D0F13'/%3E%3Cpath d='M3 12 A5 5 0 0 1 13 12 Z' fill='%23D4AF5A'/%3E%3Crect x='2' y='12.5' width='12' height='1' fill='%23D4AF5A'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/limelight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0F1E28">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23EFE0C4'/%3E%3Crect y='10' width='16' height='6' fill='%231D4B5B'/%3E%3Crect x='6' y='2' width='1' height='8' fill='%2313293A'/%3E%3Cpath d='M7 2 L12 3.6 L7 5.2 Z' fill='%23E8733A'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face { font-family: "Limelight"; src: url("fonts/limelight-latin-400-normal.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Poiret One"; src: url("fonts/poiret-one-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Big Shoulders Display"; src: url("fonts/big-shoulders-display-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
 @font-face { font-family: "Hanken Grotesk"; src: url("fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 /* Tokens. DESIGN.md says what each is for. */
 :root {
   color-scheme: dark;
-  --canvas: #0D0F13;
-  --surface: #15181E;
-  --ink: #F1E9D8;
-  --muted: #A9A08C;
-  --line: #2E2B24;
-  --gold: #D4AF5A;
+  --canvas: #0F1E28;
+  --surface: #172B39;
+  --ink: #F2EBDD;
+  --muted: #A6B2B7;
+  --line: #24394A;
+  --sand: #EFE0C4;
+  --sun: #E8733A;
 
   --open-bg: #173A23;  --open-ink: #A9E6BC;  --open-solid: #3FB56C;
   --soft-bg: #43380F;  --soft-ink: #F0D58A;  --soft-solid: #D9B23E;
   --firm-bg: #4E1D1A;  --firm-ink: #F2B3AC;  --firm-solid: #E05B4E;
-  --none-solid: #3A3C42;
+  --none-solid: #3A4C58;
 
-  --display: "Limelight", "Didot", Georgia, serif;
+  --display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif;
   --body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: #3A372F var(--canvas); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: #2E4657 var(--canvas); }
 body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 16px/1.5 var(--body); font-variant-numeric: tabular-nums; }
-::selection { background: rgba(212, 175, 90, 0.35); color: var(--ink); }
+::selection { background: rgba(232, 115, 58, 0.4); color: var(--ink); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .page { max-width: 1180px; margin: 0 auto; padding: 16px 16px 56px; }
 
 /* Poster */
-.poster { display: block; width: 100%; height: auto; }
+.poster { display: block; width: 100%; height: auto; border-radius: 3px; }
 
 /* Status line + legend */
 .meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 24px; margin: 18px 4px 0; font-size: 14px; color: var(--muted); }
@@ -74,15 +74,15 @@ body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 16px/1
 /* Section heads: deco rule running out from the title */
 section { margin-top: 44px; }
 .sec-head { display: flex; align-items: center; gap: 16px; margin: 0 4px 6px; }
-.sec-head h2 { margin: 0; font: 400 30px/1.05 var(--display); color: var(--gold); letter-spacing: 0.01em; white-space: nowrap; }
-.sec-head::after { content: ""; flex: 1; height: 0; border-top: 1px solid var(--gold); opacity: 0.55; box-shadow: 0 3px 0 -2px rgba(212, 175, 90, 0.35); }
+.sec-head h2 { margin: 0; font: 800 38px/1 var(--display); color: var(--sand); text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; }
+.sec-head::after { content: ""; flex: 1; height: 2px; background: var(--line); }
 .sec-sub { margin: 0 4px 18px; font-size: 15px; color: var(--muted); }
 
 /* Depth chart */
 .chart { margin: 0; padding: 0; list-style: none; }
 .row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px 20px; padding: 16px 4px; border-top: 1px solid var(--line); }
 .row:last-child { border-bottom: 1px solid var(--line); }
-.row-label h3 { margin: 0; font: 400 22px/1.1 var(--display); }
+.row-label h3 { margin: 0; font: 800 27px/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
 .row-label p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
 .nw { white-space: nowrap; }
 .cnt { margin-left: 10px; font: 600 15px/1 var(--body); color: var(--muted); }
@@ -97,12 +97,12 @@ section { margin-top: 44px; }
 /* April */
 .weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
 .wk { padding: 16px 4px 4px; border-top: 1px solid var(--line); }
-.wk h3 { margin: 0; font: 400 28px/1.05 var(--display); }
+.wk h3 { margin: 0; font: 800 34px/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
 .wk .days { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
 .tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 3px; background: var(--soft-bg); color: var(--soft-ink); font-size: 13px; font-weight: 600; }
 .tally { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
-.tally b { font: 400 30px/1 var(--display); color: var(--ink); margin-right: 4px; }
-.lead { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--gold); }
+.tally b { font: 800 38px/1 var(--display); color: var(--ink); margin-right: 5px; }
+.lead { display: inline-block; margin: 0 0 0 10px; vertical-align: 3px; padding: 1px 7px; border-radius: 3px; background: var(--sun); color: #1A1008; font-size: 13px; font-weight: 700; }
 .strip { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; height: 7px; margin: 12px 0 14px; }
 .strip i { border-radius: 1px; background: var(--none-solid); }
 .strip i.open { background: var(--open-solid); }
@@ -133,7 +133,7 @@ section { margin-top: 44px; }
   .slot { grid-template-columns: 16px minmax(0, 1fr); padding: 8px; }
   .slot .mini { grid-column: 2; }
   .weeks { grid-template-columns: minmax(0, 1fr); }
-  .sec-head h2 { font-size: 26px; }
+  .sec-head h2 { font-size: 32px; }
 }
 </style>
 </head>
@@ -141,47 +141,7 @@ section { margin-top: 44px; }
 <div class="page">
   <header>
     <h1 class="vh" id="title">Jack's Bachelor Party, Cabo San Lucas</h1>
-    <svg class="poster" viewBox="0 0 1200 630" role="img" aria-labelledby="poster-t" xmlns="http://www.w3.org/2000/svg">
-      <title id="poster-t">Jack's Bachelor Party, Cabo San Lucas: an Art Deco poster of the El Arco rock and a setting sun</title>
-      <defs>
-        <radialGradient id="pg-glow" cx="560" cy="470" r="560" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#2A2418"/><stop offset="0.55" stop-color="#13130F"/><stop offset="1" stop-color="#0D0F13"/>
-        </radialGradient>
-        <linearGradient id="pg-gold" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#F1D89A"/><stop offset="0.5" stop-color="#D4AF5A"/><stop offset="1" stop-color="#A8853A"/>
-        </linearGradient>
-        <clipPath id="pg-sky"><rect x="34" y="34" width="1132" height="436"/></clipPath>
-        <clipPath id="pg-sea"><rect x="34" y="470" width="1132" height="126"/></clipPath>
-        <clipPath id="pg-sun"><circle cx="560" cy="470" r="128"/></clipPath>
-      </defs>
-      <rect width="1200" height="630" fill="url(#pg-glow)"/>
-      <g clip-path="url(#pg-sky)" fill="#D4AF5A" opacity="0.075" id="pg-rays"></g>
-      <g clip-path="url(#pg-sun)" fill="url(#pg-gold)" id="pg-sunbands"></g>
-      <g clip-path="url(#pg-sea)" stroke="#D4AF5A" stroke-linecap="round" id="pg-water"></g>
-      <path fill="#0D0F13" stroke="url(#pg-gold)" stroke-width="2.5" stroke-linejoin="round" fill-rule="evenodd"
-        d="M640 470 L652 438 L660 392 L668 352 L678 318 L690 290 L700 268 L708 282 L716 300 L724 288 L734 304 L746 336 L768 352 L792 334 L812 316 L836 326 L860 300 L884 308 L910 278 L936 288 L962 262 L990 276 L1020 254 L1052 268 L1086 248 L1120 262 L1166 246 L1166 470 Z
-           M676 470 C 678 430, 694 402, 708 402 C 722 402, 734 430, 738 470 Z"/>
-      <path stroke="#D4AF5A" stroke-width="1.2" opacity="0.45" fill="none"
-        d="M760 360 L772 470 M812 330 L822 470 M862 316 L870 470 M912 296 L918 470 M966 280 L970 470 M1024 272 L1026 470 M1090 266 L1090 470"/>
-      <path fill="#0D0F13" stroke="url(#pg-gold)" stroke-width="2.2" stroke-linejoin="round"
-        d="M150 470 L160 444 L170 430 L182 438 L190 452 L198 470 Z M206 470 L212 458 L222 452 L230 462 L234 470 Z"/>
-      <line x1="34" y1="470" x2="1166" y2="470" stroke="url(#pg-gold)" stroke-width="2"/>
-      <g fill="none" stroke="url(#pg-gold)">
-        <rect x="20" y="20" width="1160" height="590" stroke-width="2.5"/>
-        <rect x="32" y="32" width="1136" height="566" stroke-width="1"/>
-      </g>
-      <g fill="url(#pg-gold)" id="pg-corners"></g>
-      <g text-anchor="middle" fill="url(#pg-gold)">
-        <text x="600" y="108" font-family="Poiret One, serif" font-size="40" letter-spacing="16">JACK'S</text>
-        <text x="600" y="206" font-family="Limelight, serif" font-size="92" letter-spacing="6">BACHELOR PARTY</text>
-        <text x="600" y="262" font-family="Poiret One, serif" font-size="27" letter-spacing="10">CABO SAN LUCAS</text>
-      </g>
-      <g stroke="url(#pg-gold)" stroke-width="1.5">
-        <line x1="300" y1="98" x2="470" y2="98"/><line x1="730" y1="98" x2="900" y2="98"/>
-        <line x1="250" y1="253" x2="372" y2="253"/><line x1="828" y1="253" x2="950" y2="253"/>
-      </g>
-      <path fill="url(#pg-gold)" d="M482 98 l7 -7 l7 7 l-7 7 z M704 98 l7 -7 l7 7 l-7 7 z M378 253 l6 -6 l6 6 l-6 6 z M810 253 l6 -6 l6 6 l-6 6 z"/>
-    </svg>
+    <img class="poster" src="poster.jpg" width="1200" height="630" alt="Jack's Bachelor Party, Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
 
     <div class="meta">
       <p class="stamp" id="updated" aria-live="polite" style="margin:0">Loading the latest answers</p>
@@ -210,35 +170,6 @@ section { margin-top: 44px; }
 <script>
 (() => {
   'use strict';
-
-  /* ---------- Poster art (drawn once) ---------- */
-  (() => {
-    const NS = 'http://www.w3.org/2000/svg';
-    const mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
-    const cx = 560, cy = 470, R = 1400;
-    const rays = document.getElementById('pg-rays');
-    for (let i = 0; i < 36; i += 2) {
-      const a0 = Math.PI + i * Math.PI / 36, a1 = Math.PI + (i + 1) * Math.PI / 36;
-      rays.append(mk('path', { d: `M${cx} ${cy} L${cx + R * Math.cos(a0)} ${cy + R * Math.sin(a0)} L${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)} Z` }));
-    }
-    const sb = document.getElementById('pg-sunbands');
-    for (let y = 342, gap = 2, band = 26; y < 470; y += band + gap, band = Math.max(5, band * 0.72), gap += 2.2) {
-      sb.append(mk('rect', { x: 420, y, width: 280, height: band }));
-    }
-    const w = document.getElementById('pg-water');
-    for (let wy = 480, sp = 7, i = 0; wy < 600; wy += sp, sp += 2.6, i++) {
-      const op = Math.max(0.18, 0.85 - i * 0.07), half = Math.max(18, 120 - i * 10);
-      w.append(mk('line', { x1: cx - half, y1: wy, x2: cx + half, y2: wy, 'stroke-width': 2.4, opacity: Math.min(1, op + 0.15) }));
-      w.append(mk('line', { x1: 60, y1: wy, x2: cx - half - 26, y2: wy, 'stroke-width': 1, opacity: op * 0.55 }));
-      w.append(mk('line', { x1: cx + half + 26, y1: wy, x2: 1140, y2: wy, 'stroke-width': 1, opacity: op * 0.55 }));
-    }
-    const c = document.getElementById('pg-corners');
-    for (const [x, y, sx, sy] of [[32, 32, 1, 1], [1168, 32, -1, 1], [32, 598, 1, -1], [1168, 598, -1, -1]]) {
-      for (const [dx, dy, ww, hh] of [[0, 0, 46, 4], [0, 0, 4, 46], [10, 10, 26, 3], [10, 10, 3, 26], [18, 18, 8, 8]]) {
-        c.append(mk('rect', { x: sx > 0 ? x + dx : x - dx - ww, y: sy > 0 ? y + dy : y - dy - hh, width: ww, height: hh }));
-      }
-    }
-  })();
 
   /* ---------- Answers ---------- */
   const DATA_URL = 'data.json';
