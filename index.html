@@ -86,18 +86,24 @@ section { margin-top: 44px; }
 .row-label p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
 .nw { white-space: nowrap; }
 .cnt { margin-left: 10px; font: 600 15px/1 var(--body); color: var(--muted); }
-.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
-.slot { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 2px 12px; min-height: 72px; padding: 8px 10px; border-radius: 3px; background: var(--surface); }
-.av { position: relative; width: 56px; height: 56px; grid-row: span 2; align-self: center; }
-.av img, .av .ini { width: 56px; height: 56px; border-radius: 50%; display: block; }
-.av .ini { display: grid; place-items: center; border: 2px solid var(--sand); background: var(--line); color: var(--sand); font: 800 22px/1 var(--display); text-transform: uppercase; }
-.slot .num { position: absolute; left: -4px; bottom: -3px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: var(--canvas); border: 1px solid var(--line); font-size: 12px; font-weight: 700; line-height: 18px; color: var(--ink); text-align: center; }
-.slot .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.slot .why { grid-column: 1 / -1; margin-top: 6px; font-size: 13px; color: var(--muted); }
-.mini { display: flex; gap: 3px; }
-.slot .name { align-self: end; }
-.slot .mini { grid-column: 2; align-self: start; margin-top: 4px; }
-.mini .sq { width: 10px; height: 10px; }
+.ros { width: 100%; border-collapse: collapse; margin: 0; }
+.ros th { padding: 10px 8px; text-align: left; font: 700 13px/1.2 var(--body); text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); border-bottom: 1px solid var(--line); white-space: nowrap; }
+.ros td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.ros tbody tr:nth-child(even) td { background: rgba(242, 235, 221, 0.03); }
+.ros .pic { width: 64px; padding-right: 4px; }
+.ros .pic img, .ros .pic .ini { width: 48px; height: 48px; border-radius: 50%; display: block; }
+.ros .pic .ini { display: grid; place-items: center; border: 2px solid var(--sand); background: var(--line); color: var(--sand); font: 800 20px/1 var(--display); }
+.ros .nm { font-weight: 600; }
+.ros .wk-c { width: 170px; }
+.ros .nm .no { margin-left: 5px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.ros .why { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.st { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 15px; }
+.st::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--none-solid); flex: none; }
+.st.open::before { background: var(--open-solid); } .st.soft::before, .st.event::before { background: var(--soft-solid); } .st.firm::before { background: var(--firm-solid); }
+.st.none { color: var(--muted); }
+.ros-grp { margin: 26px 0 0; }
+.ros-grp h3 { margin: 0 0 2px; font: 800 27px/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
+.ros-grp > p { margin: 0 0 4px; font-size: 14px; color: var(--muted); }
 
 /* April */
 .weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
@@ -134,9 +140,11 @@ section { margin-top: 44px; }
 }
 @media (max-width: 599px) {
   .page { padding: 10px 12px 48px; }
-  .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .slot { grid-template-columns: 48px minmax(0, 1fr); gap: 2px 8px; padding: 8px; }
-  .av, .av img, .av .ini { width: 48px; height: 48px; }
+  .ros th, .ros td { padding: 8px 5px; }
+  .ros .pic { width: 48px; }
+  .ros .wk-c { width: auto; }
+  .ros .pic img, .ros .pic .ini { width: 40px; height: 40px; }
+  .st { font-size: 14px; }
   .weeks { grid-template-columns: minmax(0, 1fr); }
   .sec-head h2 { font-size: 32px; }
 }
@@ -298,29 +306,34 @@ section { margin-top: 44px; }
 
   function renderChart(model) {
     const { roster, live } = model;
-    const dates = live.flatMap((w, i) => [i ? ' and ' : null, el('span', { class: 'nw' }, w.label)]);
-    const rows = [
-      { key: 'start', title: 'Starters', sub: live.length ? ['Open for ', live.length === 2 ? 'both ' : null, ...dates] : 'Open for every weekend', list: roster.start },
+    const cols = live.length ? live : model.weekends;
+    const shortLabel = { open: 'Open', soft: 'Soft no', firm: 'Firm no', none: 'No answer' };
+    const groups = [
+      { key: 'start', title: 'Starters', sub: cols.length === 2 ? `Open both weekends: ${cols[0].label} and ${cols[1].label}` : 'Open every weekend', list: roster.start },
       { key: 'quest', title: 'Questionable', sub: 'Answered, but not open for all of them', list: roster.quest },
       { key: 'none', title: 'No word yet', sub: 'Hasn\'t answered for these weekends', list: roster.none },
-    ].filter(r => r.list.length);
+    ].filter(g => g.list.length);
+    const pic = person => model.photos[person]
+      ? el('img', { src: model.photos[person], alt: '', width: 48, height: 48, loading: 'lazy', decoding: 'async' })
+      : el('span', { class: 'ini', 'aria-hidden': 'true' }, person.split(/\s+/).map(w => w[0]).join('').slice(0, 2));
     return el('section', { 'aria-labelledby': 'chart-h' },
       el('div', { class: 'sec-head' }, el('h2', { id: 'chart-h' }, 'Depth chart')),
-      el('p', { class: 'sec-sub' }, `${model.roster.start.length} of ${model.people.length} are in for every open weekend${model.monthName ? ` in ${model.monthName}` : ''}. The four squares are each weekend, in order.`),
-      el('ul', { class: 'chart' }, rows.map(r =>
-        el('li', { class: 'row', data: { group: r.key } },
-          el('div', { class: 'row-label' }, el('h3', null, r.title, el('span', { class: 'cnt' }, String(r.list.length))), el('p', null, r.sub)),
-          el('ol', { class: 'slots' }, r.list.map((p, i) =>
-            el('li', { class: 'slot', data: { roster: p.person, group: r.key } },
-              el('span', { class: 'av' },
-                model.photos[p.person]
-                  ? el('img', { src: model.photos[p.person], alt: '', width: 56, height: 56, loading: 'lazy', decoding: 'async' })
-                  : el('span', { class: 'ini', 'aria-hidden': 'true' }, p.person.split(/\s+/).map(w => w[0]).join('').slice(0, 2)),
-                el('span', { class: 'num' }, String(i + 1))),
-              el('span', { class: 'name' }, p.person),
-              el('span', { class: 'mini', role: 'img', 'aria-label': p.marks.map(m => m.text).join('; ') },
-                p.marks.map(m => el('span', { class: `sq ${m.key}` }))),
-              p.why && el('span', { class: 'why' }, p.why))))))));
+      el('p', { class: 'sec-sub' }, `${roster.start.length} of ${model.people.length} are in for every open weekend${model.monthName ? ` in ${model.monthName}` : ''}.`),
+      groups.map(g => el('div', { class: 'ros-grp', data: { group: g.key } },
+        el('h3', null, g.title, el('span', { class: 'cnt' }, String(g.list.length))),
+        el('p', null, g.sub),
+        el('table', { class: 'ros' },
+          el('thead', null, el('tr', null,
+            el('th', { scope: 'col' }, el('span', { class: 'vh' }, 'Photo')),
+            el('th', { scope: 'col' }, 'Name'),
+            cols.map(w => el('th', { scope: 'col', class: 'wk-c' }, w.label)))),
+          el('tbody', null, g.list.map((p, i) => {
+            const idx = model.people.indexOf(p.person);
+            return el('tr', { data: { roster: p.person, group: g.key } },
+              el('td', { class: 'pic' }, pic(p.person)),
+              el('td', { class: 'nm' }, p.person, el('span', { class: 'no' }, String(i + 1)), p.why && el('span', { class: 'why' }, p.why)),
+              cols.map(w => { const c = w.cells[idx]; return el('td', null, el('span', { class: `st ${c.key}` }, c.key === 'event' ? c.label : shortLabel[c.key])); }));
+          }))))));
   }
 
   function renderWeeks(model) {
