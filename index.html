@@ -398,6 +398,7 @@ section { margin-top: 44px; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
+  const BUILD = '4';
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {
     if (busy) return;
@@ -407,13 +408,19 @@ section { margin-top: 44px; }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const text = await res.text();
       if (text === lastText) return;
-      let model;
-      try { model = buildModel(JSON.parse(text)); }
+      let model, raw;
+      try { raw = JSON.parse(text); model = buildModel(raw); }
       catch (problem) {
         console.warn('data.json could not be read:', problem);
         showNotice([hasShown
           ? 'The newest update has a typo in it, so this page is still showing the last good version.'
           : 'The answers file has a typo in it right now. Check back in a few minutes.']);
+        return;
+      }
+      // A newer page layout is out: load it, skipping any cached copy of this page.
+      const want = String(raw.build || '');
+      if (want && want !== BUILD && new URLSearchParams(location.search).get('v') !== want) {
+        location.replace(`${location.pathname}?v=${encodeURIComponent(want)}${location.hash}`);
         return;
       }
       document.title = model.title;

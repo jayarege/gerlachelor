@@ -60,3 +60,9 @@ If the file has a typo, the page keeps showing the last good version and says so
 (for example `"Chad": "headshots/chad.webp"`). Anyone without a photo gets a
 circle with their initial. To add one, drop a square image into `headshots/`
 and add the name to `photos`.
+
+## Layout changes
+
+When `index.html` changes, bump `BUILD` in it and `build` in `data.json` to the
+same new value. Open pages see the new `build` on their next refresh and reload
+themselves with a `?v=` link, so nobody gets stuck on a cached old layout.
