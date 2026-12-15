@@ -66,3 +66,11 @@ and add the name to `photos`.
 When `index.html` changes, bump `BUILD` in it and `build` in `data.json` to the
 same new value. Open pages see the new `build` on their next refresh and reload
 themselves with a `?v=` link, so nobody gets stuck on a cached old layout.
+
+## Handicaps
+
+Handicaps are not in `data.json`. Anyone on the page can pick their own (0 to 25),
+and it saves to the `bp_handicaps` table in the Sceen Supabase project. The page's
+public key can only read that table and change the `handicap` column of its 15 rows;
+it can't add, delete or rename anyone. Adding a new guy to the roster means adding
+his name to that table's name check and inserting his row.

@@ -103,6 +103,12 @@ section { margin-top: 44px; }
 .ros .hw-c { width: 90px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ros .sch { width: 116px; }
 .ros .job { width: 170px; }
+.ros .hc { width: 84px; }
+.hsel { min-height: 36px; padding: 0 26px 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A6B2B7' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 9px center; color: var(--ink); font: 600 16px/1 var(--body); font-variant-numeric: tabular-nums; appearance: none; -webkit-appearance: none; cursor: pointer; }
+.hsel:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.hsel:disabled { opacity: 0.6; }
+.ros .hcm { display: none; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--muted); align-items: center; gap: 6px; }
+.ros .hcm .hsel { min-height: 32px; font-size: 16px; }
 .ros .jobm { display: none; font-size: 13px; font-weight: 600; color: var(--sand); }
 .ros .bio { display: none; margin-top: 1px; font-size: 13px; font-weight: 500; color: var(--muted); }
 .ros .nm .no { margin-left: 5px; font-size: 13px; font-weight: 500; color: var(--muted); }
@@ -145,6 +151,9 @@ section { margin-top: 44px; }
 .sk.h { width: 200px; height: 26px; margin-top: 44px; }
 
 @media (max-width: 899px) {
+  .ros .job { display: none; }
+  .ros .jobm { display: block; margin-top: 1px; }
+  .ros .wk-c { width: auto; }
   .row { grid-template-columns: minmax(0, 1fr); }
   .weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -156,6 +165,7 @@ section { margin-top: 44px; }
   .ros .hw-c { display: none; }
   .ros .bio { display: flex; }
   .ros .jobm { display: block; margin-top: 1px; }
+  .ros .hcm { display: flex; }
   .ros .pic img, .ros .pic .ini { width: 40px; height: 40px; }
   .st { font-size: 14px; }
   .weeks { grid-template-columns: minmax(0, 1fr); }
@@ -326,6 +336,53 @@ section { margin-top: 44px; }
 
   const answerData = (w, c) => ({ sat: w.id, person: c.person, status: c.raw });
 
+  // Handicaps live in a small online table so anyone on the page can set their own (0 to 25).
+  const HCP_URL = 'https://hzzazclrpmyeastrleav.supabase.co/rest/v1/bp_handicaps';
+  const HCP_KEY = 'sb_publishable_Yhx72kkGngP0LbCKqDXyRw_n8pDwUFE';
+  let hcp = {}, hcpText = null;
+  const fmtH = v => (v == null || v === '' ? '' : String(+v));
+  function hcpSelect(person) {
+    const cur = fmtH(hcp[person]);
+    const vals = Array.from({ length: 26 }, (_, i) => String(i));
+    if (cur && !vals.includes(cur)) vals.push(cur);
+    return el('select', { class: 'hsel', 'aria-label': `${person}'s handicap`, data: { person } },
+      el('option', { value: '', selected: !cur }, 'Add'),
+      vals.map(v => el('option', { value: v, selected: v === cur }, v)));
+  }
+  async function loadHcp() {
+    try {
+      const r = await fetch(`${HCP_URL}?select=name,handicap`, { headers: { apikey: HCP_KEY }, cache: 'no-store' });
+      if (!r.ok) return false;
+      const t = await r.text();
+      if (t === hcpText) return false;
+      const rows = JSON.parse(t);
+      if (!Array.isArray(rows)) return false;
+      hcpText = t; hcp = Object.fromEntries(rows.map(x => [norm(x.name), x.handicap]));
+      return true;
+    } catch (e) { return false; }
+  }
+  async function saveHcp(sel) {
+    const person = sel.dataset.person, before = fmtH(hcp[person]), v = sel.value;
+    document.querySelectorAll('select.hsel').forEach(s => { if (s.dataset.person === person) { s.value = v; s.disabled = true; } });
+    try {
+      const r = await fetch(`${HCP_URL}?name=eq.${encodeURIComponent(person)}`, {
+        method: 'PATCH', headers: { apikey: HCP_KEY, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+        body: JSON.stringify({ handicap: v === '' ? null : +v }),
+      });
+      const rows = r.ok ? await r.json() : [];
+      if (!rows.length) throw new Error(`HTTP ${r.status}`);
+      hcp[person] = rows[0].handicap; hcpText = null;
+      showNotice([]);
+    } catch (e) {
+      console.warn('Handicap not saved:', e);
+      document.querySelectorAll('select.hsel').forEach(s => { if (s.dataset.person === person) s.value = before; });
+      showNotice([`${person}'s handicap didn't save. Check your connection and try again.`]);
+    } finally {
+      document.querySelectorAll('select.hsel').forEach(s => { if (s.dataset.person === person) s.disabled = false; });
+    }
+  }
+  document.addEventListener('change', e => { if (e.target.matches && e.target.matches('select.hsel')) saveHcp(e.target); });
+
   function renderChart(model) {
     const { roster, live } = model;
     const cols = live.length ? live : model.weekends;
@@ -352,6 +409,7 @@ section { margin-top: 44px; }
             el('th', { scope: 'col', class: 'hw-c sch' }, 'School'),
             el('th', { scope: 'col', class: 'hw-c' }, 'Ht'),
             el('th', { scope: 'col', class: 'hw-c' }, 'Wt'),
+            el('th', { scope: 'col', class: 'hw-c hc' }, 'Hcp'),
             cols.map(w => el('th', { scope: 'col', class: 'wk-c' }, w.label)))),
           el('tbody', null, g.list.map((p, i) => {
             const idx = model.people.indexOf(p.person);
@@ -362,11 +420,13 @@ section { margin-top: 44px; }
               el('td', { class: 'nm' }, p.person, el('span', { class: 'no' }, String(i + 1)),
                 b.job && el('span', { class: 'jobm' }, b.job),
                 (b.ht || b.wt || logos.length) && el('span', { class: 'bio' }, logos.length ? el('span', { class: 'logos' }, logos.map(x => x.cloneNode(true))) : null, [b.ht, b.wt].filter(Boolean).join(', ')),
+                el('label', { class: 'hcm' }, 'Hcp ', hcpSelect(p.person)),
                 p.why && el('span', { class: 'why' }, p.why)),
               el('td', { class: 'hw-c job' }, b.job || '\u2014'),
               el('td', { class: 'hw-c sch' }, logos.length ? el('span', { class: 'logos' }, logos) : '\u2014'),
               el('td', { class: 'hw-c' }, b.ht || '\u2014'),
               el('td', { class: 'hw-c' }, b.wt || '\u2014'),
+              el('td', { class: 'hw-c hc' }, hcpSelect(p.person)),
               cols.map(w => { const c = w.cells[idx]; return el('td', null, el('span', { class: `st ${c.key}` }, c.key === 'event' ? c.label : shortLabel[c.key])); }));
           }))))));
   }
@@ -406,7 +466,8 @@ section { margin-top: 44px; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '6';
+  const BUILD = '7';
+  let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {
     if (busy) return;
@@ -415,7 +476,12 @@ section { margin-top: 44px; }
       const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const text = await res.text();
-      if (text === lastText) return;
+      const hcpChanged = await loadHcp();
+      const editing = document.activeElement && document.activeElement.matches && document.activeElement.matches('select.hsel');
+      if (text === lastText) {
+        if (hcpChanged && lastModel && !editing) $('board').replaceChildren(renderChart(lastModel), renderWeeks(lastModel));
+        return;
+      }
       let model, raw;
       try { raw = JSON.parse(text); model = buildModel(raw); }
       catch (problem) {
@@ -435,7 +501,7 @@ section { margin-top: 44px; }
       $('board').replaceChildren(renderChart(model), renderWeeks(model));
       showStamp(res.headers.get('last-modified'));
       showNotice(model.warnings);
-      lastText = text; hasShown = true;
+      lastText = text; lastModel = model; hasShown = true;
       document.body.dataset.ready = '1';
     } catch (problem) {
       console.warn('Could not check for new answers:', problem);
