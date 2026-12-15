@@ -1,0 +1,168 @@
+{
+  "title": "Bachelor party weekends",
+  "people": [
+    "Chad",
+    "Kyle",
+    "Tiegen",
+    "Brian",
+    "Dane",
+    "Josh",
+    "Patrick",
+    "Cooper",
+    "Bones",
+    "Luke",
+    "Scotty",
+    "Danny",
+    "Jonny Newton",
+    "Jagger",
+    "Jack R"
+  ],
+  "weekends": [
+    {
+      "sat": "2027-04-03",
+      "note": "",
+      "plans": "",
+      "answers": {
+        "Chad": "Open",
+        "Kyle": "Open",
+        "Tiegen": "Open",
+        "Brian": "Open",
+        "Dane": "Open",
+        "Josh": "Open",
+        "Cooper": "Open",
+        "Bones": "Open",
+        "Luke": "Open",
+        "Scotty": "Open",
+        "Danny": "Open"
+      }
+    },
+    {
+      "sat": "2027-04-10",
+      "note": "Coachella",
+      "plans": "",
+      "answers": {
+        "Chad": "Coachella",
+        "Kyle": "Coachella",
+        "Tiegen": "Coachella",
+        "Brian": "Coachella",
+        "Dane": "Coachella",
+        "Josh": "Coachella",
+        "Patrick": "Coachella",
+        "Cooper": "Coachella",
+        "Bones": "Coachella",
+        "Luke": "Coachella",
+        "Scotty": "Coachella",
+        "Danny": "Coachella",
+        "Jonny Newton": "Coachella",
+        "Jagger": "Coachella",
+        "Jack R": "Coachella"
+      }
+    },
+    {
+      "sat": "2027-04-17",
+      "note": "Coachella weekend 2 (Fri 4/16 to Sun 4/18)",
+      "plans": "",
+      "answers": {
+        "Chad": "Open",
+        "Kyle": "Open",
+        "Tiegen": "Open",
+        "Brian": "Open",
+        "Dane": "Open",
+        "Josh": "Open",
+        "Cooper": "Open",
+        "Bones": "Open",
+        "Luke": "Open",
+        "Scotty": "Open",
+        "Danny": "Open"
+      }
+    },
+    {
+      "sat": "2027-04-24",
+      "note": "Stagecoach",
+      "plans": "",
+      "answers": {
+        "Chad": "Stagecoach",
+        "Kyle": "Stagecoach",
+        "Tiegen": "Stagecoach",
+        "Brian": "Stagecoach",
+        "Dane": "Stagecoach",
+        "Josh": "Stagecoach",
+        "Patrick": "Stagecoach",
+        "Cooper": "Stagecoach",
+        "Bones": "Stagecoach",
+        "Luke": "Stagecoach",
+        "Scotty": "Stagecoach",
+        "Danny": "Stagecoach",
+        "Jonny Newton": "Stagecoach",
+        "Jagger": "Stagecoach",
+        "Jack R": "Stagecoach"
+      }
+    },
+    {
+      "sat": "2027-05-01",
+      "note": "",
+      "plans": "",
+      "answers": {
+        "Chad": "Firm no",
+        "Kyle": "Open",
+        "Tiegen": "Firm no",
+        "Brian": "Open"
+      }
+    },
+    {
+      "sat": "2027-05-08",
+      "note": "Sun 5/9: Mother's Day",
+      "plans": "",
+      "answers": {
+        "Chad": "Open",
+        "Kyle": "Open",
+        "Tiegen": "Firm no",
+        "Brian": "Open"
+      }
+    },
+    {
+      "sat": "2027-05-15",
+      "note": "",
+      "plans": "",
+      "answers": {
+        "Chad": "Open",
+        "Kyle": "Firm no",
+        "Tiegen": "Firm no",
+        "Brian": "Open"
+      }
+    },
+    {
+      "sat": "2027-05-22",
+      "note": "Weekend of Fri 5/21",
+      "plans": "",
+      "answers": {
+        "Chad": "Soft no",
+        "Kyle": "Open",
+        "Tiegen": "Firm no",
+        "Brian": "Open"
+      }
+    },
+    {
+      "sat": "2027-05-29",
+      "note": "Mon 5/31: Memorial Day (3-day weekend)",
+      "plans": "",
+      "answers": {
+        "Chad": "Open",
+        "Kyle": "Open",
+        "Tiegen": "Firm no",
+        "Brian": "Open"
+      }
+    },
+    {
+      "sat": "2027-06-05",
+      "note": "",
+      "plans": "",
+      "answers": {
+        "Chad": "Firm no",
+        "Kyle": "Open",
+        "Tiegen": "Open",
+        "Brian": "Open"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+# Bachelor party weekends
+
+Who can make which weekend. Live page: https://jayarege.github.io/bachelor-party/
+
+The page is `index.html`. Every answer lives in `data.json`. Change `data.json` and the page follows.
+
+## Change an answer
+
+1. Open [`data.json`](data.json) on GitHub and tap the pencil to edit.
+2. Find the weekend by its Saturday, for example `"sat": "2027-04-03"`.
+3. Under `"answers"`, add or change that person's line:
+
+   ```json
+   "Patrick": "Open",
+   ```
+
+4. Commit the change.
+
+GitHub republishes in a minute or two. Anyone who already has the page open sees the change without reloading, because the page checks for new answers every minute.
+
+## What you can type
+
+| Answer | Shows as |
+| --- | --- |
+| `Open` | green |
+| `Soft no` | yellow |
+| `Firm no` | red |
+| anything else, such as `Coachella` | yellow, under that word |
+| no line for that person | no answer yet |
+
+To put someone back to "no answer", delete their line.
+
+## Rules that keep the file valid
+
+- Names must match the `"people"` list exactly, including capitals.
+- Every line inside a block ends with a comma except the last one.
+- Dates are written `YYYY-MM-DD` and are the Saturday of the weekend.
+
+If the file has a typo, the page keeps showing the last good version and says so at the top. An answer filed under a name that is not in `"people"` is called out the same way.
+
+## Other edits
+
+- **Add a person:** add the name to `"people"`. They show as "no answer" until they have lines under `"answers"`.
+- **Add a weekend:** copy one `{ "sat": ... }` block inside `"weekends"` and change the date.
+- **Add a note:** fill in `"note"` for that weekend (a holiday, a festival). `"plans"` works the same way.
+- **Rename the page:** change `"title"`.
+
+## What is in here
+
+- `index.html`: the page, with its styles and script. No build step.
+- `data.json`: the people, the weekends, and every answer.
+- `fonts/`: Bricolage Grotesque and Hanken Grotesk, both under the SIL Open Font License 1.1 (license texts are in the folder).
+- `DESIGN.md`: the colors, type and layout rules the page follows.
