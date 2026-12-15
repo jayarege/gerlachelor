@@ -1,49 +1,72 @@
 ---
-name: Bachelor party weekends
+name: Jack's Bachelor Party
 mode: operate
 platform: web
-reference: the "April and May 2027 Weekends" sheet this page mirrors (green Open, yellow Soft no, red Firm no, yellow festival labels)
+reference: the page's own link-preview poster (preview.jpg) — 1920s Art Deco travel posters, black and gold, sunburst and stepped corners — plus an NFL depth chart for the roster
 colors:
-  light: { canvas: "#F2F4F5", surface: "#FFFFFF", ink: "#14212B", ink-muted: "#566772", line: "#D5DDE2", accent: "#1B5FA6" }
-  dark:  { canvas: "#0F151B", surface: "#161F27", ink: "#E7EDF0", ink-muted: "#94A4AE", line: "#27333D", accent: "#7CB8EE" }
+  canvas: "#0D0F13"      # near-black with a blue cast, like the poster sky
+  surface: "#15181E"     # roster slots and April panels
+  ink: "#F1E9D8"         # warm ivory, never pure white
+  ink-muted: "#A9A08C"   # tinted from the gold, not flat gray
+  line: "#2E2B24"        # hairlines; gold at low strength
+  accent: "#D4AF5A"      # gold: poster art, section rules, the "most open" marker. Nothing else.
   signal:
-    open: { light: "#D5EFDB / #0E5527", dark: "#164428 / #9FE4B3", solid: "#2E9A57 / #3FB56C" }
-    soft: { light: "#FAE9AE / #684B00", dark: "#473907 / #F1D573", solid: "#DDAE17 / #E3BC3A" }   # also every festival or other label
-    firm: { light: "#F7D2CE / #85190F", dark: "#571C19 / #F4B4AE", solid: "#D4483B / #E05B4E" }
+    open:  { bg: "#173A23", ink: "#A9E6BC", solid: "#3FB56C" }
+    soft:  { bg: "#43380F", ink: "#F0D58A", solid: "#D9B23E" }   # also festival weekends
+    firm:  { bg: "#4E1D1A", ink: "#F2B3AC", solid: "#E05B4E" }
+    none:  { solid: "#3A3C42" }
 typography:
-  display: { family: "Bricolage Grotesque", weight: 700, size: "30 to 46px", line: 1.04, tracking: -0.02em }   # title, weekend dates, tallies
+  display: { family: "Limelight", weight: 400, size: "26 to 40px", line: 1.05, tracking: 0.01em }   # section heads, weekend dates, poster title
+  poster:  { family: "Poiret One", use: "poster only (thin; never below 20px)" }
   body:    { family: "Hanken Grotesk", weight: 400, size: 16px, line: 1.5 }
-  label:   { family: "Hanken Grotesk", weight: 600, size: "13 to 14px" }
-radius: { sm: 2px, md: 3px, lg: 6px }   # swatches / cells and tags / the notice box
-spacing: [2, 4, 8, 12, 16, 20, 28, 48]
+  label:   { family: "Hanken Grotesk", weight: 600, size: "12 to 14px" }
+radius: { sm: 2px, md: 3px, lg: 6px }   # status squares / slots, tags / notice
+spacing: [2, 4, 8, 12, 16, 24, 32, 48, 72]
+shadow: none
 motion: none
 dials: { variance: 3, motion: 1, density: 6 }
 ---
 
 ## Identity
 
-A roll call the guys open from a text. It answers two questions fast: which weekend has the most people in, and who still has not answered. It follows the phone's light or dark setting, because that is where it gets read.
+A team sheet for the trip, dressed like the poster the guys see in the text thread. The poster carries all the drama. Everything under it is a clean sheet: who is starting, who is questionable, who has not checked in, and how each April weekend looks.
+
+Dark only, on purpose: the poster is black and gold and the page continues it.
+
+## Layout
+
+```
+[ deco poster: JACK'S / BACHELOR PARTY / CABO SAN LUCAS, El Arco, sunburst ]
+Updated Dec 15, 12:31 PM          legend: Open  Soft no / festival  Firm no  No answer
+
+DEPTH CHART ─────────────────────────────────────────────
+Starters      1 Chad ▪▪▪▪   2 Kyle ▪▪▪▪   3 Tiegen ▪▪▪▪ ...
+11            (slots wrap, 4 squares = the 4 April weekends)
+─────────────────────────────────────────────────────────
+No word yet   1 Patrick ▪▪▪▪  ...
+4
+
+APRIL ───────────────────────────────────────────────────
+Apr 3-4        Apr 10-11       Apr 17-18       Apr 24-25
+11 of 15 in    Coachella       11 of 15 in     Stagecoach
+▮▮▮▮▮▮▮▮▮▮▮▯▯▯▯ All 15 marked  ...             All 15 marked
+Open 11 ...
+```
+
+Below 900px: depth chart label sits above its slots (two slots per row on phones); April weekends stack.
 
 ## Do
 
-- Keep the sheet's meaning for color: green is in, red is out, yellow is a soft no or a festival weekend. Color is never the only signal: every answer also has its word or sits under a labeled group.
-- Phones and tablets get one weekend per row with names grouped by answer. Screens 1000px and wider get the full grid: people down the side, weekends across the top.
-- Accent blue appears in one place only: the weekend, or weekends, with the most Open answers.
-- Numbers are tabular. Dates use a plain hyphen ("Apr 3-4").
+- Depth chart groups, in order: Starters (Open for every April weekend that is not a festival), Questionable (answered, but not Open for all of them), No word yet (no April answer). Empty groups are hidden.
+- Slot numbers are depth order within the group (sheet order), the one place numbering is honest.
+- Festival weekends where everyone has the same label collapse to one line instead of repeating 15 names.
+- Gold appears only in the poster, the section rules, and "Most open".
 
 ## Don't
 
-- No cards, shadows, gradients, or animation. Rows are separated by hairlines.
-- No third typeface, no second accent color.
-- No icons or emoji.
-
-## Components
-
-- Weekend row (list): date, weekday line with an optional festival tag, tally at right, a 15-segment strip (one segment per person), optional note, then answer groups.
-- Grid (wide): fixed layout table, 36px cells, 3px radius, unanswered cells are empty outlined slots.
-- Notice: one bordered box under the legend for file problems. Hidden when there is nothing to say.
-- States: placeholder bars while loading, a plain message if the answers cannot be loaded, last good version kept if a newer file is broken.
+- No cards with shadows, no gradients outside the poster, no animation, no icons or emoji.
+- No light theme; no third color family beyond the status colors.
 
 ## Voice
 
-Plain and short. "Open", "Soft no", "Firm no", "No answer". Says what happened and what to do next ("Check your connection, then reload the page.").
+Football sheet terms, plain words: Starters, Questionable, No word yet, "11 of 15 in".

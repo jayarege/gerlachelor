@@ -1,6 +1,6 @@
 # Bachelor party weekends
 
-Who can make which weekend. Live page: https://jayarege.github.io/bachelor-party/
+Jack's Bachelor Party in Cabo: a depth chart of who is in, then the April weekends. Live page: https://jayarege.github.io/bachelor-party/
 
 The page is `index.html`. Every answer lives in `data.json`. Change `data.json` and the page follows.
 
@@ -43,12 +43,13 @@ If the file has a typo, the page keeps showing the last good version and says so
 - **Add a person:** add the name to `"people"`. They show as "no answer" until they have lines under `"answers"`.
 - **Add a weekend:** copy one `{ "sat": ... }` block inside `"weekends"` and change the date.
 - **Add a note:** fill in `"note"` for that weekend (a holiday, a festival). `"plans"` works the same way.
+- **Change which month shows:** set `"showMonth"` to `"2027-05"` for May, or delete that line to show every weekend. The depth chart is worked out from whichever weekends are showing.
 - **Rename the page:** change `"title"` in `data.json`. The link preview text lives in the `og:` lines at the top of `index.html`.
 
 ## What is in here
 
 - `index.html`: the page, with its styles and script. No build step.
 - `data.json`: the people, the weekends, and every answer.
-- `fonts/`: Bricolage Grotesque and Hanken Grotesk, both under the SIL Open Font License 1.1 (license texts are in the folder).
+- `fonts/`: Limelight, Poiret One and Hanken Grotesk, all under the SIL Open Font License 1.1 (license texts are in the folder).
 - `DESIGN.md`: the colors, type and layout rules the page follows.
 - `preview.jpg`: the image that shows when the link is texted. `preview-source/poster.html` draws it (Limelight and Poiret One, SIL Open Font License 1.1).

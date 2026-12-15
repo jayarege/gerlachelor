@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jack's Bachelor Party</title>
-<meta name="description" content="Who can make which weekend. Find your name and check your answer.">
+<meta name="description" content="Cabo San Lucas. Who can make which weekend. Find your name and check your answer.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jack's Bachelor Party">
@@ -20,200 +20,185 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jack's Bachelor Party">
 <meta name="twitter:image" content="https://jayarege.github.io/bachelor-party/preview.jpg">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F2F4F5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F151B" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2314212B'/%3E%3Crect x='3' y='3' width='10' height='2.6' rx='1' fill='%233FB56C'/%3E%3Crect x='3' y='6.7' width='10' height='2.6' rx='1' fill='%23E3BC3A'/%3E%3Crect x='3' y='10.4' width='10' height='2.6' rx='1' fill='%23E05B4E'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0D0F13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%230D0F13'/%3E%3Cpath d='M3 12 A5 5 0 0 1 13 12 Z' fill='%23D4AF5A'/%3E%3Crect x='2' y='12.5' width='12' height='1' fill='%23D4AF5A'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/limelight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
-  font-weight: 200 800;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Hanken Grotesk";
-  src: url("fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
+@font-face { font-family: "Limelight"; src: url("fonts/limelight-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Poiret One"; src: url("fonts/poiret-one-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
-/* Tokens. See DESIGN.md for what each one is for. */
+/* Tokens. DESIGN.md says what each is for. */
 :root {
-  color-scheme: light dark;
-  --canvas: #F2F4F5;
-  --surface: #FFFFFF;
-  --ink: #14212B;
-  --muted: #566772;
-  --line: #D5DDE2;
-  --empty: #E4E9EC;
-  --accent: #1B5FA6;
+  color-scheme: dark;
+  --canvas: #0D0F13;
+  --surface: #15181E;
+  --ink: #F1E9D8;
+  --muted: #A9A08C;
+  --line: #2E2B24;
+  --gold: #D4AF5A;
 
-  --open-bg: #D5EFDB;  --open-ink: #0E5527;  --open-solid: #2E9A57;
-  --soft-bg: #FAE9AE;  --soft-ink: #684B00;  --soft-solid: #DDAE17;
-  --firm-bg: #F7D2CE;  --firm-ink: #85190F;  --firm-solid: #D4483B;
-  --none-solid: #C3CDD3;
+  --open-bg: #173A23;  --open-ink: #A9E6BC;  --open-solid: #3FB56C;
+  --soft-bg: #43380F;  --soft-ink: #F0D58A;  --soft-solid: #D9B23E;
+  --firm-bg: #4E1D1A;  --firm-ink: #F2B3AC;  --firm-solid: #E05B4E;
+  --none-solid: #3A3C42;
 
-  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --display: "Limelight", "Didot", Georgia, serif;
   --body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --canvas: #0F151B;
-    --surface: #161F27;
-    --ink: #E7EDF0;
-    --muted: #94A4AE;
-    --line: #27333D;
-    --empty: #19232C;
-    --accent: #7CB8EE;
-
-    --open-bg: #164428;  --open-ink: #9FE4B3;  --open-solid: #3FB56C;
-    --soft-bg: #473907;  --soft-ink: #F1D573;  --soft-solid: #E3BC3A;
-    --firm-bg: #571C19;  --firm-ink: #F4B4AE;  --firm-solid: #E05B4E;
-    --none-solid: #33424E;
-  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--canvas);
-  color: var(--ink);
-  font: 400 16px/1.5 var(--body);
-  font-variant-numeric: tabular-nums;
-}
-::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: #3A372F var(--canvas); }
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 16px/1.5 var(--body); font-variant-numeric: tabular-nums; }
+::selection { background: rgba(212, 175, 90, 0.35); color: var(--ink); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.page { max-width: 680px; margin: 0 auto; padding: 28px 20px 56px; }
+.page { max-width: 1180px; margin: 0 auto; padding: 16px 16px 56px; }
 
-/* Header */
-h1 {
-  margin: 0 0 8px;
-  font: 700 clamp(30px, 7.4vw, 46px)/1.04 var(--display);
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-.sub { margin: 0; max-width: 44ch; color: var(--muted); }
-.stamp { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
-.legend {
-  display: flex; flex-wrap: wrap; gap: 6px 18px;
-  list-style: none; margin: 16px 0 0; padding: 0;
-  font-size: 14px; color: var(--muted);
-}
+/* Poster */
+.poster { display: block; width: 100%; height: auto; }
+
+/* Status line + legend */
+.meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 24px; margin: 18px 4px 0; font-size: 14px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 0; padding: 0; }
 .legend li { display: inline-flex; align-items: center; gap: 7px; }
-.sw { flex: none; width: 11px; height: 11px; border-radius: 2px; background: var(--none-solid); }
-.sw.open { background: var(--open-solid); }
-.sw.soft, .sw.event { background: var(--soft-solid); }
-.sw.firm { background: var(--firm-solid); }
+.sq { flex: none; display: inline-block; width: 11px; height: 11px; border-radius: 2px; background: var(--none-solid); }
+.sq.open { background: var(--open-solid); }
+.sq.soft, .sq.event { background: var(--soft-solid); }
+.sq.firm { background: var(--firm-solid); }
 
-.notice {
-  margin: 20px 0 0; padding: 12px 14px;
-  border: 1px solid var(--line); border-radius: 6px;
-  background: var(--surface);
-  font-size: 15px;
-}
+.notice { margin: 16px 4px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 15px; }
 
-/* Phone and tablet: one weekend per row, names grouped by answer. */
-.list { margin-top: 26px; }
-.wk { border-top: 1px solid var(--line); padding: 20px 0 22px; }
-.wk-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: start; }
-.wk h2 { margin: 0; font: 700 25px/1.1 var(--display); letter-spacing: -0.01em; }
-.when { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 5px 0 0; font-size: 14px; color: var(--muted); }
-.tag {
-  display: inline-block; padding: 1px 7px; border-radius: 3px;
-  background: var(--soft-bg); color: var(--soft-ink);
-  font-size: 13px; font-weight: 600; line-height: 1.5;
-}
-.tally { margin: 0; text-align: right; font-size: 14px; line-height: 1.3; color: var(--muted); }
-.tally b { display: block; font: 700 25px/1.1 var(--display); color: var(--ink); }
-.lead { display: block; margin-top: 3px; font-size: 13px; font-weight: 600; color: var(--accent); }
+/* Section heads: deco rule running out from the title */
+section { margin-top: 44px; }
+.sec-head { display: flex; align-items: center; gap: 16px; margin: 0 4px 6px; }
+.sec-head h2 { margin: 0; font: 400 30px/1.05 var(--display); color: var(--gold); letter-spacing: 0.01em; white-space: nowrap; }
+.sec-head::after { content: ""; flex: 1; height: 0; border-top: 1px solid var(--gold); opacity: 0.55; box-shadow: 0 3px 0 -2px rgba(212, 175, 90, 0.35); }
+.sec-sub { margin: 0 4px 18px; font-size: 15px; color: var(--muted); }
 
-.strip { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; height: 8px; margin: 14px 0 12px; }
+/* Depth chart */
+.chart { margin: 0; padding: 0; list-style: none; }
+.row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px 20px; padding: 16px 4px; border-top: 1px solid var(--line); }
+.row:last-child { border-bottom: 1px solid var(--line); }
+.row-label h3 { margin: 0; font: 400 22px/1.1 var(--display); }
+.row-label p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+.nw { white-space: nowrap; }
+.cnt { margin-left: 10px; font: 600 15px/1 var(--body); color: var(--muted); }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.slot { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px; border-radius: 3px; background: var(--surface); }
+.slot .num { font-size: 13px; font-weight: 600; color: var(--muted); text-align: right; }
+.slot .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slot .why { grid-column: 2 / -1; margin-top: -4px; font-size: 13px; color: var(--muted); }
+.mini { display: flex; gap: 3px; }
+.mini .sq { width: 10px; height: 10px; }
+
+/* April */
+.weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
+.wk { padding: 16px 4px 4px; border-top: 1px solid var(--line); }
+.wk h3 { margin: 0; font: 400 28px/1.05 var(--display); }
+.wk .days { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+.tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 3px; background: var(--soft-bg); color: var(--soft-ink); font-size: 13px; font-weight: 600; }
+.tally { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+.tally b { font: 400 30px/1 var(--display); color: var(--ink); margin-right: 4px; }
+.lead { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--gold); }
+.strip { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; height: 7px; margin: 12px 0 14px; }
 .strip i { border-radius: 1px; background: var(--none-solid); }
 .strip i.open { background: var(--open-solid); }
 .strip i.soft, .strip i.event { background: var(--soft-solid); }
 .strip i.firm { background: var(--firm-solid); }
-
-.note { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
-
-.groups { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 14px; margin: 0; }
-.g { display: contents; }
-.g dt { display: flex; align-items: center; gap: 7px; height: 23px; font-size: 14px; font-weight: 600; white-space: nowrap; }
-.g dt .n { font-weight: 500; color: var(--muted); }
-.g dd { margin: 0; line-height: 1.45; }
+.note { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+.groups { margin: 0; }
+.g { margin: 0 0 12px; }
+.g dt { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.g dt .n { font-weight: 500; }
+.g dd { margin: 3px 0 0; line-height: 1.45; }
 .g.none dd { color: var(--muted); }
+.blocked { margin: 0; font-size: 15px; color: var(--muted); }
 
-/* Wide screens: everyone down the side, weekends across the top. */
-.matrix { display: none; margin-top: 34px; }
-table { width: calc(100% + 8px); margin: 0 -4px; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
-col.who { width: 138px; }
-thead th { padding: 0 2px 8px; vertical-align: bottom; text-align: left; font-weight: 400; }
-thead th.is-lead { box-shadow: inset 0 -2px 0 var(--accent); }
-.col-flag { display: flex; align-items: flex-end; min-height: 22px; margin-bottom: 5px; }
-.col-lead { font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--accent); }
-.col-date { display: block; font: 700 17px/1.15 var(--display); letter-spacing: -0.01em; white-space: nowrap; }
-.col-tally { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
-.col-tally b { font-weight: 600; color: var(--ink); }
-thead .tag { font-size: 12px; }
-.corner { font-size: 13px; color: var(--muted); }
-tbody th { padding: 0 8px 0 0; text-align: left; font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-tbody tr:hover th { color: var(--accent); }
-td.c {
-  height: 36px; padding: 0 4px; border-radius: 3px;
-  text-align: center; font-size: 13px; font-weight: 600;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  box-shadow: inset 0 0 0 1px var(--line);
+.foot { margin: 40px 4px 0; font-size: 14px; color: var(--muted); }
+
+/* Loading placeholder, shaped like the depth chart */
+.sk { height: 44px; margin: 6px 4px; border-radius: 3px; background: var(--surface); }
+.sk.h { width: 200px; height: 26px; margin-top: 44px; }
+
+@media (max-width: 899px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-td.open, td.soft, td.event, td.firm { box-shadow: none; }
-td.open { background: var(--open-bg); color: var(--open-ink); }
-td.soft, td.event { background: var(--soft-bg); color: var(--soft-ink); }
-td.firm { background: var(--firm-bg); color: var(--firm-ink); }
-tfoot th, tfoot td { padding: 10px 2px 0; vertical-align: top; text-align: left; font-size: 13px; line-height: 1.4; color: var(--muted); font-weight: 400; }
-tfoot th { font-weight: 600; color: var(--ink); }
-
-.foot { margin: 26px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
-
-/* Placeholder shown until the answers arrive. */
-.sk { height: 16px; margin: 18px 0; border-radius: 3px; background: var(--empty); }
-.sk.a { width: 46%; height: 26px; margin-top: 30px; }
-.sk.b { width: 100%; height: 8px; }
-.sk.c { width: 82%; }
-.sk.d { width: 58%; }
-
-@media (min-width: 1000px) {
-  .page { max-width: 1216px; padding: 48px 32px 72px; }
-  .sub { max-width: none; }
-  .list { display: none; }
-  .matrix { display: block; }
-  .foot { margin-top: 30px; }
+@media (max-width: 599px) {
+  .page { padding: 10px 12px 48px; }
+  .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .slot { grid-template-columns: 16px minmax(0, 1fr); padding: 8px; }
+  .slot .mini { grid-column: 2; }
+  .weeks { grid-template-columns: minmax(0, 1fr); }
+  .sec-head h2 { font-size: 26px; }
 }
 </style>
 </head>
 <body>
 <div class="page">
   <header>
-    <h1 id="title">Jack's Bachelor Party</h1>
-    <p class="sub" id="sub">Who can make which weekend. Find your name.</p>
-    <p class="stamp" id="updated" aria-live="polite">Loading the latest answers</p>
-    <ul class="legend" aria-label="What the colors mean">
-      <li><span class="sw open"></span>Open</li>
-      <li><span class="sw soft"></span>Soft no or festival weekend</li>
-      <li><span class="sw firm"></span>Firm no</li>
-      <li><span class="sw"></span>No answer yet</li>
-    </ul>
+    <h1 class="vh" id="title">Jack's Bachelor Party, Cabo San Lucas</h1>
+    <svg class="poster" viewBox="0 0 1200 630" role="img" aria-labelledby="poster-t" xmlns="http://www.w3.org/2000/svg">
+      <title id="poster-t">Jack's Bachelor Party, Cabo San Lucas: an Art Deco poster of the El Arco rock and a setting sun</title>
+      <defs>
+        <radialGradient id="pg-glow" cx="560" cy="470" r="560" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#2A2418"/><stop offset="0.55" stop-color="#13130F"/><stop offset="1" stop-color="#0D0F13"/>
+        </radialGradient>
+        <linearGradient id="pg-gold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F1D89A"/><stop offset="0.5" stop-color="#D4AF5A"/><stop offset="1" stop-color="#A8853A"/>
+        </linearGradient>
+        <clipPath id="pg-sky"><rect x="34" y="34" width="1132" height="436"/></clipPath>
+        <clipPath id="pg-sea"><rect x="34" y="470" width="1132" height="126"/></clipPath>
+        <clipPath id="pg-sun"><circle cx="560" cy="470" r="128"/></clipPath>
+      </defs>
+      <rect width="1200" height="630" fill="url(#pg-glow)"/>
+      <g clip-path="url(#pg-sky)" fill="#D4AF5A" opacity="0.075" id="pg-rays"></g>
+      <g clip-path="url(#pg-sun)" fill="url(#pg-gold)" id="pg-sunbands"></g>
+      <g clip-path="url(#pg-sea)" stroke="#D4AF5A" stroke-linecap="round" id="pg-water"></g>
+      <path fill="#0D0F13" stroke="url(#pg-gold)" stroke-width="2.5" stroke-linejoin="round" fill-rule="evenodd"
+        d="M640 470 L652 438 L660 392 L668 352 L678 318 L690 290 L700 268 L708 282 L716 300 L724 288 L734 304 L746 336 L768 352 L792 334 L812 316 L836 326 L860 300 L884 308 L910 278 L936 288 L962 262 L990 276 L1020 254 L1052 268 L1086 248 L1120 262 L1166 246 L1166 470 Z
+           M676 470 C 678 430, 694 402, 708 402 C 722 402, 734 430, 738 470 Z"/>
+      <path stroke="#D4AF5A" stroke-width="1.2" opacity="0.45" fill="none"
+        d="M760 360 L772 470 M812 330 L822 470 M862 316 L870 470 M912 296 L918 470 M966 280 L970 470 M1024 272 L1026 470 M1090 266 L1090 470"/>
+      <path fill="#0D0F13" stroke="url(#pg-gold)" stroke-width="2.2" stroke-linejoin="round"
+        d="M150 470 L160 444 L170 430 L182 438 L190 452 L198 470 Z M206 470 L212 458 L222 452 L230 462 L234 470 Z"/>
+      <line x1="34" y1="470" x2="1166" y2="470" stroke="url(#pg-gold)" stroke-width="2"/>
+      <g fill="none" stroke="url(#pg-gold)">
+        <rect x="20" y="20" width="1160" height="590" stroke-width="2.5"/>
+        <rect x="32" y="32" width="1136" height="566" stroke-width="1"/>
+      </g>
+      <g fill="url(#pg-gold)" id="pg-corners"></g>
+      <g text-anchor="middle" fill="url(#pg-gold)">
+        <text x="600" y="108" font-family="Poiret One, serif" font-size="40" letter-spacing="16">JACK'S</text>
+        <text x="600" y="206" font-family="Limelight, serif" font-size="92" letter-spacing="6">BACHELOR PARTY</text>
+        <text x="600" y="262" font-family="Poiret One, serif" font-size="27" letter-spacing="10">CABO SAN LUCAS</text>
+      </g>
+      <g stroke="url(#pg-gold)" stroke-width="1.5">
+        <line x1="300" y1="98" x2="470" y2="98"/><line x1="730" y1="98" x2="900" y2="98"/>
+        <line x1="250" y1="253" x2="372" y2="253"/><line x1="828" y1="253" x2="950" y2="253"/>
+      </g>
+      <path fill="url(#pg-gold)" d="M482 98 l7 -7 l7 7 l-7 7 z M704 98 l7 -7 l7 7 l-7 7 z M378 253 l6 -6 l6 6 l-6 6 z M810 253 l6 -6 l6 6 l-6 6 z"/>
+    </svg>
+
+    <div class="meta">
+      <p class="stamp" id="updated" aria-live="polite" style="margin:0">Loading the latest answers</p>
+      <ul class="legend" aria-label="What the colors mean">
+        <li><span class="sq open"></span>Open</li>
+        <li><span class="sq soft"></span>Soft no or festival</li>
+        <li><span class="sq firm"></span>Firm no</li>
+        <li><span class="sq"></span>No answer</li>
+      </ul>
+    </div>
     <p class="notice" id="notice" role="status" hidden></p>
   </header>
 
   <main id="board">
-    <div class="list" aria-hidden="true">
-      <div class="sk a"></div><div class="sk b"></div><div class="sk c"></div><div class="sk d"></div>
-      <div class="sk a"></div><div class="sk b"></div><div class="sk c"></div><div class="sk d"></div>
+    <div aria-hidden="true">
+      <div class="sk h"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
+      <div class="sk h"></div><div class="sk"></div><div class="sk"></div>
     </div>
   </main>
 
@@ -226,24 +211,50 @@ tfoot th { font-weight: 600; color: var(--ink); }
 (() => {
   'use strict';
 
+  /* ---------- Poster art (drawn once) ---------- */
+  (() => {
+    const NS = 'http://www.w3.org/2000/svg';
+    const mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+    const cx = 560, cy = 470, R = 1400;
+    const rays = document.getElementById('pg-rays');
+    for (let i = 0; i < 36; i += 2) {
+      const a0 = Math.PI + i * Math.PI / 36, a1 = Math.PI + (i + 1) * Math.PI / 36;
+      rays.append(mk('path', { d: `M${cx} ${cy} L${cx + R * Math.cos(a0)} ${cy + R * Math.sin(a0)} L${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)} Z` }));
+    }
+    const sb = document.getElementById('pg-sunbands');
+    for (let y = 342, gap = 2, band = 26; y < 470; y += band + gap, band = Math.max(5, band * 0.72), gap += 2.2) {
+      sb.append(mk('rect', { x: 420, y, width: 280, height: band }));
+    }
+    const w = document.getElementById('pg-water');
+    for (let wy = 480, sp = 7, i = 0; wy < 600; wy += sp, sp += 2.6, i++) {
+      const op = Math.max(0.18, 0.85 - i * 0.07), half = Math.max(18, 120 - i * 10);
+      w.append(mk('line', { x1: cx - half, y1: wy, x2: cx + half, y2: wy, 'stroke-width': 2.4, opacity: Math.min(1, op + 0.15) }));
+      w.append(mk('line', { x1: 60, y1: wy, x2: cx - half - 26, y2: wy, 'stroke-width': 1, opacity: op * 0.55 }));
+      w.append(mk('line', { x1: cx + half + 26, y1: wy, x2: 1140, y2: wy, 'stroke-width': 1, opacity: op * 0.55 }));
+    }
+    const c = document.getElementById('pg-corners');
+    for (const [x, y, sx, sy] of [[32, 32, 1, 1], [1168, 32, -1, 1], [32, 598, 1, -1], [1168, 598, -1, -1]]) {
+      for (const [dx, dy, ww, hh] of [[0, 0, 46, 4], [0, 0, 4, 46], [10, 10, 26, 3], [10, 10, 3, 26], [18, 18, 8, 8]]) {
+        c.append(mk('rect', { x: sx > 0 ? x + dx : x - dx - ww, y: sy > 0 ? y + dy : y - dy - hh, width: ww, height: hh }));
+      }
+    }
+  })();
+
+  /* ---------- Answers ---------- */
   const DATA_URL = 'data.json';
   const CHECK_EVERY_MS = 60 * 1000;
-
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
   // The three standard answers. Anything else typed into data.json (a festival,
   // a wedding) shows in yellow under its own name.
-  const STANDARD = {
-    'open': { key: 'open', label: 'Open' },
-    'soft no': { key: 'soft', label: 'Soft no' },
-    'firm no': { key: 'firm', label: 'Firm no' },
-  };
+  const STANDARD = { 'open': { key: 'open', label: 'Open' }, 'soft no': { key: 'soft', label: 'Soft no' }, 'firm no': { key: 'firm', label: 'Firm no' } };
   const NONE = { key: 'none', label: 'No answer' };
 
   const $ = id => document.getElementById(id);
   const norm = v => (v == null ? '' : String(v)).trim();
+  const plural = (n, one, many) => (n === 1 ? one : many);
 
   function el(tag, attrs, ...kids) {
     const node = document.createElement(tag);
@@ -253,24 +264,16 @@ tfoot th { font-weight: 600; color: var(--ink); }
       else if (k === 'data') Object.assign(node.dataset, v);
       else node.setAttribute(k, v === true ? '' : v);
     }
-    for (const kid of kids.flat()) {
-      if (kid == null || kid === false) continue;
-      node.append(kid);
-    }
+    for (const kid of kids.flat()) if (kid != null && kid !== false) node.append(kid);
     return node;
   }
 
-  function classify(raw) {
-    if (!raw) return NONE;
-    return STANDARD[raw.toLowerCase()] || { key: 'event', label: raw };
-  }
-
+  const classify = raw => (!raw ? NONE : STANDARD[raw.toLowerCase()] || { key: 'event', label: raw });
   function parseDay(value) {
     const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(norm(value));
     return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
   }
-
-  function plural(n, one, many) { return n === 1 ? one : many; }
+  const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
   // Turn the raw file into what the page shows. Throws if the file's shape is wrong.
   function buildModel(data) {
@@ -281,6 +284,7 @@ tfoot th { font-weight: 600; color: var(--ink); }
     const known = new Set(people);
     const strangers = new Set();
     const warnings = [];
+    const showMonth = /^\d{4}-\d{2}$/.test(norm(data.showMonth)) ? norm(data.showMonth) : '';
 
     const weekends = [];
     for (const w of data.weekends) {
@@ -289,22 +293,16 @@ tfoot th { font-weight: 600; color: var(--ink); }
         warnings.push(`One weekend has a date that is not written like 2027-04-03 (${norm(w && w.sat) || 'blank'}), so it is not shown.`);
         continue;
       }
+      const id = isoDay(sat);
+      if (showMonth && !id.startsWith(showMonth)) continue;
       const sun = new Date(sat.getFullYear(), sat.getMonth(), sat.getDate() + 1);
       const answers = (w.answers && typeof w.answers === 'object') ? w.answers : {};
-      for (const name of Object.keys(answers)) {
-        if (!known.has(norm(name)) && norm(answers[name])) strangers.add(norm(name));
-      }
+      for (const name of Object.keys(answers)) if (!known.has(norm(name)) && norm(answers[name])) strangers.add(norm(name));
       const byName = new Map(Object.entries(answers).map(([k, v]) => [norm(k), norm(v)]));
-      const cells = people.map(person => {
-        const raw = byName.get(person) || '';
-        return { person, raw, ...classify(raw) };
-      });
+      const cells = people.map(person => { const raw = byName.get(person) || ''; return { person, raw, ...classify(raw) }; });
 
       const groups = [];
-      const push = (key, label) => {
-        const names = cells.filter(c => c.key === key && c.label === label);
-        if (names.length) groups.push({ key, label, cells: names });
-      };
+      const push = (key, label) => { const c = cells.filter(x => x.key === key && x.label === label); if (c.length) groups.push({ key, label, cells: c }); };
       push('open', 'Open');
       push('soft', 'Soft no');
       for (const label of [...new Set(cells.filter(c => c.key === 'event').map(c => c.label))]) push('event', label);
@@ -314,10 +312,8 @@ tfoot th { font-weight: 600; color: var(--ink); }
       const eventLabels = [...new Set(cells.filter(c => c.key === 'event').map(c => c.label))];
       const event = cells.length && eventLabels.length === 1 && cells.every(c => c.key === 'event') ? eventLabels[0] : '';
       const note = norm(w.note);
-
       weekends.push({
-        id: `${sat.getFullYear()}-${String(sat.getMonth() + 1).padStart(2, '0')}-${String(sat.getDate()).padStart(2, '0')}`,
-        sat, sun,
+        id, sat, sun,
         label: sat.getMonth() === sun.getMonth()
           ? `${MON[sat.getMonth()]} ${sat.getDate()}-${sun.getDate()}`
           : `${MON[sat.getMonth()]} ${sat.getDate()}-${MON[sun.getMonth()]} ${sun.getDate()}`,
@@ -329,81 +325,82 @@ tfoot th { font-weight: 600; color: var(--ink); }
         total: cells.length,
       });
     }
-
     const most = Math.max(0, ...weekends.map(w => w.open));
     for (const w of weekends) w.lead = most > 0 && w.open === most;
 
+    // Depth chart: judged only on weekends that are not blocked for everyone by a festival.
+    const live = weekends.filter(w => !w.event);
+    const roster = { start: [], quest: [], none: [] };
+    people.forEach((person, i) => {
+      const mine = live.map(w => ({ w, c: w.cells[i] })).filter(x => x.c.key !== 'event');
+      const answered = mine.filter(x => x.c.key !== 'none');
+      const marks = weekends.map(w => ({ key: w.cells[i].key, text: `${w.label}: ${w.cells[i].key === 'none' ? 'no answer' : w.cells[i].label}` }));
+      if (!answered.length) roster.none.push({ person, marks });
+      else if (answered.length === mine.length && mine.every(x => x.c.key === 'open')) roster.start.push({ person, marks });
+      else {
+        const why = mine.filter(x => x.c.key !== 'open').map(x => `${x.c.key === 'none' ? 'No answer' : x.c.label} ${x.w.label}`).join(', ');
+        roster.quest.push({ person, marks, why });
+      }
+    });
+
     if (strangers.size) {
-      const names = [...strangers].join(', ');
-      warnings.push(`${strangers.size} ${plural(strangers.size, 'answer is', 'answers are')} filed under a name that is not on the list (${names}), so ${plural(strangers.size, 'it is', 'they are')} not shown.`);
+      warnings.push(`${strangers.size} ${plural(strangers.size, 'answer is', 'answers are')} filed under a name that is not on the list (${[...strangers].join(', ')}), so ${plural(strangers.size, 'it is', 'they are')} not shown.`);
     }
-
-    let span = '';
+    let monthName = '';
     if (weekends.length) {
-      const first = weekends[0].sat, last = weekends[weekends.length - 1].sat;
-      span = first.getMonth() === last.getMonth() && first.getFullYear() === last.getFullYear()
-        ? `${MONTH[first.getMonth()]} ${first.getFullYear()}`
-        : first.getFullYear() === last.getFullYear()
-          ? `${MONTH[first.getMonth()]} to ${MONTH[last.getMonth()]} ${last.getFullYear()}`
-          : `${MONTH[first.getMonth()]} ${first.getFullYear()} to ${MONTH[last.getMonth()]} ${last.getFullYear()}`;
+      const f = weekends[0].sat, l = weekends[weekends.length - 1].sat;
+      monthName = f.getMonth() === l.getMonth() ? MONTH[f.getMonth()] : `${MONTH[f.getMonth()]} to ${MONTH[l.getMonth()]}`;
     }
-
-    return { title: norm(data.title) || "Jack's Bachelor Party", people, weekends, warnings, span };
+    return { title: norm(data.title) || "Jack's Bachelor Party", people, weekends, live, roster, warnings, monthName };
   }
 
-  function answerData(w, c) { return { sat: w.id, person: c.person, status: c.raw }; }
+  const answerData = (w, c) => ({ sat: w.id, person: c.person, status: c.raw });
 
-  function renderList(model) {
-    return el('div', { class: 'list' }, model.weekends.map(w =>
-      el('article', { class: 'wk' },
-        el('div', { class: 'wk-head' },
-          el('div', null,
-            el('h2', null, w.label),
-            el('p', { class: 'when' }, w.days, w.event && el('span', { class: 'tag' }, w.event))),
+  function renderChart(model) {
+    const { roster, live } = model;
+    const dates = live.flatMap((w, i) => [i ? ' and ' : null, el('span', { class: 'nw' }, w.label)]);
+    const rows = [
+      { key: 'start', title: 'Starters', sub: live.length ? ['Open for ', live.length === 2 ? 'both ' : null, ...dates] : 'Open for every weekend', list: roster.start },
+      { key: 'quest', title: 'Questionable', sub: 'Answered, but not open for all of them', list: roster.quest },
+      { key: 'none', title: 'No word yet', sub: 'Hasn\'t answered for these weekends', list: roster.none },
+    ].filter(r => r.list.length);
+    return el('section', { 'aria-labelledby': 'chart-h' },
+      el('div', { class: 'sec-head' }, el('h2', { id: 'chart-h' }, 'Depth chart')),
+      el('p', { class: 'sec-sub' }, `${model.roster.start.length} of ${model.people.length} are in for every open weekend${model.monthName ? ` in ${model.monthName}` : ''}. The four squares are each weekend, in order.`),
+      el('ul', { class: 'chart' }, rows.map(r =>
+        el('li', { class: 'row', data: { group: r.key } },
+          el('div', { class: 'row-label' }, el('h3', null, r.title, el('span', { class: 'cnt' }, String(r.list.length))), el('p', null, r.sub)),
+          el('ol', { class: 'slots' }, r.list.map((p, i) =>
+            el('li', { class: 'slot', data: { roster: p.person, group: r.key } },
+              el('span', { class: 'num' }, String(i + 1)),
+              el('span', { class: 'name' }, p.person),
+              el('span', { class: 'mini', role: 'img', 'aria-label': p.marks.map(m => m.text).join('; ') },
+                p.marks.map(m => el('span', { class: `sq ${m.key}` }))),
+              p.why && el('span', { class: 'why' }, p.why))))))));
+  }
+
+  function renderWeeks(model) {
+    return el('section', { 'aria-labelledby': 'weeks-h' },
+      el('div', { class: 'sec-head' }, el('h2', { id: 'weeks-h' }, model.monthName || 'Weekends')),
+      el('div', { class: 'weeks' }, model.weekends.map(w => {
+        const g0 = w.groups[0];
+        return el('article', { class: 'wk', data: { week: w.id } },
+          el('h3', null, w.label),
+          el('p', { class: 'days' }, w.days, w.event && el('span', { class: 'tag' }, w.event)),
           el('p', { class: 'tally', data: { tally: w.id, open: w.open, total: w.total } },
-            el('b', null, String(w.open)),
-            `of ${w.total} open`,
-            w.lead && el('span', { class: 'lead' }, 'Most open so far'))),
-        el('div', { class: 'strip', 'aria-hidden': 'true' },
-          w.groups.flatMap(g => g.cells.map(() => el('i', { class: g.key })))),
-        w.note && el('p', { class: 'note' }, w.note),
-        w.plans && el('p', { class: 'note' }, `Plan: ${w.plans}`),
-        el('dl', { class: 'groups' }, w.groups.map(g =>
-          el('div', { class: `g ${g.key}` },
-            el('dt', null, el('span', { class: `sw ${g.key}` }), g.label, el('span', { class: 'n' }, String(g.cells.length))),
-            el('dd', null, g.cells.flatMap((c, i) => [
-              i ? ', ' : null,
-              el('span', { data: answerData(w, c) }, c.person),
-            ]))))))));
-  }
-
-  function renderMatrix(model) {
-    const hasNotes = model.weekends.some(w => w.note || w.plans);
-    return el('div', { class: 'matrix' },
-      el('table', null,
-        el('caption', { class: 'vh' }, 'Each person\'s answer for each weekend'),
-        el('colgroup', null, el('col', { class: 'who' }), model.weekends.map(() => el('col'))),
-        el('thead', null, el('tr', null,
-          el('th', { scope: 'col', class: 'corner' }, `${model.people.length} on the list`),
-          model.weekends.map(w =>
-            el('th', { scope: 'col', class: w.lead ? 'is-lead' : null },
-              el('span', { class: 'col-flag' },
-                w.lead ? el('span', { class: 'col-lead' }, 'Most open')
-                  : w.event ? el('span', { class: 'tag' }, w.event) : null),
-              el('span', { class: 'col-date' }, w.label),
-              el('span', { class: 'col-tally', data: { tally: w.id, open: w.open, total: w.total } },
-                el('b', null, String(w.open)), ' open'))))),
-        el('tbody', null, model.people.map((person, i) =>
-          el('tr', null,
-            el('th', { scope: 'row' }, person),
-            model.weekends.map(w => {
-              const c = w.cells[i];
-              return el('td', { class: `c ${c.key}`, data: answerData(w, c) },
-                c.key === 'none' ? el('span', { class: 'vh' }, 'No answer') : c.label);
-            })))),
-        hasNotes && el('tfoot', null, el('tr', null,
-          el('th', { scope: 'row' }, 'Notes'),
-          model.weekends.map(w => el('td', null, [w.note, w.plans && `Plan: ${w.plans}`].filter(Boolean).join(' ')))))));
+            el('b', null, String(w.open)), `of ${w.total} in`,
+            w.lead && el('span', { class: 'lead' }, 'Most open')),
+          el('div', { class: 'strip', 'aria-hidden': 'true' }, w.groups.flatMap(g => g.cells.map(() => el('i', { class: g.key })))),
+          w.note && el('p', { class: 'note' }, w.note),
+          w.plans && el('p', { class: 'note' }, `Plan: ${w.plans}`),
+          w.event
+            ? [el('p', { class: 'blocked' }, `${w.event} weekend. All ${g0.cells.length} marked it.`),
+               el('p', { class: 'vh' }, g0.cells.map(c => el('span', { data: answerData(w, c) }, `${c.person} `)))]
+            : el('dl', { class: 'groups' }, w.groups.map(g =>
+                el('div', { class: `g ${g.key}` },
+                  el('dt', null, el('span', { class: `sq ${g.key}` }), g.label, el('span', { class: 'n' }, String(g.cells.length))),
+                  el('dd', null, g.cells.flatMap((c, i) => [i ? ', ' : null, el('span', { data: answerData(w, c) }, c.person)]))))));
+      })));
   }
 
   function showNotice(lines) {
@@ -411,17 +408,13 @@ tfoot th { font-weight: 600; color: var(--ink); }
     box.replaceChildren(...lines.flatMap((line, i) => (i ? [el('br'), line] : [line])));
     box.hidden = lines.length === 0;
   }
-
   function showStamp(lastModified) {
     const when = lastModified ? new Date(lastModified) : null;
     const fmt = d => d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  let lastText = null;   // the last file we successfully showed
-  let hasShown = false;
-  let busy = false;
-
+  let lastText = null, hasShown = false, busy = false;
   async function refresh() {
     if (busy) return;
     busy = true;
@@ -430,26 +423,20 @@ tfoot th { font-weight: 600; color: var(--ink); }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const text = await res.text();
       if (text === lastText) return;
-
       let model;
-      try {
-        model = buildModel(JSON.parse(text));
-      } catch (problem) {
+      try { model = buildModel(JSON.parse(text)); }
+      catch (problem) {
         console.warn('data.json could not be read:', problem);
         showNotice([hasShown
           ? 'The newest update has a typo in it, so this page is still showing the last good version.'
           : 'The answers file has a typo in it right now. Check back in a few minutes.']);
         return;
       }
-
       document.title = model.title;
-      $('title').textContent = model.title;
-      $('sub').textContent = `Who can make which weekend${model.span ? `, ${model.span}` : ''}. Find your name.`;
-      $('board').replaceChildren(renderList(model), renderMatrix(model));
+      $('board').replaceChildren(renderChart(model), renderWeeks(model));
       showStamp(res.headers.get('last-modified'));
       showNotice(model.warnings);
-      lastText = text;
-      hasShown = true;
+      lastText = text; hasShown = true;
       document.body.dataset.ready = '1';
     } catch (problem) {
       console.warn('Could not check for new answers:', problem);
@@ -457,15 +444,13 @@ tfoot th { font-weight: 600; color: var(--ink); }
         $('updated').textContent = 'Not loaded';
         showNotice(['The answers could not be loaded. Check your connection, then reload the page.']);
       }
-    } finally {
-      busy = false;
-    }
+    } finally { busy = false; }
   }
 
   refresh();
   setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, CHECK_EVERY_MS);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
-  window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
 })();
 </script>
 </body>
