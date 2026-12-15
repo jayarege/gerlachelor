@@ -94,7 +94,9 @@ section { margin-top: 44px; }
 .ros .pic img, .ros .pic .ini { width: 48px; height: 48px; border-radius: 50%; display: block; }
 .ros .pic .ini { display: grid; place-items: center; border: 2px solid var(--sand); background: var(--line); color: var(--sand); font: 800 20px/1 var(--display); }
 .ros .nm { font-weight: 600; }
-.ros .wk-c { width: 170px; }
+.ros .wk-c { width: 150px; }
+.ros .hw-c { width: 90px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ros .bio { display: none; margin-top: 1px; font-size: 13px; font-weight: 500; color: var(--muted); }
 .ros .nm .no { margin-left: 5px; font-size: 13px; font-weight: 500; color: var(--muted); }
 .ros .why { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
 .st { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 15px; }
@@ -143,6 +145,8 @@ section { margin-top: 44px; }
   .ros th, .ros td { padding: 8px 5px; }
   .ros .pic { width: 48px; }
   .ros .wk-c { width: auto; }
+  .ros .hw-c { display: none; }
+  .ros .bio { display: block; }
   .ros .pic img, .ros .pic .ini { width: 40px; height: 40px; }
   .st { font-size: 14px; }
   .weeks { grid-template-columns: minmax(0, 1fr); }
@@ -299,7 +303,11 @@ section { margin-top: 44px; }
     if (data.photos && typeof data.photos === 'object') {
       for (const [k, v] of Object.entries(data.photos)) if (known.has(norm(k)) && /^headshots\/[a-z0-9-]+\.(webp|png|jpe?g)$/.test(norm(v))) photos[norm(k)] = norm(v);
     }
-    return { title: norm(data.title) || "Jack's Bachelor Party", people, weekends, live, roster, warnings, monthName, photos };
+    const bio = {};
+    if (data.bio && typeof data.bio === 'object') {
+      for (const [k, v] of Object.entries(data.bio)) if (known.has(norm(k)) && v && typeof v === 'object') bio[norm(k)] = { ht: norm(v.ht), wt: Number.isFinite(+v.wt) && norm(v.wt) ? `${+v.wt} lbs` : '', school: norm(v.school) };
+    }
+    return { title: norm(data.title) || "Jack's Bachelor Party", people, weekends, live, roster, warnings, monthName, photos, bio };
   }
 
   const answerData = (w, c) => ({ sat: w.id, person: c.person, status: c.raw });
@@ -326,12 +334,19 @@ section { margin-top: 44px; }
           el('thead', null, el('tr', null,
             el('th', { scope: 'col' }, el('span', { class: 'vh' }, 'Photo')),
             el('th', { scope: 'col' }, 'Name'),
+            el('th', { scope: 'col', class: 'hw-c' }, 'Ht'),
+            el('th', { scope: 'col', class: 'hw-c' }, 'Wt'),
             cols.map(w => el('th', { scope: 'col', class: 'wk-c' }, w.label)))),
           el('tbody', null, g.list.map((p, i) => {
             const idx = model.people.indexOf(p.person);
+            const b = model.bio[p.person] || {};
             return el('tr', { data: { roster: p.person, group: g.key } },
               el('td', { class: 'pic' }, pic(p.person)),
-              el('td', { class: 'nm' }, p.person, el('span', { class: 'no' }, String(i + 1)), p.why && el('span', { class: 'why' }, p.why)),
+              el('td', { class: 'nm' }, p.person, el('span', { class: 'no' }, String(i + 1)),
+                (b.ht || b.wt) && el('span', { class: 'bio' }, [b.ht, b.wt].filter(Boolean).join(', ')),
+                p.why && el('span', { class: 'why' }, p.why)),
+              el('td', { class: 'hw-c' }, b.ht || '\u2014'),
+              el('td', { class: 'hw-c' }, b.wt || '\u2014'),
               cols.map(w => { const c = w.cells[idx]; return el('td', null, el('span', { class: `st ${c.key}` }, c.key === 'event' ? c.label : shortLabel[c.key])); }));
           }))))));
   }
