@@ -1,5 +1,5 @@
 {
- "build": "5",
+ "build": "6",
  "title": "Jack's Bachelor Party",
  "showMonth": "2027-04",
  "people": [
@@ -68,56 +68,64 @@
    "wt": 180,
    "schools": [
     "sdsu"
-   ]
+   ],
+   "job": "Tech Sales"
   },
   "Kyle": {
    "ht": "5'10\"",
    "wt": 170,
    "schools": [
     "sdsu"
-   ]
+   ],
+   "job": "Wealth Management"
   },
   "Tiegen": {
    "ht": "5'8\"",
    "wt": 160,
    "schools": [
     "boise"
-   ]
+   ],
+   "job": "Sales"
   },
   "Brian": {
    "ht": "6'5\"",
    "wt": 210,
    "schools": [
     "boise"
-   ]
+   ],
+   "job": "Business Manager"
   },
   "Dane": {
    "ht": "6'2\"",
    "wt": 190,
    "schools": [
     "sdsu"
-   ]
+   ],
+   "job": "Tech Sales"
   },
   "Josh": {
    "ht": "5'11\"",
    "wt": 180,
    "schools": [
     "asu"
-   ]
+   ],
+   "job": "Real Estate"
   },
   "Patrick": {
    "ht": "6'6\"",
    "wt": 245,
    "schools": [
     "usc"
-   ]
+   ],
+   "job": "Athlete"
   },
   "Cooper": {
    "ht": "5'8\"",
    "wt": 155,
    "schools": [
     "sdsu"
-   ]
+   ],
+   "job": "Asset Management"
   },
   "Bones": {
    "ht": "5'11\"",
@@ -125,7 +133,8 @@
    "schools": [
     "sdsu",
     "usc"
-   ]
+   ],
+   "job": "Aerospace"
   },
   "Luke": {
    "ht": "6'0\"",
@@ -139,28 +148,32 @@
    "wt": 235,
    "schools": [
     "sdsu"
-   ]
+   ],
+   "job": "Finance"
   },
   "Danny": {
    "ht": "6'1\"",
    "wt": 190,
    "schools": [
     "ucsb"
-   ]
+   ],
+   "job": "Biotech Sales"
   },
   "Jonny Newton": {
    "ht": "5'11\"",
    "wt": 180,
    "schools": [
     "sdsu"
-   ]
+   ],
+   "job": "Medical Devices"
   },
   "Jagger": {
    "ht": "5'10\"",
    "wt": 185,
    "schools": [
     "sdsu"
-   ]
+   ],
+   "job": "Firefighter"
   },
   "Jack": {
    "ht": "6'4\"",
@@ -168,7 +181,8 @@
    "schools": [
     "sdsu",
     "ucla"
-   ]
+   ],
+   "job": "Aerospace Sales"
   }
  },
  "weekends": [
