@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>The Gerlachelor Party</title>
 <meta name="description" content="The Gerlachelor Party in Cabo San Lucas. The roster, the trip dates, and your handicap.">
 <meta name="robots" content="noindex">
@@ -11,15 +11,15 @@
 <meta property="og:title" content="The Gerlachelor Party">
 <meta property="og:description" content="The Gerlachelor Party in Cabo San Lucas. The roster, the trip dates, and your handicap.">
 <meta property="og:url" content="https://jayarege.github.io/gerlachelor/">
-<meta property="og:image" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=29">
-<meta property="og:image:secure_url" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=29">
+<meta property="og:image" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=30">
+<meta property="og:image:secure_url" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=30">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Gerlachelor, Cabo San Lucas: a beer with a lime and a golf flag on a green above the ocean, sun setting by El Arco">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Gerlachelor Party">
-<meta name="twitter:image" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=29">
+<meta name="twitter:image" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=30">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0F1E28">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23EFE0C4'/%3E%3Crect y='10' width='16' height='6' fill='%231D4B5B'/%3E%3Crect x='6' y='2' width='1' height='8' fill='%2313293A'/%3E%3Cpath d='M7 2 L12 3.6 L7 5.2 Z' fill='%23E8733A'/%3E%3C/svg%3E">
@@ -53,7 +53,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: #2E4657 var(--canvas); }
+html { touch-action: manipulation; overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: #2E4657 var(--canvas); }
 body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 16px/1.5 var(--body); font-variant-numeric: tabular-nums; }
 ::selection { background: rgba(232, 115, 58, 0.4); color: var(--ink); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -134,11 +134,11 @@ section { margin-top: 44px; }
 .ros .face:focus-visible, .ros .nmb:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
 .ros .nmb { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; }
 .ros .nmb:hover { text-decoration: underline; text-underline-offset: 3px; }
-.cardlg { width: min(94vw, 960px); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 0; background: transparent; overflow: auto; overscroll-behavior: contain; }
+.cardlg { width: min(94vw, 960px, calc((100dvh - 40px) * 1.7)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 0; background: transparent; overflow: auto; overscroll-behavior: contain; }
 .cardlg::backdrop { background: rgba(5, 12, 18, 0.8); }
 .pc-x { position: absolute; top: 10px; right: 10px; z-index: 6; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); font: 400 28px/1 var(--body); cursor: pointer; }
 .pc-x:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
-.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=29") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
+.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=30") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
 .pc-shade { position: absolute; inset: 0; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); background: linear-gradient(180deg, rgba(10, 22, 32, 0.28) 0%, rgba(10, 22, 32, 0.45) 60%, rgba(10, 22, 32, 0.7) 100%); }
 .pc-cut { position: absolute; right: 3%; bottom: 0; height: 64%; max-width: 34%; object-fit: contain; object-position: bottom; width: auto; z-index: 3; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
 .pc-bar { position: absolute; left: 2.5%; right: 2.5%; bottom: 8%; height: 19%; z-index: 2; display: flex; background: linear-gradient(90deg, color-mix(in srgb, var(--c1) 82%, #fff) 0%, var(--c1) 35%, color-mix(in srgb, var(--c1) 70%, #000) 100%); box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.35); }
@@ -153,7 +153,7 @@ section { margin-top: 44px; }
 .pc-logo .lgx .b { right: 2%; bottom: 8%; object-position: right bottom; }
 .pc-logo .slash { position: absolute; inset: 0; background: linear-gradient(to bottom right, transparent calc(50% - 0.25cqw), var(--c1) calc(50% - 0.25cqw), var(--c1) calc(50% + 0.25cqw), transparent calc(50% + 0.25cqw)); }
 .pc-bug { position: absolute; top: 4%; left: 3.5%; z-index: 4; padding: 0.5cqw 1.6cqw 0.4cqw; background: rgba(10, 22, 32, 0.72); border-left: 0.6cqw solid var(--c1); color: #fff; font: italic 800 max(11px, 2.4cqw)/1 "Barlow Condensed", var(--body); text-transform: uppercase; letter-spacing: 0.04em; }
-.pc-id { position: relative; flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 1.3cqw 33% 0.8cqw 1.8cqw; text-align: left; min-width: 0; }
+.pc-id { position: relative; flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.9cqw; padding: 0 33% 0 1.8cqw; text-align: left; min-width: 0; }
 .pc-tab { position: absolute; top: 0; left: 1.8cqw; transform: translateY(-100%); padding: 0.4cqw 2.6cqw 0.2cqw; background: #fff; color: #111; font-size: max(11px, 2.7cqw); font-weight: 600; line-height: 1; white-space: nowrap; clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); }
 .pc-tab b { font-weight: 800; }
 .pc-name { margin: 0; font-size: 5.6cqw; line-height: 0.95; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; text-shadow: 0 0.2cqw 0.6cqw rgba(0, 0, 0, 0.35); }
@@ -171,15 +171,16 @@ section { margin-top: 44px; }
 .tki b { color: #fff; font-weight: 800; margin-right: 0.2cqw; }
 @keyframes tk { to { transform: translateX(-50%); } }
 @media (max-width: 599px) {
+  .cardlg { width: min(94vw, calc((100dvh - 40px) * 0.8)); }
   .pc { aspect-ratio: 4 / 5; }
   .pc-cut { height: 64%; max-width: 92%; right: auto; left: 50%; bottom: 27%; transform: translateX(-50%); z-index: 1; }
-  .pc-bar { height: 18%; bottom: 8%; z-index: 2; }
+  .pc-bar { height: 16.5%; bottom: 8%; z-index: 2; }
   .pc-logo { width: 24%; }
   .pc-bug { font-size: 3.6cqw; }
   .pc-tab { left: 2.6cqw; font-size: 3.8cqw; }
   .pc-name { font-size: 8.4cqw; }
   .pc-sub { font-size: 2.45cqw; }
-  .pc-id { padding: 1.8cqw 3% 1.2cqw 2.6cqw; }
+  .pc-id { padding: 0 3% 0 2.6cqw; gap: 1.4cqw; }
   .pc-tk { height: 6%; }
   .tki { font-size: 2.6cqw; }
   .tki .tksep { height: 3cqw; }
@@ -271,7 +272,7 @@ section { margin-top: 44px; }
 <div class="page">
   <header>
     <h1 class="vh" id="title">The Gerlachelor Party, Cabo San Lucas</h1>
-    <img class="poster" src="poster.jpg?v=29" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
+    <img class="poster" src="poster.jpg?v=30" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
 
     <div class="meta">
       <p class="stamp" id="updated" aria-live="polite" style="margin:0">Loading the latest answers</p>
@@ -646,7 +647,7 @@ section { margin-top: 44px; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '29';
+  const BUILD = '30';
   let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {
