@@ -27,6 +27,9 @@
 <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: "Big Shoulders Display"; src: url("fonts/big-shoulders-display-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-latin-800-italic.woff2") format("woff2"); font-weight: 800; font-style: italic; font-display: swap; }
 @font-face { font-family: "Hanken Grotesk"; src: url("fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 /* Tokens. DESIGN.md says what each is for. */
@@ -121,6 +124,53 @@ section { margin-top: 44px; }
 .ros-grp h3 { margin: 0 0 2px; font: 800 27px/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
 .ros-grp > p { margin: 0 0 4px; font-size: 14px; color: var(--muted); }
 
+
+/* Player card */
+.ros .face { display: block; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; }
+.ros .face:hover img { box-shadow: 0 0 0 2px var(--sun); }
+.ros .face:focus-visible, .ros .nmb:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+.ros .nmb { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.ros .nmb:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cardlg { width: min(94vw, 960px); max-width: none; padding: 0; border: 0; background: transparent; overflow: visible; }
+.cardlg::backdrop { background: rgba(5, 12, 18, 0.8); }
+.pc-x { position: absolute; top: -48px; right: 0; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); font: 400 28px/1 var(--body); cursor: pointer; }
+.pc-x:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg") center / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
+.pc-shade { position: absolute; inset: 0; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); background: linear-gradient(180deg, rgba(10, 22, 32, 0.28) 0%, rgba(10, 22, 32, 0.45) 60%, rgba(10, 22, 32, 0.7) 100%); }
+.pc-cut { position: absolute; right: 3%; bottom: 0; height: 64%; max-width: 34%; object-fit: contain; object-position: bottom; width: auto; z-index: 3; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
+.pc-bar { position: absolute; left: 2.5%; right: 2.5%; bottom: 8%; height: 16%; z-index: 2; display: flex; background: linear-gradient(90deg, color-mix(in srgb, var(--c1) 82%, #fff) 0%, var(--c1) 35%, color-mix(in srgb, var(--c1) 70%, #000) 100%); box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.35); }
+.pc-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 0.45cqw; background: var(--c2); }
+.pc-logo { flex: none; width: 20%; display: flex; align-items: center; justify-content: center; gap: 0.6cqw; padding: 0 1.6cqw 0 0.8cqw; background: linear-gradient(100deg, #F4F1EA 0 82%, transparent 82.4%); }
+.pc-logo img { height: 74%; max-width: 46%; object-fit: contain; }
+.pc-logo img:only-child { max-width: 82%; }
+.pc-id { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-right: 33%; text-align: center; min-width: 0; }
+.pc-tab { position: absolute; top: 0; left: calc((100% - 33%) / 2); transform: translate(-50%, -100%); padding: 0.4cqw 2.6cqw 0.2cqw; background: #fff; color: #111; font-size: max(11px, 2.7cqw); font-weight: 600; line-height: 1; white-space: nowrap; clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); }
+.pc-tab b { font-weight: 800; }
+.pc-name { margin: 0; font-size: 5.6cqw; line-height: 0.95; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; text-shadow: 0 0.2cqw 0.6cqw rgba(0, 0, 0, 0.35); }
+.pc-name .f { font-weight: 400; }
+.pc-name .l { font-weight: 800; }
+.pc-sub { margin: 0.5cqw 0 0; font-size: max(10px, 1.9cqw); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: rgba(255, 255, 255, 0.85); white-space: nowrap; }
+.pc-tk { position: absolute; left: 0; right: 0; bottom: 0; height: 6%; z-index: 1; overflow: hidden; background: color-mix(in srgb, var(--c1) 45%, #000); }
+.pc-tkr { display: flex; width: max-content; height: 100%; animation: tk 40s linear infinite; }
+.tki { display: inline-flex; align-items: center; gap: 0.8cqw; padding: 0 2.4cqw; font-size: max(9px, 1.5cqw); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.72); white-space: nowrap; }
+.tki img { height: 1.9cqw; width: auto; opacity: 0.85; }
+@keyframes tk { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .pc-tkr { animation: none; } }
+@media (max-width: 599px) {
+  .pc { aspect-ratio: 4 / 5; }
+  .pc-cut { height: 64%; max-width: 92%; right: auto; left: 50%; bottom: 27%; transform: translateX(-50%); z-index: 1; }
+  .pc-bar { height: 15%; bottom: 8%; z-index: 2; }
+  .pc-logo { width: 24%; }
+  .pc-id { padding-right: 3%; }
+  .pc-tab { left: 50%; font-size: 3.8cqw; }
+  .pc-name { font-size: 8.4cqw; }
+  .pc-sub { font-size: 3cqw; }
+  .pc-tk { height: 6%; }
+  .tki { font-size: 2.6cqw; }
+  .tki img { height: 3cqw; }
+  .pc-x { top: -52px; }
+}
+
 /* April */
 .weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
 .wk { padding: 16px 4px 4px; border-top: 1px solid var(--line); }
@@ -197,6 +247,11 @@ section { margin-top: 44px; }
       <div class="sk h"></div><div class="sk"></div><div class="sk"></div>
     </div>
   </main>
+  <dialog id="card" class="cardlg" aria-labelledby="cardlabel">
+    <h2 id="cardlabel" class="vh">Player card</h2>
+    <div id="cardbox"></div>
+    <button type="button" class="pc-x" aria-label="Close player card">&times;</button>
+  </dialog>
 
   <noscript><p class="notice">This page needs JavaScript turned on to show the answers.</p></noscript>
 
@@ -322,16 +377,20 @@ section { margin-top: 44px; }
     if (data.photos && typeof data.photos === 'object') {
       for (const [k, v] of Object.entries(data.photos)) if (known.has(norm(k)) && /^headshots\/[a-z0-9-]+\.(webp|png|jpe?g)$/.test(norm(v))) photos[norm(k)] = norm(v);
     }
+    const cutouts = {};
+    if (data.cutouts && typeof data.cutouts === 'object') {
+      for (const [k, v] of Object.entries(data.cutouts)) if (known.has(norm(k)) && /^cutouts\/[a-z0-9-]+\.(webp|png)$/.test(norm(v))) cutouts[norm(k)] = norm(v);
+    }
     const bio = {};
     if (data.bio && typeof data.bio === 'object') {
-      for (const [k, v] of Object.entries(data.bio)) if (known.has(norm(k)) && v && typeof v === 'object') bio[norm(k)] = { ht: norm(v.ht), wt: Number.isFinite(+v.wt) && norm(v.wt) ? `${+v.wt} lbs` : '', schools: Array.isArray(v.schools) ? v.schools.map(norm) : [], job: norm(v.job) };
+      for (const [k, v] of Object.entries(data.bio)) if (known.has(norm(k)) && v && typeof v === 'object') bio[norm(k)] = { ht: norm(v.ht), wt: Number.isFinite(+v.wt) && norm(v.wt) ? `${+v.wt} lbs` : '', schools: Array.isArray(v.schools) ? v.schools.map(norm) : [], job: norm(v.job), last: norm(v.last), hometown: norm(v.hometown) };
     }
     const schools = {};
     if (data.schools && typeof data.schools === 'object') {
-      for (const [k, v] of Object.entries(data.schools)) if (v && /^logos\/[a-z0-9-]+\.(webp|png|svg)$/.test(norm(v.logo))) schools[norm(k)] = { name: norm(v.name) || norm(k), logo: norm(v.logo) };
+      for (const [k, v] of Object.entries(data.schools)) if (v && /^logos\/[a-z0-9-]+\.(webp|png|svg)$/.test(norm(v.logo))) schools[norm(k)] = { name: norm(v.name) || norm(k), logo: norm(v.logo), c1: /^#[0-9a-f]{6}$/i.test(norm(v.c1)) ? norm(v.c1) : '#24394A', c2: /^#[0-9a-f]{6}$/i.test(norm(v.c2)) ? norm(v.c2) : '#EFE0C4' };
     }
     for (const b of Object.values(bio)) b.schools = b.schools.filter(id => schools[id]);
-    return { title: norm(data.title) || "Jack's Bachelor Party", people, weekends, live, roster, warnings, monthName, photos, bio, schools };
+    return { title: norm(data.title) || "Jack's Bachelor Party", people, weekends, live, roster, warnings, monthName, photos, bio, schools, cutouts };
   }
 
   const answerData = (w, c) => ({ sat: w.id, person: c.person, status: c.raw });
@@ -383,6 +442,39 @@ section { margin-top: 44px; }
   }
   document.addEventListener('change', e => { if (e.target.matches && e.target.matches('select.hsel')) saveHcp(e.target); });
 
+  // Player card: a TV-style lower third in the guy's school colors.
+  function openCard(person) {
+    const model = lastModel; if (!model) return;
+    const b = model.bio[person] || { schools: [] };
+    const sch = (b.schools || []).map(id => model.schools[id]).filter(Boolean);
+    const main = sch[0] || { name: '', c1: '#24394A', c2: '#EFE0C4' };
+    let first = person, last = b.last || '';
+    if (!last && person.includes(' ')) { const parts = person.split(/\s+/); last = parts.pop(); first = parts.join(' '); }
+    const h = fmtH(hcp[person]);
+    const sub = b.hometown ? `Hometown ${b.hometown}` : (b.job || '');
+    const tickerItems = Array.from({ length: 10 }, (_, i) => sch.length ? sch[i % sch.length] : null).map(x => el('span', { class: 'tki' }, x ? el('img', { src: x.logo, alt: '' }) : null, x ? x.name : model.title));
+    const card = el('div', { class: 'pc', style: `--c1:${main.c1};--c2:${main.c2}` },
+      el('div', { class: 'pc-shade' }),
+      model.cutouts[person] ? el('img', { class: 'pc-cut', src: model.cutouts[person], alt: '' }) : null,
+      el('div', { class: 'pc-bar' },
+        el('div', { class: 'pc-logo' }, sch.map(x => el('img', { src: x.logo, alt: x.name }))),
+        el('div', { class: 'pc-id' },
+          el('div', { class: 'pc-tab' }, el('b', null, 'HCP'), ' ', h || '\u2014'),
+          el('p', { class: 'pc-name' }, el('span', { class: 'f' }, first), ' ', el('span', { class: 'l' }, last)),
+          sub ? el('p', { class: 'pc-sub' }, sub) : null)),
+      el('div', { class: 'pc-tk', 'aria-hidden': 'true' }, el('div', { class: 'pc-tkr' }, tickerItems, tickerItems.map(x => x.cloneNode(true)))));
+    $('cardbox').replaceChildren(card);
+    $('cardlabel').textContent = `${person}'s player card`;
+    const dlg = $('card');
+    if (!dlg.open) dlg.showModal();
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest && e.target.closest('[data-card]');
+    if (t) { openCard(t.dataset.card); return; }
+    const dlg = $('card');
+    if (dlg.open && (e.target === dlg || e.target.closest('.pc-x'))) dlg.close();
+  });
+
   function renderChart(model) {
     const { roster, live } = model;
     const cols = live.length ? live : model.weekends;
@@ -416,8 +508,8 @@ section { margin-top: 44px; }
             const b = model.bio[p.person] || { schools: [] };
             const logos = (b.schools || []).map(id => el('img', { class: 'logo', src: model.schools[id].logo, alt: model.schools[id].name, title: model.schools[id].name, width: 32, height: 32, loading: 'lazy' }));
             return el('tr', { data: { roster: p.person, group: g.key } },
-              el('td', { class: 'pic' }, pic(p.person)),
-              el('td', { class: 'nm' }, p.person, el('span', { class: 'no' }, String(i + 1)),
+              el('td', { class: 'pic' }, el('button', { type: 'button', class: 'face', 'aria-label': `Open ${p.person}'s player card`, data: { card: p.person } }, pic(p.person))),
+              el('td', { class: 'nm' }, el('button', { type: 'button', class: 'nmb', data: { card: p.person } }, p.person), el('span', { class: 'no' }, String(i + 1)),
                 b.job && el('span', { class: 'jobm' }, b.job),
                 (b.ht || b.wt || logos.length) && el('span', { class: 'bio' }, logos.length ? el('span', { class: 'logos' }, logos.map(x => x.cloneNode(true))) : null, [b.ht, b.wt].filter(Boolean).join(', ')),
                 el('label', { class: 'hcm' }, 'Hcp ', hcpSelect(p.person)),
@@ -466,7 +558,7 @@ section { margin-top: 44px; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '8';
+  const BUILD = '9';
   let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {

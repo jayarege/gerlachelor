@@ -79,3 +79,10 @@ his name to that table's name check and inserting his row.
 
 The roster follows the order of `people` in `data.json`: Jack, then Josh, then
 everyone else A to Z.
+
+## Player cards
+
+Tap a face or name to open a TV-style player card. It uses `cutouts/` (each guy
+with no backdrop), his first school's logo and colors (`c1`, `c2` in `schools`),
+his live handicap, `last` for the last name, and `hometown` (falls back to his job
+until a hometown is filled in).
