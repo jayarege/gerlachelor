@@ -11,15 +11,15 @@
 <meta property="og:title" content="The Gerlachelor Party">
 <meta property="og:description" content="The Gerlachelor Party in Cabo San Lucas. The roster, the trip dates, and your handicap.">
 <meta property="og:url" content="https://jayarege.github.io/gerlachelor/">
-<meta property="og:image" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=22">
-<meta property="og:image:secure_url" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=22">
+<meta property="og:image" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=23">
+<meta property="og:image:secure_url" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=23">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Gerlachelor, Cabo San Lucas: a beer with a lime and a golf flag on a green above the ocean, sun setting by El Arco">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Gerlachelor Party">
-<meta name="twitter:image" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=22">
+<meta name="twitter:image" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=23">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0F1E28">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23EFE0C4'/%3E%3Crect y='10' width='16' height='6' fill='%231D4B5B'/%3E%3Crect x='6' y='2' width='1' height='8' fill='%2313293A'/%3E%3Cpath d='M7 2 L12 3.6 L7 5.2 Z' fill='%23E8733A'/%3E%3C/svg%3E">
@@ -137,10 +137,10 @@ section { margin-top: 44px; }
 .cardlg::backdrop { background: rgba(5, 12, 18, 0.8); }
 .pc-x { position: absolute; top: 10px; right: 10px; z-index: 6; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); font: 400 28px/1 var(--body); cursor: pointer; }
 .pc-x:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
-.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=22") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
+.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=23") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
 .pc-shade { position: absolute; inset: 0; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); background: linear-gradient(180deg, rgba(10, 22, 32, 0.28) 0%, rgba(10, 22, 32, 0.45) 60%, rgba(10, 22, 32, 0.7) 100%); }
 .pc-cut { position: absolute; right: 3%; bottom: 0; height: 64%; max-width: 34%; object-fit: contain; object-position: bottom; width: auto; z-index: 3; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
-.pc-bar { position: absolute; left: 2.5%; right: 2.5%; bottom: 8%; height: 16%; z-index: 2; display: flex; background: linear-gradient(90deg, color-mix(in srgb, var(--c1) 82%, #fff) 0%, var(--c1) 35%, color-mix(in srgb, var(--c1) 70%, #000) 100%); box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.35); }
+.pc-bar { position: absolute; left: 2.5%; right: 2.5%; bottom: 8%; height: 19%; z-index: 2; display: flex; background: linear-gradient(90deg, color-mix(in srgb, var(--c1) 82%, #fff) 0%, var(--c1) 35%, color-mix(in srgb, var(--c1) 70%, #000) 100%); box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.35); }
 .pc-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 0.45cqw; background: #fff; }
 .pc-logo { flex: none; width: 20%; display: flex; align-items: center; justify-content: center; gap: 0.6cqw; padding: 0 1.6cqw 0 0.8cqw; background: linear-gradient(100deg, #F4F1EA 0 82%, transparent 82.4%); }
 .pc-logo img { height: 74%; max-width: 46%; object-fit: contain; }
@@ -158,7 +158,9 @@ section { margin-top: 44px; }
 .pc-name { margin: 0; font-size: 5.6cqw; line-height: 0.95; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; text-shadow: 0 0.2cqw 0.6cqw rgba(0, 0, 0, 0.35); }
 .pc-name .f { font-weight: 400; }
 .pc-name .l { font-weight: 800; }
-.pc-sub { margin: 0.5cqw 0 0; font-size: max(10px, 1.9cqw); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: rgba(255, 255, 255, 0.85); white-space: nowrap; }
+.pc-sub b { font-weight: 800; color: #fff; }
+.pc-sub + .pc-sub { margin-top: 0.15cqw; }
+.pc-sub { margin: 0.3cqw 0 0; font-size: max(10px, 1.75cqw); line-height: 1.1; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: rgba(255, 255, 255, 0.85); white-space: nowrap; }
 .pc-tk { position: absolute; left: 0; right: 0; bottom: 0; height: 6%; z-index: 1; overflow: hidden; background: color-mix(in srgb, var(--c1) 45%, #000); }
 .pc-tkr { display: flex; width: max-content; height: 100%; animation: tk 30s linear infinite; will-change: transform; }
 .tki { display: inline-flex; align-items: center; gap: 0.5cqw; padding: 0 2.8cqw; font-size: max(9px, 1.5cqw); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.9); white-space: nowrap; }
@@ -169,13 +171,13 @@ section { margin-top: 44px; }
 @media (max-width: 599px) {
   .pc { aspect-ratio: 4 / 5; }
   .pc-cut { height: 64%; max-width: 92%; right: auto; left: 50%; bottom: 27%; transform: translateX(-50%); z-index: 1; }
-  .pc-bar { height: 15%; bottom: 8%; z-index: 2; }
+  .pc-bar { height: 18%; bottom: 8%; z-index: 2; }
   .pc-logo { width: 24%; }
   .pc-bug { font-size: 3.6cqw; }
   .pc-id { padding-right: 3%; }
   .pc-tab { left: 50%; font-size: 3.8cqw; }
   .pc-name { font-size: 8.4cqw; }
-  .pc-sub { font-size: 3cqw; }
+  .pc-sub { font-size: 2.9cqw; }
   .pc-tk { height: 6%; }
   .tki { font-size: 2.6cqw; }
   .tki .tksep { height: 3cqw; }
@@ -266,7 +268,7 @@ section { margin-top: 44px; }
 <div class="page">
   <header>
     <h1 class="vh" id="title">The Gerlachelor Party, Cabo San Lucas</h1>
-    <img class="poster" src="poster.jpg?v=22" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
+    <img class="poster" src="poster.jpg?v=23" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
 
     <div class="meta">
       <p class="stamp" id="updated" aria-live="polite" style="margin:0">Loading the latest answers</p>
@@ -502,7 +504,6 @@ section { margin-top: 44px; }
     let first = b.first || model.shown(person), last = b.last || '';
     if (!last && first.includes(' ')) { const parts = first.split(/\s+/); last = parts.pop(); first = parts.join(' '); }
     const h = fmtH(hcp[person]);
-    const sub = b.hometown ? `Hometown ${b.hometown}` : (b.job || '');
     // ESPN-style crawl: strengths, weaknesses (None, of course) and nicknames, with the school logo between items.
     const facts = [b.strengths && ['Strengths', b.strengths], ['Weaknesses', b.weaknesses || 'None'], b.aka && b.aka.length && ['AKA', b.aka.join(', ')]].filter(Boolean);
     const sep = i => sch.length ? el('img', { class: 'tksep', src: sch[i % sch.length].logo, alt: '' }) : el('span', { class: 'tksep tkdot' });
@@ -518,7 +519,8 @@ section { margin-top: 44px; }
         el('div', { class: 'pc-id' },
           el('div', { class: 'pc-tab' }, el('b', null, 'HCP'), ' ', h || '\u2014'),
           el('p', { class: 'pc-name' }, el('span', { class: 'f' }, first), ' ', el('span', { class: 'l' }, last)),
-          sub ? el('p', { class: 'pc-sub' }, sub) : null)),
+          b.hometown && el('p', { class: 'pc-sub' }, el('b', null, 'Hometown: '), b.hometown),
+          b.job && el('p', { class: 'pc-sub' }, el('b', null, 'Occupation: '), b.job))),
       el('div', { class: 'pc-tk', 'aria-hidden': 'true' }, el('div', { class: 'pc-tkr' }, tickerItems, tickerItems.map(x => x.cloneNode(true)))));
     $('cardbox').replaceChildren(card);
     $('cardlabel').textContent = `${first} ${last}'s player card`.replace('  ', ' ');
@@ -562,7 +564,6 @@ section { margin-top: 44px; }
             el('th', { scope: 'col', class: 'pic' }, el('span', { class: 'vh' }, 'Photo')),
             el('th', { scope: 'col', class: 'nmc' }, 'Name'),
             el('th', { scope: 'col', class: 'hw-c hc' }, 'Hcp'),
-            el('th', { scope: 'col', class: 'hw-c job' }, 'Job'),
             el('th', { scope: 'col', class: 'hw-c sch' }, 'School'),
             el('th', { scope: 'col', class: 'hw-c' }, 'Ht'),
             el('th', { scope: 'col', class: 'hw-c' }, 'Wt'),
@@ -575,7 +576,6 @@ section { margin-top: 44px; }
               el('td', { class: 'pic' }, el('button', { type: 'button', class: 'face', 'aria-label': `Open ${model.shown(p.person)}'s player card`, data: { card: p.person } }, pic(p.person))),
               el('td', { class: 'nm nmc' }, el('button', { type: 'button', class: 'nmb', data: { card: p.person } }, model.shown(p.person)), el('span', { class: 'no' }, String(i + 1))),
               el('td', { class: 'hw-c hc' }, hcpSelect(p.person)),
-              el('td', { class: 'hw-c job' }, b.job || '\u2014'),
               el('td', { class: 'hw-c sch' }, logos.length ? el('span', { class: 'logos' }, logos) : '\u2014'),
               el('td', { class: 'hw-c' }, b.ht || '\u2014'),
               el('td', { class: 'hw-c' }, b.wt || '\u2014'),
@@ -640,7 +640,7 @@ section { margin-top: 44px; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '22';
+  const BUILD = '23';
   let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {
