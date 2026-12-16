@@ -1,7 +1,8 @@
 {
- "build": "12",
+ "build": "13",
  "title": "Jack's Bachelor Party",
  "showMonth": "2027-04",
+ "tripStartsDaysBeforeSat": 2,
  "people": [
   "Jack",
   "Josh",

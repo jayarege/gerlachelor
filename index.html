@@ -104,6 +104,9 @@ section { margin-top: 44px; }
 .ros .pic .ini { display: grid; place-items: center; border: 2px solid var(--sand); background: var(--line); color: var(--sand); font: 800 20px/1 var(--display); }
 .ros .nm { font-weight: 600; }
 .ros .wk-c { width: 150px; }
+.ros th.wk-c { text-decoration: none; }
+.ros .thl { text-decoration: underline; text-underline-offset: 3px; }
+.ros .thd { display: block; margin-top: 3px; font-size: 12px; font-weight: 600; text-transform: none; text-decoration: none; color: var(--muted); }
 .ros .logos { display: inline-flex; gap: 6px; vertical-align: middle; }
 .ros .logo { width: 42px; height: 42px; object-fit: contain; filter: drop-shadow(0 0 1px rgba(242, 235, 221, 0.55)); }
 .ros .hw-c { width: 90px; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -303,6 +306,7 @@ section { margin-top: 44px; }
     const showMonth = /^\d{4}-\d{2}$/.test(norm(data.showMonth)) ? norm(data.showMonth) : '';
 
     const weekends = [];
+    const lead = Number.isInteger(data.tripStartsDaysBeforeSat) && data.tripStartsDaysBeforeSat >= 0 && data.tripStartsDaysBeforeSat <= 3 ? data.tripStartsDaysBeforeSat : 2;
     for (const w of data.weekends) {
       const sat = parseDay(w && w.sat);
       if (!sat) {
@@ -328,12 +332,16 @@ section { margin-top: 44px; }
       const eventLabels = [...new Set(cells.filter(c => c.key === 'event').map(c => c.label))];
       const event = cells.length && eventLabels.length === 1 && cells.every(c => c.key === 'event') ? eventLabels[0] : '';
       const note = norm(w.note);
+      // Trips run from a few days before Saturday (Thursday by default) through Sunday.
+      const start = new Date(sat.getFullYear(), sat.getMonth(), sat.getDate() - lead);
       weekends.push({
-        id, sat, sun,
-        label: sat.getMonth() === sun.getMonth()
-          ? `${MON[sat.getMonth()]} ${sat.getDate()}-${sun.getDate()}`
-          : `${MON[sat.getMonth()]} ${sat.getDate()}-${MON[sun.getMonth()]} ${sun.getDate()}`,
-        days: `${DOW[sat.getDay()]} and ${DOW[sun.getDay()]}`,
+        id, sat, sun, start,
+        label: start.getMonth() === sun.getMonth()
+          ? `${MON[start.getMonth()]} ${start.getDate()}-${sun.getDate()}`
+          : `${MON[start.getMonth()]} ${start.getDate()}-${MON[sun.getMonth()]} ${sun.getDate()}`,
+        long: `${DOW[start.getDay()].slice(0, 3)} ${MON[start.getMonth()]} ${start.getDate()} to ${DOW[sun.getDay()].slice(0, 3)} ${MON[sun.getMonth()]} ${sun.getDate()}`,
+        span: `${DOW[start.getDay()].slice(0, 3)} to ${DOW[sun.getDay()].slice(0, 3)}`,
+        days: `${DOW[start.getDay()]} to ${DOW[sun.getDay()]}`,
         note: note.toLowerCase() === event.toLowerCase() ? '' : note,
         plans: norm(w.plans),
         cells, groups, event,
@@ -474,7 +482,7 @@ section { margin-top: 44px; }
     const cols = live.length ? live : model.weekends;
     const shortLabel = { open: 'Open', soft: 'Soft no', firm: 'Firm no', none: 'No answer' };
     const groups = [
-      { key: 'start', title: 'Starters', sub: cols.length === 2 ? `Open both weekends: ${cols[0].label} and ${cols[1].label}` : 'Open every weekend', list: roster.start },
+      { key: 'start', title: 'Starters', sub: cols.length === 2 ? `Open for both trip options: ${cols[0].long}, and ${cols[1].long}` : 'Open for every trip option', list: roster.start },
       { key: 'quest', title: 'Questionable', sub: 'Answered, but not open for all of them', list: roster.quest },
       { key: 'none', title: 'No word yet', sub: 'Hasn\'t answered for these weekends', list: roster.none },
     ].filter(g => g.list.length);
@@ -483,7 +491,7 @@ section { margin-top: 44px; }
       : el('span', { class: 'ini', 'aria-hidden': 'true' }, person.split(/\s+/).map(w => w[0]).join('').slice(0, 2));
     return el('section', { 'aria-labelledby': 'chart-h' },
       el('div', { class: 'sec-head' }, el('h2', { id: 'chart-h' }, 'Depth chart')),
-      el('p', { class: 'sec-sub' }, `${roster.start.length} of ${model.people.length} are in for every open weekend${model.monthName ? ` in ${model.monthName}` : ''}.`),
+      el('p', { class: 'sec-sub' }, `${roster.start.length} of ${model.people.length} can make every trip option${model.monthName ? ` in ${model.monthName}` : ''}. Each trip runs Thursday to Sunday.`),
       groups.map(g => el('div', { class: 'ros-grp', data: { group: g.key } },
         el('h3', null, g.title, el('span', { class: 'cnt' }, String(g.list.length))),
         el('p', null, g.sub),
@@ -497,7 +505,7 @@ section { margin-top: 44px; }
             el('th', { scope: 'col', class: 'hw-c sch' }, 'School'),
             el('th', { scope: 'col', class: 'hw-c' }, 'Ht'),
             el('th', { scope: 'col', class: 'hw-c' }, 'Wt'),
-            cols.map(w => el('th', { scope: 'col', class: 'wk-c' }, w.label)))),
+            cols.map(w => el('th', { scope: 'col', class: 'wk-c' }, el('span', { class: 'thl' }, w.label), el('span', { class: 'thd' }, w.span))))),
           el('tbody', null, g.list.map((p, i) => {
             const idx = model.people.indexOf(p.person);
             const b = model.bio[p.person] || { schools: [] };
@@ -550,7 +558,7 @@ section { margin-top: 44px; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '12';
+  const BUILD = '13';
   let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {

@@ -86,3 +86,9 @@ Tap a face or name to open a TV-style player card. It uses `cutouts/` (each guy
 with no backdrop), his first school's logo and colors (`c1`, `c2` in `schools`),
 his live handicap, `last` for the last name, and `hometown` (falls back to his job
 until a hometown is filled in).
+
+## Trip dates
+
+Each weekend is keyed by its Saturday (`sat`), but the page shows the whole trip,
+starting `tripStartsDaysBeforeSat` days earlier (2 = Thursday). So `2027-04-03`
+shows as Apr 1-4, Thu to Sun.
