@@ -11,15 +11,15 @@
 <meta property="og:title" content="The Gerlachelor Party">
 <meta property="og:description" content="The Gerlachelor Party in Cabo San Lucas. The roster, the trip dates, and your handicap.">
 <meta property="og:url" content="https://jayarege.github.io/gerlachelor/">
-<meta property="og:image" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=28">
-<meta property="og:image:secure_url" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=28">
+<meta property="og:image" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=29">
+<meta property="og:image:secure_url" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=29">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Gerlachelor, Cabo San Lucas: a beer with a lime and a golf flag on a green above the ocean, sun setting by El Arco">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Gerlachelor Party">
-<meta name="twitter:image" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=28">
+<meta name="twitter:image" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=29">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0F1E28">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23EFE0C4'/%3E%3Crect y='10' width='16' height='6' fill='%231D4B5B'/%3E%3Crect x='6' y='2' width='1' height='8' fill='%2313293A'/%3E%3Cpath d='M7 2 L12 3.6 L7 5.2 Z' fill='%23E8733A'/%3E%3C/svg%3E">
@@ -138,7 +138,7 @@ section { margin-top: 44px; }
 .cardlg::backdrop { background: rgba(5, 12, 18, 0.8); }
 .pc-x { position: absolute; top: 10px; right: 10px; z-index: 6; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); font: 400 28px/1 var(--body); cursor: pointer; }
 .pc-x:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
-.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=28") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
+.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=29") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
 .pc-shade { position: absolute; inset: 0; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); background: linear-gradient(180deg, rgba(10, 22, 32, 0.28) 0%, rgba(10, 22, 32, 0.45) 60%, rgba(10, 22, 32, 0.7) 100%); }
 .pc-cut { position: absolute; right: 3%; bottom: 0; height: 64%; max-width: 34%; object-fit: contain; object-position: bottom; width: auto; z-index: 3; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
 .pc-bar { position: absolute; left: 2.5%; right: 2.5%; bottom: 8%; height: 19%; z-index: 2; display: flex; background: linear-gradient(90deg, color-mix(in srgb, var(--c1) 82%, #fff) 0%, var(--c1) 35%, color-mix(in srgb, var(--c1) 70%, #000) 100%); box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.35); }
@@ -271,13 +271,13 @@ section { margin-top: 44px; }
 <div class="page">
   <header>
     <h1 class="vh" id="title">The Gerlachelor Party, Cabo San Lucas</h1>
-    <img class="poster" src="poster.jpg?v=28" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
+    <img class="poster" src="poster.jpg?v=29" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
 
     <div class="meta">
       <p class="stamp" id="updated" aria-live="polite" style="margin:0">Loading the latest answers</p>
       <ul class="legend" aria-label="What the colors mean">
         <li><span class="sq open"></span>Open</li>
-        <li><span class="sq soft"></span>Soft no or festival</li>
+        <li><span class="sq soft"></span>Maybe or festival</li>
         <li><span class="sq firm"></span>Firm no</li>
         <li><span class="sq"></span>No answer</li>
       </ul>
@@ -315,7 +315,7 @@ section { margin-top: 44px; }
 
   // The three standard answers. Anything else typed into data.json (a festival,
   // a wedding) shows in yellow under its own name.
-  const STANDARD = { 'open': { key: 'open', label: 'Open' }, 'soft no': { key: 'soft', label: 'Soft no' }, 'firm no': { key: 'firm', label: 'Firm no' } };
+  const STANDARD = { 'open': { key: 'open', label: 'Open' }, 'maybe': { key: 'soft', label: 'Maybe' }, 'soft no': { key: 'soft', label: 'Maybe' }, 'firm no': { key: 'firm', label: 'Firm no' } };
   const NONE = { key: 'none', label: 'No answer' };
 
   const $ = id => document.getElementById(id);
@@ -371,7 +371,7 @@ section { margin-top: 44px; }
       const groups = [];
       const push = (key, label) => { const c = cells.filter(x => x.key === key && x.label === label); if (c.length) groups.push({ key, label, cells: c }); };
       push('open', 'Open');
-      push('soft', 'Soft no');
+      push('soft', 'Maybe');
       for (const label of [...new Set(cells.filter(c => c.key === 'event').map(c => c.label))]) push('event', label);
       push('firm', 'Firm no');
       push('none', 'No answer');
@@ -552,7 +552,7 @@ section { margin-top: 44px; }
   function renderChart(model) {
     const { roster, live } = model;
     const cols = live.length ? live : model.weekends;
-    const shortLabel = { open: 'Open', soft: 'Soft no', firm: 'Firm no', none: 'No answer' };
+    const shortLabel = { open: 'Open', soft: 'Maybe', firm: 'Firm no', none: 'No answer' };
     // One roster in the order of data.json's people list.
     const byName = new Map([...roster.start, ...roster.quest, ...roster.none].map(p => [p.person, p]));
     const groups = [{ key: 'all', title: 'Roster', list: model.people.map(p => byName.get(p)).filter(Boolean) }];
@@ -609,10 +609,10 @@ section { margin-top: 44px; }
     for (let n = 1; n <= days; n++) {
       const d = new Date(y, m - 1, n), x = info.get(iso(d)) || { ev: [] };
       const cls = ['cd', x.trip && 'tr', x.ev.length && (x.trip ? 'clash' : 'ev')].filter(Boolean).join(' ');
-      const said = [x.trip && `Trip ${x.trip.n}`, ...x.ev.map(e => e.name)].filter(Boolean).join(', ');
+      const said = [x.trip && `Option ${x.trip.n}`, ...x.ev.map(e => e.name)].filter(Boolean).join(', ');
       cells.push(el('li', { class: cls, 'aria-label': `${MONTH[m - 1]} ${n}${said ? `, ${said}` : ''}` },
         el('span', { class: 'dn' }, String(n)),
-        x.tripFirst ? el('span', { class: 'cl' }, `Trip ${x.trip.n}`) : null,
+        x.tripFirst ? el('span', { class: 'cl' }, `Option ${x.trip.n}`) : null,
         x.ev.filter(e => e.first).map(e => el('span', { class: x.trip ? 'cl cl-ev' : 'cl' }, e.name))));
     }
     const clashes = trips.map(t => ({ t, names: [...new Set(model.events.filter(e => e.from <= t.w.sun && e.to >= t.w.start).map(e => e.name))] })).filter(c => c.names.length);
@@ -627,12 +627,12 @@ section { margin-top: 44px; }
             el('li', null, el('i', { class: 'k ev' }), 'Coachella or Stagecoach'))),
         el('div', { class: 'trips' }, trips.map(({ w, n }) =>
           el('article', { class: 'trip', data: { week: w.id } },
-            el('h3', null, `Trip ${n}`, w.lead && trips.length > 1 && el('span', { class: 'lead' }, 'Most open')),
+            el('h3', null, `Option ${n}`, w.lead && trips.length > 1 && el('span', { class: 'lead' }, 'Most open')),
             el('p', { class: 'days' }, w.long),
             el('p', { class: 'tally', data: { tally: w.id, open: w.open, total: w.total } }, el('b', null, String(w.open)), `of ${w.total} open`),
             el('div', { class: 'strip', 'aria-hidden': 'true' }, w.groups.flatMap(g => g.cells.map(() => el('i', { class: g.key })))),
             w.plans && el('p', { class: 'note' }, `Plan: ${w.plans}`))),
-          clashes.map(c => el('p', { class: 'note clash-note' }, `Heads up: Trip ${c.t.n} overlaps ${c.names.join(' and ')}.`)))));
+          clashes.map(c => el('p', { class: 'note clash-note' }, `Heads up: Option ${c.t.n} overlaps ${c.names.join(' and ')}.`)))));
   }
 
   function showNotice(lines) {
@@ -646,7 +646,7 @@ section { margin-top: 44px; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '28';
+  const BUILD = '29';
   let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {

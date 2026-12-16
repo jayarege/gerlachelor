@@ -1,5 +1,5 @@
 {
- "build": "28",
+ "build": "29",
  "title": "The Gerlachelor Party",
  "showMonth": "2027-04",
  "tripStartsDaysBeforeSat": 2,
@@ -388,7 +388,8 @@
     "Luke": "Open",
     "Scotty": "Open",
     "Danny": "Open",
-    "Jack": "Open"
+    "Jack": "Open",
+    "Patrick": "Maybe"
    }
   },
   {
@@ -429,7 +430,8 @@
     "Luke": "Open",
     "Scotty": "Open",
     "Danny": "Open",
-    "Jack": "Open"
+    "Jack": "Open",
+    "Patrick": "Maybe"
    }
   },
   {
