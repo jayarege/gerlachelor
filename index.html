@@ -557,11 +557,17 @@ section { margin-top: 44px; }
     if (busy) return;
     busy = true;
     try {
-      const hcpJob = loadHcp();
+      let raced = false;
+      const hcpJob = loadHcp().then(changed => {
+        // A slow handicap answer that missed this round still gets shown.
+        const busyPicking = document.activeElement && document.activeElement.matches && document.activeElement.matches('select.hsel');
+        if (raced && changed && lastModel && !busyPicking) $('board').replaceChildren(renderChart(lastModel), renderWeeks(lastModel));
+        return changed;
+      });
       const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const text = await res.text();
-      const hcpChanged = await Promise.race([hcpJob, new Promise(r => setTimeout(() => r(false), 800))]);
+      const hcpChanged = await Promise.race([hcpJob, new Promise(r => setTimeout(() => { raced = true; r(false); }, 800))]);
       const editing = document.activeElement && document.activeElement.matches && document.activeElement.matches('select.hsel');
       if (text === lastText) {
         if (hcpChanged && lastModel && !editing) $('board').replaceChildren(renderChart(lastModel), renderWeeks(lastModel));
