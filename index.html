@@ -405,11 +405,11 @@ section { margin-top: 44px; }
           el('thead', null, el('tr', null,
             el('th', { scope: 'col' }, el('span', { class: 'vh' }, 'Photo')),
             el('th', { scope: 'col' }, 'Name'),
+            el('th', { scope: 'col', class: 'hw-c hc' }, 'Hcp'),
             el('th', { scope: 'col', class: 'hw-c job' }, 'Job'),
             el('th', { scope: 'col', class: 'hw-c sch' }, 'School'),
             el('th', { scope: 'col', class: 'hw-c' }, 'Ht'),
             el('th', { scope: 'col', class: 'hw-c' }, 'Wt'),
-            el('th', { scope: 'col', class: 'hw-c hc' }, 'Hcp'),
             cols.map(w => el('th', { scope: 'col', class: 'wk-c' }, w.label)))),
           el('tbody', null, g.list.map((p, i) => {
             const idx = model.people.indexOf(p.person);
@@ -422,11 +422,11 @@ section { margin-top: 44px; }
                 (b.ht || b.wt || logos.length) && el('span', { class: 'bio' }, logos.length ? el('span', { class: 'logos' }, logos.map(x => x.cloneNode(true))) : null, [b.ht, b.wt].filter(Boolean).join(', ')),
                 el('label', { class: 'hcm' }, 'Hcp ', hcpSelect(p.person)),
                 p.why && el('span', { class: 'why' }, p.why)),
+              el('td', { class: 'hw-c hc' }, hcpSelect(p.person)),
               el('td', { class: 'hw-c job' }, b.job || '\u2014'),
               el('td', { class: 'hw-c sch' }, logos.length ? el('span', { class: 'logos' }, logos) : '\u2014'),
               el('td', { class: 'hw-c' }, b.ht || '\u2014'),
               el('td', { class: 'hw-c' }, b.wt || '\u2014'),
-              el('td', { class: 'hw-c hc' }, hcpSelect(p.person)),
               cols.map(w => { const c = w.cells[idx]; return el('td', null, el('span', { class: `st ${c.key}` }, c.key === 'event' ? c.label : shortLabel[c.key])); }));
           }))))));
   }
@@ -466,7 +466,7 @@ section { margin-top: 44px; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '7';
+  const BUILD = '8';
   let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {

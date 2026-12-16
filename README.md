@@ -74,3 +74,8 @@ and it saves to the `bp_handicaps` table in the Sceen Supabase project. The page
 public key can only read that table and change the `handicap` column of its 15 rows;
 it can't add, delete or rename anyone. Adding a new guy to the roster means adding
 his name to that table's name check and inserting his row.
+
+## Order
+
+The roster follows the order of `people` in `data.json`: Jack, then Josh, then
+everyone else A to Z.

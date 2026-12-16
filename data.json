@@ -1,23 +1,23 @@
 {
- "build": "7",
+ "build": "8",
  "title": "Jack's Bachelor Party",
  "showMonth": "2027-04",
  "people": [
-  "Chad",
-  "Kyle",
-  "Tiegen",
-  "Brian",
-  "Dane",
+  "Jack",
   "Josh",
-  "Patrick",
-  "Cooper",
   "Bones",
-  "Luke",
-  "Scotty",
+  "Brian",
+  "Chad",
+  "Cooper",
+  "Dane",
   "Danny",
-  "Jonny Newton",
   "Jagger",
-  "Jack"
+  "Jonny Newton",
+  "Kyle",
+  "Luke",
+  "Patrick",
+  "Scotty",
+  "Tiegen"
  ],
  "photos": {
   "Chad": "headshots/chad.webp",
@@ -201,7 +201,11 @@
     "Bones": "Open",
     "Luke": "Open",
     "Scotty": "Open",
-    "Danny": "Open"
+    "Danny": "Open",
+    "Patrick": "Open",
+    "Jonny Newton": "Open",
+    "Jagger": "Open",
+    "Jack": "Open"
    }
   },
   {
@@ -241,7 +245,11 @@
     "Bones": "Open",
     "Luke": "Open",
     "Scotty": "Open",
-    "Danny": "Open"
+    "Danny": "Open",
+    "Patrick": "Open",
+    "Jonny Newton": "Open",
+    "Jagger": "Open",
+    "Jack": "Open"
    }
   },
   {
