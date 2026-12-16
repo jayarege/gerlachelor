@@ -1,5 +1,5 @@
 {
- "build": "18",
+ "build": "19",
  "title": "The Gerlachelor Party",
  "showMonth": "2027-04",
  "tripStartsDaysBeforeSat": 2,
@@ -327,7 +327,7 @@
    ],
    "job": "Medical Devices",
    "last": "Newton",
-   "hometown": "Orange County, CA",
+   "hometown": "Rancho Santa Margarita, CA",
    "first": "Jonny",
    "display": "Jonny",
    "strengths": "Trump Impression",
