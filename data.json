@@ -121,9 +121,13 @@
    "job": "Tech Sales",
    "last": "Bourgeois",
    "hometown": "",
-   "strengths": "",
-   "weaknesses": "None",
-   "aka": []
+   "strengths": "Drinking",
+   "weaknesses": "Drinking",
+   "aka": [
+    "Bucky",
+    "Bucky Kentucky",
+    "The Big Fella"
+   ]
   },
   "Kyle": {
    "ht": "5'10\"",
@@ -162,7 +166,10 @@
    "hometown": "",
    "strengths": "",
    "weaknesses": "Mini Cooper",
-   "aka": []
+   "aka": [
+    "Bry Guy",
+    "Bigfoot"
+   ]
   },
   "Dane": {
    "ht": "6'2\"",
@@ -215,7 +222,7 @@
    "job": "Asset Management",
    "last": "McCarthy",
    "hometown": "",
-   "strengths": "",
+   "strengths": "Presentations",
    "weaknesses": "None",
    "aka": []
   },
