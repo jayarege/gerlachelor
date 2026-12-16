@@ -1,6 +1,6 @@
 # Bachelor party weekends
 
-Jack's Bachelor Party in Cabo: a depth chart of who is in, then the April weekends. Live page: https://jayarege.github.io/gerlachelor/
+The Gerlachelor: Jack's bachelor party in Cabo. One roster, then an April calendar. Live page: https://jayarege.github.io/gerlachelor/
 
 The page is `index.html`. Every answer lives in `data.json`. Change `data.json` and the page follows.
 
