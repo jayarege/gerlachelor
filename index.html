@@ -141,7 +141,7 @@ section { margin-top: 44px; }
 .pc-shade { position: absolute; inset: 0; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); background: linear-gradient(180deg, rgba(10, 22, 32, 0.28) 0%, rgba(10, 22, 32, 0.45) 60%, rgba(10, 22, 32, 0.7) 100%); }
 .pc-cut { position: absolute; right: 3%; bottom: 0; height: 64%; max-width: 34%; object-fit: contain; object-position: bottom; width: auto; z-index: 3; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
 .pc-bar { position: absolute; left: 2.5%; right: 2.5%; bottom: 8%; height: 16%; z-index: 2; display: flex; background: linear-gradient(90deg, color-mix(in srgb, var(--c1) 82%, #fff) 0%, var(--c1) 35%, color-mix(in srgb, var(--c1) 70%, #000) 100%); box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.35); }
-.pc-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 0.45cqw; background: var(--c2); }
+.pc-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 0.45cqw; background: #fff; }
 .pc-logo { flex: none; width: 20%; display: flex; align-items: center; justify-content: center; gap: 0.6cqw; padding: 0 1.6cqw 0 0.8cqw; background: linear-gradient(100deg, #F4F1EA 0 82%, transparent 82.4%); }
 .pc-logo img { height: 74%; max-width: 46%; object-fit: contain; }
 .pc-logo img:only-child { max-width: 82%; }
@@ -154,8 +154,10 @@ section { margin-top: 44px; }
 .pc-sub { margin: 0.5cqw 0 0; font-size: max(10px, 1.9cqw); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: rgba(255, 255, 255, 0.85); white-space: nowrap; }
 .pc-tk { position: absolute; left: 0; right: 0; bottom: 0; height: 6%; z-index: 1; overflow: hidden; background: color-mix(in srgb, var(--c1) 45%, #000); }
 .pc-tkr { display: flex; width: max-content; height: 100%; animation: tk 40s linear infinite; }
-.tki { display: inline-flex; align-items: center; gap: 0.8cqw; padding: 0 2.4cqw; font-size: max(9px, 1.5cqw); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.72); white-space: nowrap; }
-.tki img { height: 1.9cqw; width: auto; opacity: 0.85; }
+.tki { display: inline-flex; align-items: center; gap: 0.5cqw; padding: 0 2.8cqw; font-size: max(9px, 1.5cqw); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.9); white-space: nowrap; }
+.tki .tksep { height: 1.9cqw; width: auto; opacity: 0.9; margin-right: 1.2cqw; }
+.tki .tkdot { display: inline-block; width: 0.8cqw; height: 0.8cqw; border-radius: 50%; background: #fff; }
+.tki b { color: #fff; font-weight: 800; margin-right: 0.2cqw; }
 @keyframes tk { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .pc-tkr { animation: none; } }
 @media (max-width: 599px) {
@@ -169,7 +171,8 @@ section { margin-top: 44px; }
   .pc-sub { font-size: 3cqw; }
   .pc-tk { height: 6%; }
   .tki { font-size: 2.6cqw; }
-  .tki img { height: 3cqw; }
+  .tki .tksep { height: 3cqw; }
+  .tki .tkdot { width: 1.4cqw; height: 1.4cqw; }
 }
 
 
@@ -417,7 +420,7 @@ section { margin-top: 44px; }
     }
     const bio = {};
     if (data.bio && typeof data.bio === 'object') {
-      for (const [k, v] of Object.entries(data.bio)) if (known.has(norm(k)) && v && typeof v === 'object') bio[norm(k)] = { ht: norm(v.ht), wt: Number.isFinite(+v.wt) && norm(v.wt) ? `${+v.wt} lbs` : '', schools: Array.isArray(v.schools) ? v.schools.map(norm) : [], job: norm(v.job), last: norm(v.last), first: norm(v.first), display: norm(v.display), hometown: norm(v.hometown) };
+      for (const [k, v] of Object.entries(data.bio)) if (known.has(norm(k)) && v && typeof v === 'object') bio[norm(k)] = { ht: norm(v.ht), wt: Number.isFinite(+v.wt) && norm(v.wt) ? `${+v.wt} lbs` : '', schools: Array.isArray(v.schools) ? v.schools.map(norm) : [], job: norm(v.job), last: norm(v.last), first: norm(v.first), display: norm(v.display), hometown: norm(v.hometown), strengths: norm(v.strengths), weaknesses: norm(v.weaknesses), aka: (Array.isArray(v.aka) ? v.aka : [v.aka]).map(norm).filter(Boolean) };
     }
     const schools = {};
     if (data.schools && typeof data.schools === 'object') {
@@ -493,7 +496,10 @@ section { margin-top: 44px; }
     if (!last && first.includes(' ')) { const parts = first.split(/\s+/); last = parts.pop(); first = parts.join(' '); }
     const h = fmtH(hcp[person]);
     const sub = b.hometown ? `Hometown ${b.hometown}` : (b.job || '');
-    const tickerItems = Array.from({ length: 10 }, (_, i) => sch.length ? sch[i % sch.length] : null).map(x => el('span', { class: 'tki' }, x ? el('img', { src: x.logo, alt: '' }) : null, x ? x.name : model.title));
+    // ESPN-style crawl: strengths, weaknesses (None, of course) and nicknames, with the school logo between items.
+    const facts = [b.strengths && ['Strengths', b.strengths], ['Weaknesses', b.weaknesses || 'None'], b.aka && b.aka.length && ['AKA', b.aka.join(', ')]].filter(Boolean);
+    const sep = i => sch.length ? el('img', { class: 'tksep', src: sch[i % sch.length].logo, alt: '' }) : el('span', { class: 'tksep tkdot' });
+    const tickerItems = Array.from({ length: Math.max(6, facts.length * 3) }, (_, i) => { const [k, v] = facts[i % facts.length]; return el('span', { class: 'tki' }, sep(i), el('b', null, `${k}:`), ' ', v); });
     const card = el('div', { class: 'pc', style: `--c1:${main.c1};--c2:${main.c2}` },
       el('div', { class: 'pc-shade' }),
       model.cutouts[person] ? el('img', { class: 'pc-cut', src: model.cutouts[person], alt: '' }) : null,
@@ -613,7 +619,7 @@ section { margin-top: 44px; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '17';
+  const BUILD = '18';
   let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {

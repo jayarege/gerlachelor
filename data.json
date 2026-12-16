@@ -1,5 +1,5 @@
 {
- "build": "17",
+ "build": "18",
  "title": "The Gerlachelor Party",
  "showMonth": "2027-04",
  "tripStartsDaysBeforeSat": 2,
@@ -120,7 +120,10 @@
    ],
    "job": "Tech Sales",
    "last": "Bourgeois",
-   "hometown": ""
+   "hometown": "",
+   "strengths": "",
+   "weaknesses": "None",
+   "aka": []
   },
   "Kyle": {
    "ht": "5'10\"",
@@ -130,7 +133,10 @@
    ],
    "job": "Wealth Management",
    "last": "McCarthy",
-   "hometown": ""
+   "hometown": "",
+   "strengths": "",
+   "weaknesses": "None",
+   "aka": []
   },
   "Tiegen": {
    "ht": "5'8\"",
@@ -140,7 +146,10 @@
    ],
    "job": "CPG Sales",
    "last": "Bagnall",
-   "hometown": ""
+   "hometown": "",
+   "strengths": "",
+   "weaknesses": "None",
+   "aka": []
   },
   "Brian": {
    "ht": "6'7\"",
@@ -150,7 +159,10 @@
    ],
    "job": "CPG Sales",
    "last": "Bergman",
-   "hometown": ""
+   "hometown": "",
+   "strengths": "",
+   "weaknesses": "None",
+   "aka": []
   },
   "Dane": {
    "ht": "6'2\"",
@@ -160,7 +172,10 @@
    ],
    "job": "Tech Sales",
    "last": "Rozas",
-   "hometown": ""
+   "hometown": "",
+   "strengths": "",
+   "weaknesses": "None",
+   "aka": []
   },
   "Josh": {
    "ht": "5'11\"",
@@ -170,7 +185,10 @@
    ],
    "job": "Real Estate",
    "last": "Gerlach",
-   "hometown": ""
+   "hometown": "",
+   "strengths": "",
+   "weaknesses": "None",
+   "aka": []
   },
   "Patrick": {
    "ht": "6'6\"",
@@ -180,7 +198,10 @@
    ],
    "job": "Athlete",
    "last": "O'Brien",
-   "hometown": ""
+   "hometown": "",
+   "strengths": "",
+   "weaknesses": "None",
+   "aka": []
   },
   "Cooper": {
    "ht": "5'8\"",
@@ -190,7 +211,10 @@
    ],
    "job": "Asset Management",
    "last": "McCarthy",
-   "hometown": ""
+   "hometown": "",
+   "strengths": "",
+   "weaknesses": "None",
+   "aka": []
   },
   "Bones": {
    "ht": "5'11\"",
@@ -203,7 +227,10 @@
    "last": "Buoncristiani",
    "hometown": "",
    "first": "Matt",
-   "display": "Bones"
+   "display": "Bones",
+   "strengths": "",
+   "weaknesses": "None",
+   "aka": []
   },
   "Luke": {
    "ht": "6'0\"",
@@ -213,7 +240,10 @@
    ],
    "job": "GTM Strategy",
    "last": "Newquist",
-   "hometown": ""
+   "hometown": "",
+   "strengths": "",
+   "weaknesses": "None",
+   "aka": []
   },
   "Scotty": {
    "ht": "6'2\"",
@@ -223,7 +253,10 @@
    ],
    "job": "Finance",
    "last": "Searl",
-   "hometown": ""
+   "hometown": "",
+   "strengths": "",
+   "weaknesses": "None",
+   "aka": []
   },
   "Danny": {
    "ht": "6'1\"",
@@ -233,7 +266,10 @@
    ],
    "job": "Biotech Sales",
    "last": "Romero",
-   "hometown": ""
+   "hometown": "",
+   "strengths": "",
+   "weaknesses": "None",
+   "aka": []
   },
   "Jonny Newton": {
    "ht": "5'11\"",
@@ -245,7 +281,10 @@
    "last": "Newton",
    "hometown": "",
    "first": "Jonny",
-   "display": "Jonny"
+   "display": "Jonny",
+   "strengths": "",
+   "weaknesses": "None",
+   "aka": []
   },
   "Jagger": {
    "ht": "5'10\"",
@@ -255,7 +294,10 @@
    ],
    "job": "Firefighter",
    "last": "Gin",
-   "hometown": ""
+   "hometown": "",
+   "strengths": "",
+   "weaknesses": "None",
+   "aka": []
   },
   "Jack": {
    "ht": "6'4\"",
@@ -266,7 +308,13 @@
    ],
    "job": "Aerospace Sales",
    "last": "Gerlach",
-   "hometown": ""
+   "hometown": "",
+   "strengths": "",
+   "weaknesses": "None",
+   "aka": [
+    "Lackey",
+    "Marfans"
+   ]
   }
  },
  "weekends": [
