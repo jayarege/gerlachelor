@@ -11,15 +11,15 @@
 <meta property="og:title" content="The Gerlachelor Party">
 <meta property="og:description" content="The Gerlachelor Party in Cabo San Lucas. The roster, the trip dates, and your handicap.">
 <meta property="og:url" content="https://jayarege.github.io/gerlachelor/">
-<meta property="og:image" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=31">
-<meta property="og:image:secure_url" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=31">
+<meta property="og:image" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=32">
+<meta property="og:image:secure_url" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=32">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Gerlachelor, Cabo San Lucas: a beer with a lime and a golf flag on a green above the ocean, sun setting by El Arco">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Gerlachelor Party">
-<meta name="twitter:image" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=31">
+<meta name="twitter:image" content="https://jayarege.github.io/gerlachelor/preview.jpg?v=32">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0F1E28">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23EFE0C4'/%3E%3Crect y='10' width='16' height='6' fill='%231D4B5B'/%3E%3Crect x='6' y='2' width='1' height='8' fill='%2313293A'/%3E%3Cpath d='M7 2 L12 3.6 L7 5.2 Z' fill='%23E8733A'/%3E%3C/svg%3E">
@@ -138,7 +138,7 @@ section { margin-top: 44px; }
 .cardlg::backdrop { background: rgba(5, 12, 18, 0.8); }
 .pc-x { position: absolute; top: 10px; right: 10px; z-index: 6; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); font: 400 28px/1 var(--body); cursor: pointer; }
 .pc-x:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
-.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=31") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
+.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=32") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
 .pc-shade { position: absolute; inset: 0; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); background: linear-gradient(180deg, rgba(10, 22, 32, 0.28) 0%, rgba(10, 22, 32, 0.45) 60%, rgba(10, 22, 32, 0.7) 100%); }
 .pc-cut { position: absolute; right: 3%; bottom: 0; height: 64%; max-width: 34%; object-fit: contain; object-position: bottom; width: auto; z-index: 3; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
 .pc-bar { position: absolute; left: 2.5%; right: 2.5%; bottom: 8%; height: 19%; z-index: 2; display: flex; background: linear-gradient(90deg, color-mix(in srgb, var(--c1) 82%, #fff) 0%, var(--c1) 35%, color-mix(in srgb, var(--c1) 70%, #000) 100%); box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.35); }
@@ -167,6 +167,9 @@ section { margin-top: 44px; }
 .pc-tkr { display: flex; width: max-content; height: 100%; animation: tk 30s linear infinite; will-change: transform; }
 .tki { display: inline-flex; align-items: center; gap: 0.5cqw; padding: 0 2.8cqw; font-size: max(9px, 1.5cqw); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.9); white-space: nowrap; }
 .tki .tksep { height: 1.9cqw; width: auto; opacity: 0.9; margin-right: 1.2cqw; }
+.tki .tkpair { display: inline-flex; align-items: center; gap: 0.5cqw; margin-right: 1.2cqw; }
+.tki .tkpair .tksep { margin-right: 0; }
+.tki .tkslash { display: inline-block; width: 0.25cqw; height: 2.4cqw; background: rgba(255, 255, 255, 0.75); transform: skewX(-24deg); }
 .tki .tkdot { display: inline-block; width: 0.8cqw; height: 0.8cqw; border-radius: 50%; background: #fff; }
 .tki b { color: #fff; font-weight: 800; margin-right: 0.2cqw; }
 @keyframes tk { to { transform: translateX(-50%); } }
@@ -184,6 +187,7 @@ section { margin-top: 44px; }
   .pc-tk { height: 6%; }
   .tki { font-size: 2.6cqw; }
   .tki .tksep { height: 3cqw; }
+  .tki .tkslash { width: 0.4cqw; height: 3.6cqw; }
   .tki .tkdot { width: 1.4cqw; height: 1.4cqw; }
 }
 
@@ -272,7 +276,7 @@ section { margin-top: 44px; }
 <div class="page">
   <header>
     <h1 class="vh" id="title">The Gerlachelor Party, Cabo San Lucas</h1>
-    <img class="poster" src="poster.jpg?v=31" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
+    <img class="poster" src="poster.jpg?v=32" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
 
     <div class="meta">
       <p class="stamp" id="updated" aria-live="polite" style="margin:0">Loading the latest answers</p>
@@ -510,7 +514,9 @@ section { margin-top: 44px; }
     const h = fmtH(hcp[person]);
     // ESPN-style crawl: strengths, weaknesses (None, of course) and nicknames, with the school logo between items.
     const facts = [b.strengths && ['Strengths', b.strengths], ['Weaknesses', b.weaknesses || 'None'], b.aka && b.aka.length && ['AKA', b.aka.join(', ')]].filter(Boolean);
-    const sep = i => sch.length ? el('img', { class: 'tksep', src: sch[i % sch.length].logo, alt: '' }) : el('span', { class: 'tksep tkdot' });
+    const sep = () => sch.length > 1
+      ? el('span', { class: 'tkpair' }, el('img', { class: 'tksep', src: sch[0].logo, alt: '' }), el('i', { class: 'tkslash' }), el('img', { class: 'tksep', src: sch[1].logo, alt: '' }))
+      : sch.length ? el('img', { class: 'tksep', src: sch[0].logo, alt: '' }) : el('span', { class: 'tksep tkdot' });
     const tickerItems = Array.from({ length: Math.max(6, facts.length * 3) }, (_, i) => { const [k, v] = facts[i % facts.length]; return el('span', { class: 'tki' }, sep(i), el('b', null, `${k}:`), ' ', v); });
     const card = el('div', { class: 'pc', style: `--c1:${main.c1};--c2:${main.c2}` },
       el('div', { class: 'pc-shade' }),
@@ -647,7 +653,7 @@ section { margin-top: 44px; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '31';
+  const BUILD = '32';
   let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {
