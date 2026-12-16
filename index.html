@@ -172,6 +172,38 @@ section { margin-top: 44px; }
   .tki img { height: 3cqw; }
 }
 
+
+/* April calendar */
+.calwrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.calhd, .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.calhd li { padding: 0 0 6px 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.cd { position: relative; min-height: 78px; padding: 6px; border-radius: 3px; background: var(--surface); overflow: hidden; }
+.cd.pad { background: transparent; }
+.cd .dn { font-weight: 700; font-variant-numeric: tabular-nums; }
+.cd .cl { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; line-height: 1.2; }
+.cd.tr { background: var(--open-bg); color: var(--open-ink); box-shadow: inset 0 0 0 1px var(--open-solid); }
+.cd.ev { background: var(--soft-bg); color: var(--soft-ink); }
+.cd.clash { background: linear-gradient(180deg, var(--open-bg) 0 72%, var(--soft-bg) 72%); color: var(--open-ink); box-shadow: inset 0 0 0 1px var(--open-solid); }
+.cd .cl-ev { position: absolute; left: 6px; right: 4px; bottom: 4px; color: var(--soft-ink); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.calkey { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+.calkey li { display: flex; align-items: center; gap: 7px; }
+.calkey .k { width: 12px; height: 12px; border-radius: 2px; }
+.calkey .k.tr { background: var(--open-solid); }
+.calkey .k.ev { background: var(--soft-solid); }
+.trips { display: grid; gap: 16px; }
+.trip { padding: 14px 4px 4px; border-top: 1px solid var(--line); }
+.trip h3 { margin: 0; font: 800 30px/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
+.trip .days { margin: 4px 0 0; font-size: 15px; color: var(--ink); }
+.clash-note { margin: 4px 0 0; color: var(--soft-ink); }
+@media (max-width: 899px) { .calwrap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 599px) {
+  .calhd, .cal { gap: 3px; }
+  .calhd li { padding-left: 2px; font-size: 11px; }
+  .cd { min-height: 58px; padding: 4px; overflow: visible; }
+  .cd .cl { position: relative; z-index: 1; font-size: 10px; white-space: nowrap; }
+  .cd .cl-ev { position: absolute; left: 3px; right: auto; overflow: visible; font-size: 9px; }
+}
+
 /* April */
 .weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
 .wk { padding: 16px 4px 4px; border-top: 1px solid var(--line); }
@@ -392,7 +424,14 @@ section { margin-top: 44px; }
       for (const [k, v] of Object.entries(data.schools)) if (v && /^logos\/[a-z0-9-]+\.(webp|png|svg)$/.test(norm(v.logo))) schools[norm(k)] = { name: norm(v.name) || norm(k), logo: norm(v.logo), c1: /^#[0-9a-f]{6}$/i.test(norm(v.c1)) ? norm(v.c1) : '#24394A', c2: /^#[0-9a-f]{6}$/i.test(norm(v.c2)) ? norm(v.c2) : '#EFE0C4' };
     }
     for (const b of Object.values(bio)) b.schools = b.schools.filter(id => schools[id]);
-    return { title: norm(data.title) || "Jack's Bachelor Party", people, weekends, live, roster, warnings, monthName, photos, bio, schools, cutouts, shown: person => (bio[person] && bio[person].display) || person };
+    const events = [];
+    if (data.calendar && Array.isArray(data.calendar.events)) {
+      for (const e of data.calendar.events) {
+        const from = parseDay(e && e.from), to = parseDay(e && e.to);
+        if (from && to && to >= from && norm(e.name)) events.push({ name: norm(e.name), from, to });
+      }
+    }
+    return { title: norm(data.title) || "Jack's Bachelor Party", people, weekends, live, roster, warnings, monthName, photos, bio, schools, cutouts, events, showMonth, shown: person => (bio[person] && bio[person].display) || person };
   }
 
   const answerData = (w, c) => ({ sat: w.id, person: c.person, status: c.raw });
@@ -519,32 +558,54 @@ section { margin-top: 44px; }
               el('td', { class: 'hw-c sch' }, logos.length ? el('span', { class: 'logos' }, logos) : '\u2014'),
               el('td', { class: 'hw-c' }, b.ht || '\u2014'),
               el('td', { class: 'hw-c' }, b.wt || '\u2014'),
-              cols.map(w => { const c = w.cells[idx]; return el('td', null, el('span', { class: `st ${c.key}` }, c.key === 'event' ? c.label : shortLabel[c.key])); }));
+              cols.map(w => { const c = w.cells[idx]; return el('td', null, el('span', { class: `st ${c.key}`, data: answerData(w, c) }, c.key === 'event' ? c.label : shortLabel[c.key])); }));
           })))))));
   }
 
+  // April as a calendar: trip options in green (Thu to Sun), festivals in yellow.
   function renderWeeks(model) {
+    const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const ref = model.weekends[0] ? model.weekends[0].sat : new Date();
+    const [y, m] = model.showMonth ? model.showMonth.split('-').map(Number) : [ref.getFullYear(), ref.getMonth() + 1];
+    const first = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate();
+    const trips = model.live.map((w, i) => ({ w, n: i + 1 }));
+    const info = new Map();
+    const at = d => { const k = iso(d); if (!info.has(k)) info.set(k, { ev: [] }); return info.get(k); };
+    for (const t of trips) for (let d = new Date(t.w.start); d <= t.w.sun; d.setDate(d.getDate() + 1)) {
+      const x = at(d); x.trip = t; x.tripFirst = +d === +t.w.start;
+    }
+    for (const e of model.events) for (let d = new Date(e.from); d <= e.to; d.setDate(d.getDate() + 1)) {
+      at(d).ev.push({ name: e.name, first: +d === +e.from });
+    }
+    const cells = [];
+    for (let i = 0; i < first.getDay(); i++) cells.push(el('li', { class: 'cd pad', 'aria-hidden': 'true' }));
+    for (let n = 1; n <= days; n++) {
+      const d = new Date(y, m - 1, n), x = info.get(iso(d)) || { ev: [] };
+      const cls = ['cd', x.trip && 'tr', x.ev.length && (x.trip ? 'clash' : 'ev')].filter(Boolean).join(' ');
+      const said = [x.trip && `Trip ${x.trip.n}`, ...x.ev.map(e => e.name)].filter(Boolean).join(', ');
+      cells.push(el('li', { class: cls, 'aria-label': `${MONTH[m - 1]} ${n}${said ? `, ${said}` : ''}` },
+        el('span', { class: 'dn' }, String(n)),
+        x.tripFirst ? el('span', { class: 'cl' }, `Trip ${x.trip.n}`) : null,
+        x.ev.filter(e => e.first).map(e => el('span', { class: x.trip ? 'cl cl-ev' : 'cl' }, e.name))));
+    }
+    const clashes = trips.map(t => ({ t, names: [...new Set(model.events.filter(e => e.from <= t.w.sun && e.to >= t.w.start).map(e => e.name))] })).filter(c => c.names.length);
     return el('section', { 'aria-labelledby': 'weeks-h' },
-      el('div', { class: 'sec-head' }, el('h2', { id: 'weeks-h' }, model.monthName || 'Weekends')),
-      el('div', { class: 'weeks' }, model.weekends.map(w => {
-        const g0 = w.groups[0];
-        return el('article', { class: 'wk', data: { week: w.id } },
-          el('h3', null, w.label),
-          el('p', { class: 'days' }, w.days, w.event && el('span', { class: 'tag' }, w.event)),
-          el('p', { class: 'tally', data: { tally: w.id, open: w.open, total: w.total } },
-            el('b', null, String(w.open)), `of ${w.total} in`,
-            w.lead && el('span', { class: 'lead' }, 'Most open')),
-          el('div', { class: 'strip', 'aria-hidden': 'true' }, w.groups.flatMap(g => g.cells.map(() => el('i', { class: g.key })))),
-          w.note && el('p', { class: 'note' }, w.note),
-          w.plans && el('p', { class: 'note' }, `Plan: ${w.plans}`),
-          w.event
-            ? [el('p', { class: 'blocked' }, `${w.event} weekend. All ${g0.cells.length} marked it.`),
-               el('p', { class: 'vh' }, g0.cells.map(c => el('span', { data: answerData(w, c) }, `${model.shown(c.person)} `)))]
-            : el('dl', { class: 'groups' }, w.groups.map(g =>
-                el('div', { class: `g ${g.key}` },
-                  el('dt', null, el('span', { class: `sq ${g.key}` }), g.label, el('span', { class: 'n' }, String(g.cells.length))),
-                  el('dd', null, g.cells.flatMap((c, i) => [i ? ', ' : null, el('span', { data: answerData(w, c) }, model.shown(c.person))]))))));
-      })));
+      el('div', { class: 'sec-head' }, el('h2', { id: 'weeks-h' }, `${MONTH[m - 1]} ${y}`)),
+      el('div', { class: 'calwrap' },
+        el('div', null,
+          el('ol', { class: 'calhd', 'aria-hidden': 'true' }, ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(t => el('li', null, t))),
+          el('ol', { class: 'cal' }, cells),
+          el('ul', { class: 'calkey' },
+            el('li', null, el('i', { class: 'k tr' }), 'Bachelor party option'),
+            el('li', null, el('i', { class: 'k ev' }), 'Coachella or Stagecoach'))),
+        el('div', { class: 'trips' }, trips.map(({ w, n }) =>
+          el('article', { class: 'trip', data: { week: w.id } },
+            el('h3', null, `Trip ${n}`, w.lead && trips.length > 1 && el('span', { class: 'lead' }, 'Most open')),
+            el('p', { class: 'days' }, w.long),
+            el('p', { class: 'tally', data: { tally: w.id, open: w.open, total: w.total } }, el('b', null, String(w.open)), `of ${w.total} open`),
+            el('div', { class: 'strip', 'aria-hidden': 'true' }, w.groups.flatMap(g => g.cells.map(() => el('i', { class: g.key })))),
+            w.plans && el('p', { class: 'note' }, `Plan: ${w.plans}`))),
+          clashes.map(c => el('p', { class: 'note clash-note' }, `Heads up: Trip ${c.t.n} overlaps ${c.names.join(' and ')}.`)))));
   }
 
   function showNotice(lines) {
@@ -558,7 +619,7 @@ section { margin-top: 44px; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '13';
+  const BUILD = '14';
   let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {

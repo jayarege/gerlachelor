@@ -92,3 +92,10 @@ until a hometown is filled in).
 Each weekend is keyed by its Saturday (`sat`), but the page shows the whole trip,
 starting `tripStartsDaysBeforeSat` days earlier (2 = Thursday). So `2027-04-03`
 shows as Apr 1-4, Thu to Sun.
+
+## Calendar
+
+The April section is a calendar. Trip options (any weekend that isn't a festival for
+everyone) show in green from Thursday to Sunday. Festivals come from
+`calendar.events` in `data.json` (`name`, `from`, `to`) and show in yellow. If a
+festival lands on a trip option, the page says so under the trips.

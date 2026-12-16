@@ -1,8 +1,27 @@
 {
- "build": "13",
+ "build": "14",
  "title": "Jack's Bachelor Party",
  "showMonth": "2027-04",
  "tripStartsDaysBeforeSat": 2,
+ "calendar": {
+  "events": [
+   {
+    "name": "Coachella",
+    "from": "2027-04-09",
+    "to": "2027-04-11"
+   },
+   {
+    "name": "Coachella W2",
+    "from": "2027-04-16",
+    "to": "2027-04-18"
+   },
+   {
+    "name": "Stagecoach",
+    "from": "2027-04-23",
+    "to": "2027-04-25"
+   }
+  ]
+ },
  "people": [
   "Jack",
   "Josh",
@@ -267,9 +286,6 @@
     "Luke": "Open",
     "Scotty": "Open",
     "Danny": "Open",
-    "Patrick": "Open",
-    "Jonny Newton": "Open",
-    "Jagger": "Open",
     "Jack": "Open"
    }
   },
@@ -311,9 +327,6 @@
     "Luke": "Open",
     "Scotty": "Open",
     "Danny": "Open",
-    "Patrick": "Open",
-    "Jonny Newton": "Open",
-    "Jagger": "Open",
     "Jack": "Open"
    }
   },
