@@ -216,7 +216,7 @@
    "job": "Athlete",
    "last": "O'Brien",
    "hometown": "",
-   "strengths": "",
+   "strengths": "Strength",
    "weaknesses": "None",
    "aka": []
   },
@@ -270,7 +270,11 @@
    "hometown": "",
    "strengths": "Benders",
    "weaknesses": "Jensen Huang's Pillow Talk",
-   "aka": []
+   "aka": [
+    "Nuke",
+    "Nuker",
+    "Bateman"
+   ]
   },
   "Scotty": {
    "ht": "6'2\"",
