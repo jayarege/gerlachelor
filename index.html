@@ -550,7 +550,7 @@ section { margin-top: 44px; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '10';
+  const BUILD = '11';
   let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {
