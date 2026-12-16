@@ -218,7 +218,9 @@
    "hometown": "",
    "strengths": "Strength",
    "weaknesses": "None",
-   "aka": []
+   "aka": [
+    "POB"
+   ]
   },
   "Cooper": {
    "ht": "5'8\"",
@@ -285,9 +287,15 @@
    "job": "Finance",
    "last": "Searl",
    "hometown": "",
-   "strengths": "",
-   "weaknesses": "None",
-   "aka": []
+   "strengths": "Spreadsheets",
+   "weaknesses": "Bourbon/Brown",
+   "aka": [
+    "Scoot",
+    "Goat",
+    "Measly",
+    "Lil Bro",
+    "Gargantuan Bro"
+   ]
   },
   "Danny": {
    "ht": "6'1\"",
