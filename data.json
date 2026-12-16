@@ -180,7 +180,7 @@
    "job": "Tech Sales",
    "last": "Rozas",
    "hometown": "",
-   "strengths": "Communication",
+   "strengths": "",
    "weaknesses": "(Fearing) God",
    "aka": [
     "Dano",
@@ -290,7 +290,7 @@
    "job": "Biotech Sales",
    "last": "Romero",
    "hometown": "",
-   "strengths": "Saving Lives",
+   "strengths": "Communication",
    "weaknesses": "None",
    "aka": [
     "D-Ro",
@@ -308,9 +308,13 @@
    "hometown": "",
    "first": "Jonny",
    "display": "Jonny",
-   "strengths": "",
-   "weaknesses": "None",
-   "aka": []
+   "strengths": "Trump Impression",
+   "weaknesses": "Sinusitis",
+   "aka": [
+    "Johntown",
+    "J Town",
+    "Roomah"
+   ]
   },
   "Jagger": {
    "ht": "5'10\"",
@@ -321,9 +325,11 @@
    "job": "Firefighter",
    "last": "Gin",
    "hometown": "",
-   "strengths": "",
+   "strengths": "Saving Lives",
    "weaknesses": "None",
-   "aka": []
+   "aka": [
+    "William"
+   ]
   },
   "Jack": {
    "ht": "6'4\"",
