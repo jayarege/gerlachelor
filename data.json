@@ -1,5 +1,5 @@
 {
- "build": "11",
+ "build": "12",
  "title": "Jack's Bachelor Party",
  "showMonth": "2027-04",
  "people": [
@@ -99,7 +99,7 @@
     "sdsu"
    ],
    "job": "Tech Sales",
-   "last": "",
+   "last": "Bourgeois",
    "hometown": ""
   },
   "Kyle": {
@@ -149,7 +149,7 @@
     "asu"
    ],
    "job": "Real Estate",
-   "last": "",
+   "last": "Gerlach",
    "hometown": ""
   },
   "Patrick": {
@@ -159,7 +159,7 @@
     "usc"
    ],
    "job": "Athlete",
-   "last": "",
+   "last": "O'Brien",
    "hometown": ""
   },
   "Cooper": {
@@ -181,7 +181,9 @@
    ],
    "job": "Aerospace",
    "last": "Buoncristiani",
-   "hometown": ""
+   "hometown": "",
+   "first": "Matt",
+   "display": "Bones"
   },
   "Luke": {
    "ht": "6'0\"",
@@ -190,7 +192,7 @@
     "sdsu"
    ],
    "job": "GTM Strategy",
-   "last": "",
+   "last": "Newquist",
    "hometown": ""
   },
   "Scotty": {
@@ -220,8 +222,10 @@
     "sdsu"
    ],
    "job": "Medical Devices",
-   "last": "",
-   "hometown": ""
+   "last": "Newton",
+   "hometown": "",
+   "first": "Jonny",
+   "display": "Jonny"
   },
   "Jagger": {
    "ht": "5'10\"",
@@ -230,7 +234,7 @@
     "sdsu"
    ],
    "job": "Firefighter",
-   "last": "",
+   "last": "Gin",
    "hometown": ""
   },
   "Jack": {

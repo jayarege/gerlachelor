@@ -377,14 +377,14 @@ section { margin-top: 44px; }
     }
     const bio = {};
     if (data.bio && typeof data.bio === 'object') {
-      for (const [k, v] of Object.entries(data.bio)) if (known.has(norm(k)) && v && typeof v === 'object') bio[norm(k)] = { ht: norm(v.ht), wt: Number.isFinite(+v.wt) && norm(v.wt) ? `${+v.wt} lbs` : '', schools: Array.isArray(v.schools) ? v.schools.map(norm) : [], job: norm(v.job), last: norm(v.last), hometown: norm(v.hometown) };
+      for (const [k, v] of Object.entries(data.bio)) if (known.has(norm(k)) && v && typeof v === 'object') bio[norm(k)] = { ht: norm(v.ht), wt: Number.isFinite(+v.wt) && norm(v.wt) ? `${+v.wt} lbs` : '', schools: Array.isArray(v.schools) ? v.schools.map(norm) : [], job: norm(v.job), last: norm(v.last), first: norm(v.first), display: norm(v.display), hometown: norm(v.hometown) };
     }
     const schools = {};
     if (data.schools && typeof data.schools === 'object') {
       for (const [k, v] of Object.entries(data.schools)) if (v && /^logos\/[a-z0-9-]+\.(webp|png|svg)$/.test(norm(v.logo))) schools[norm(k)] = { name: norm(v.name) || norm(k), logo: norm(v.logo), c1: /^#[0-9a-f]{6}$/i.test(norm(v.c1)) ? norm(v.c1) : '#24394A', c2: /^#[0-9a-f]{6}$/i.test(norm(v.c2)) ? norm(v.c2) : '#EFE0C4' };
     }
     for (const b of Object.values(bio)) b.schools = b.schools.filter(id => schools[id]);
-    return { title: norm(data.title) || "Jack's Bachelor Party", people, weekends, live, roster, warnings, monthName, photos, bio, schools, cutouts };
+    return { title: norm(data.title) || "Jack's Bachelor Party", people, weekends, live, roster, warnings, monthName, photos, bio, schools, cutouts, shown: person => (bio[person] && bio[person].display) || person };
   }
 
   const answerData = (w, c) => ({ sat: w.id, person: c.person, status: c.raw });
@@ -442,8 +442,8 @@ section { margin-top: 44px; }
     const b = model.bio[person] || { schools: [] };
     const sch = (b.schools || []).map(id => model.schools[id]).filter(Boolean);
     const main = sch[0] || { name: '', c1: '#24394A', c2: '#EFE0C4' };
-    let first = person, last = b.last || '';
-    if (!last && person.includes(' ')) { const parts = person.split(/\s+/); last = parts.pop(); first = parts.join(' '); }
+    let first = b.first || model.shown(person), last = b.last || '';
+    if (!last && first.includes(' ')) { const parts = first.split(/\s+/); last = parts.pop(); first = parts.join(' '); }
     const h = fmtH(hcp[person]);
     const sub = b.hometown ? `Hometown ${b.hometown}` : (b.job || '');
     const tickerItems = Array.from({ length: 10 }, (_, i) => sch.length ? sch[i % sch.length] : null).map(x => el('span', { class: 'tki' }, x ? el('img', { src: x.logo, alt: '' }) : null, x ? x.name : model.title));
@@ -458,7 +458,7 @@ section { margin-top: 44px; }
           sub ? el('p', { class: 'pc-sub' }, sub) : null)),
       el('div', { class: 'pc-tk', 'aria-hidden': 'true' }, el('div', { class: 'pc-tkr' }, tickerItems, tickerItems.map(x => x.cloneNode(true)))));
     $('cardbox').replaceChildren(card);
-    $('cardlabel').textContent = `${person}'s player card`;
+    $('cardlabel').textContent = `${first} ${last}'s player card`.replace('  ', ' ');
     const dlg = $('card');
     if (!dlg.open) dlg.showModal();
   }
@@ -503,8 +503,8 @@ section { margin-top: 44px; }
             const b = model.bio[p.person] || { schools: [] };
             const logos = (b.schools || []).map(id => el('img', { class: 'logo', src: model.schools[id].logo, alt: model.schools[id].name, title: model.schools[id].name, width: 32, height: 32, loading: 'lazy' }));
             return el('tr', { data: { roster: p.person, group: g.key } },
-              el('td', { class: 'pic' }, el('button', { type: 'button', class: 'face', 'aria-label': `Open ${p.person}'s player card`, data: { card: p.person } }, pic(p.person))),
-              el('td', { class: 'nm nmc' }, el('button', { type: 'button', class: 'nmb', data: { card: p.person } }, p.person), el('span', { class: 'no' }, String(i + 1)),
+              el('td', { class: 'pic' }, el('button', { type: 'button', class: 'face', 'aria-label': `Open ${model.shown(p.person)}'s player card`, data: { card: p.person } }, pic(p.person))),
+              el('td', { class: 'nm nmc' }, el('button', { type: 'button', class: 'nmb', data: { card: p.person } }, model.shown(p.person)), el('span', { class: 'no' }, String(i + 1)),
                 p.why && el('span', { class: 'why' }, p.why)),
               el('td', { class: 'hw-c hc' }, hcpSelect(p.person)),
               el('td', { class: 'hw-c job' }, b.job || '\u2014'),
@@ -531,11 +531,11 @@ section { margin-top: 44px; }
           w.plans && el('p', { class: 'note' }, `Plan: ${w.plans}`),
           w.event
             ? [el('p', { class: 'blocked' }, `${w.event} weekend. All ${g0.cells.length} marked it.`),
-               el('p', { class: 'vh' }, g0.cells.map(c => el('span', { data: answerData(w, c) }, `${c.person} `)))]
+               el('p', { class: 'vh' }, g0.cells.map(c => el('span', { data: answerData(w, c) }, `${model.shown(c.person)} `)))]
             : el('dl', { class: 'groups' }, w.groups.map(g =>
                 el('div', { class: `g ${g.key}` },
                   el('dt', null, el('span', { class: `sq ${g.key}` }), g.label, el('span', { class: 'n' }, String(g.cells.length))),
-                  el('dd', null, g.cells.flatMap((c, i) => [i ? ', ' : null, el('span', { data: answerData(w, c) }, c.person)]))))));
+                  el('dd', null, g.cells.flatMap((c, i) => [i ? ', ' : null, el('span', { data: answerData(w, c) }, model.shown(c.person))]))))));
       })));
   }
 
@@ -550,7 +550,7 @@ section { margin-top: 44px; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '11';
+  const BUILD = '12';
   let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {
