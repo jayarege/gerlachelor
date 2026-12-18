@@ -99,3 +99,12 @@ The April section is a calendar. Trip options (any weekend that isn't a festival
 everyone) show in green from Thursday to Sunday. Festivals come from
 `calendar.events` in `data.json` (`name`, `from`, `to`) and show in yellow. If a
 festival lands on a trip option, the page says so under the trips.
+
+## Home screen, golf and polls (Dec 18, 2026)
+
+- `index.html` is now a home screen with three cards: Roster (`#roster`, the old roster and April calendar), Golf (`#golf`) and Polls (`#polls`). Card art lives in `cards/` and is drawn by `cards.py` (kept outside the repo) from the poster palette and the tux cutouts.
+- Golf and polls read and write five Supabase tables in the same project as handicaps: `bp_rounds`, `bp_round_players`, `bp_scores`, `bp_polls`, `bp_votes`. The publishable key can add rounds, set teams, enter or change strokes, post polls and vote. It cannot delete rounds, scores or polls, rename keys, or use names outside the 15 on the roster. Caps: 12 rounds, 60 polls.
+- Golf format: best ball. Teams are set per round (2 or 3 guys each). Net uses each guy's HCP from the roster, rounded, with strokes given by hole handicap (a standard order unless the round has its own `si`). Net/gross toggle, team scorecards (front and back nine stacked), individual board, and a Weekend tab once there are 2+ rounds.
+- Live updates use Supabase Realtime (supabase-js 2.120.1 from jsdelivr). If that can't connect, the page re-checks every 15 seconds. Scores that fail to save are kept and retried when the phone is back online.
+- "Who are you?" is remembered per phone in localStorage (`gerlachelor-me`). It's the honor system.
+- To remove test or junk data, delete rows in the Supabase dashboard (or ask Claude).
