@@ -45,9 +45,22 @@ button { -webkit-tap-highlight-color: transparent; }
 .tv-row { min-height: 54px; padding: 0 12px 0 8px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
 .tv-row.mine { background: rgba(242, 194, 48, 0.12); box-shadow: inset 3px 0 0 var(--gold); }
 .tv-pos { align-self: stretch; display: flex; align-items: center; justify-content: flex-end; padding-right: 7px; border-right: 1.5px solid rgba(255, 255, 255, 0.55); font: 700 16px/1 var(--body); }
-.tv-name { display: block; min-width: 0; padding: 7px 0 7px 9px; border: 0; background: none; color: #fff; text-align: left; cursor: pointer; }
+.tv-name { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 7px 0 7px 9px; border: 0; background: none; color: #fff; text-align: left; cursor: pointer; }
 .tv-name b { display: block; font: 800 20px/1.05 var(--display); letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tv-name small { display: block; margin-top: 3px; font: 500 12px/1.2 var(--body); color: rgba(255, 255, 255, 0.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv-name > span { display: block; min-width: 0; }
+.tv-faces { display: flex; flex: none; }
+.tv-head-img { position: relative; flex: none; width: 38px; height: 38px; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #2B5C96 0%, #17396A 70%); }
+/* Whole head inside the circle: the cutout is scaled down and dropped a little, and the ring sits on top of it. */
+.tv-head-img img { position: absolute; left: 50%; top: 14%; width: 92%; height: auto; transform: translateX(-50%); display: block; }
+.tv-head-img::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55); z-index: 1; pointer-events: none; }
+.tv-head-img.ini { display: grid; place-items: center; color: #fff; font: 800 15px/1 var(--display); letter-spacing: 0.04em; text-transform: uppercase; }
+.tv-faces .tv-head-img + .tv-head-img { margin-left: -11px; }
+.teams .tv-faces { grid-row: 1 / 3; grid-column: 1; }
+.bigcard .tv-faces { justify-content: center; margin: 0 0 12px; }
+.bigcard .tv-head-img { width: 64px; height: 64px; }
+.bigcard .tv-head-img.ini { font-size: 24px; }
+.bigcard .tv-faces .tv-head-img + .tv-head-img { margin-left: -16px; }
 .tv-name:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
 .tv-par { text-align: right; font: 700 18px/1 var(--body); }
 .tv-par.under { color: #FF8C7A; }
@@ -84,14 +97,15 @@ button { -webkit-tap-highlight-color: transparent; }
 
 /* Team picker */
 .teams { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.teams button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; width: 100%; min-height: 58px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; }
+.teams button { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; width: 100%; min-height: 58px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; }
 .teams button b { font: 800 19px/1.1 var(--display); letter-spacing: 0.03em; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.teams button span { grid-column: 1; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.teams button em { grid-row: 1 / 3; grid-column: 2; font: 700 12px/1 var(--body); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.teams button b { grid-column: 2; }
+.teams button > span:not(.tv-faces) { grid-column: 2; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.teams button em { grid-row: 1 / 3; grid-column: 3; font: 700 12px/1 var(--body); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .teams button:disabled { opacity: 0.42; cursor: default; }
 .bigcard { margin: 8px 0 18px; padding: 22px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-align: center; }
 .bigcard b { display: block; font: 800 30px/1.05 var(--display); letter-spacing: 0.03em; text-transform: uppercase; }
-.bigcard span { display: block; margin-top: 6px; color: var(--muted); }
+.bigcard > span:not(.tv-faces) { display: block; margin-top: 6px; color: var(--muted); }
 
 /* Keep score */
 .holebar { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; gap: 8px; margin: 4px 0 6px; }
@@ -269,6 +283,15 @@ button { -webkit-tap-highlight-color: transparent; }
   const scoringOpen = () => !ev || ev.scoring_open !== false;
   const teamById = id => teams.find(t => t.id === id) || null;
   const myTeam = () => (claim ? teamById(claim.team) : null);
+  // Headshots are copied into this folder; anyone without one gets an initials circle.
+  const HEADSHOTS = { jack: 'jack.webp', chad: 'chad.webp', kyle: 'kyle-2.webp', cooper: 'cooper-2.webp', dane: 'dane.webp', bones: 'bones.webp' };
+  function face(name) {
+    const n = String(name || '').trim();
+    const file = HEADSHOTS[n.split(/\s+/)[0].toLowerCase()];
+    if (file) return el('span', { class: 'tv-head-img' }, el('img', { src: `headshots/${file}`, alt: '', loading: 'lazy', decoding: 'async' }));
+    return el('span', { class: 'tv-head-img ini' }, n.split(/\s+/).map(w => w[0] || '').join('').slice(0, 2));
+  }
+  const faces = t => el('span', { class: 'tv-faces', 'aria-hidden': 'true' }, (Array.isArray(t.players) ? t.players : []).slice(0, 4).map(face));
   const playersOf = t => (Array.isArray(t.players) ? t.players.join(' / ') : '');
   const strokesAt = (teamId, hole) => { const k = key(teamId, hole); return pending.has(k) ? pending.get(k) : (scores.has(k) ? scores.get(k) : null); };
   const canEdit = t => !!t && (isAdmin || (scoringOpen() && claim && claim.team === t.id));
@@ -385,7 +408,7 @@ button { -webkit-tap-highlight-color: transparent; }
       el('div', { class: 'tv-cols' }, el('span', null, 'Team'), el('span', { class: 'tv-c' }, 'Par'), el('span', { class: 'tv-c' }, 'Thru')),
       teams.length ? el('ol', { class: 'tv-rows' }, rows.map(({ x, pos }) => {
         const t = x.team;
-        const name = el('button', { type: 'button', class: 'tv-name', 'aria-label': `${t.name}, open scorecard` }, el('b', null, t.name), el('small', null, playersOf(t)));
+        const name = el('button', { type: 'button', class: 'tv-name', 'aria-label': `${t.name}, open scorecard` }, faces(t), el('span', null, el('b', null, t.name), el('small', null, playersOf(t))));
         name.onclick = () => cardSheet(t.id);
         return el('li', { class: `tv-row${claim && claim.team === t.id ? ' mine' : ''}` },
           el('span', { class: 'tv-pos' }, pos),
@@ -515,13 +538,13 @@ button { -webkit-tap-highlight-color: transparent; }
           setTimeout(() => linkSheet(true, () => scoreSheet(t.id)), 150);
         };
         const back = el('button', { type: 'button', class: 'linkbtn', disabled: busy }, 'Not my team, pick again'); back.onclick = () => { picking = null; sheetRender(); };
-        return { body: [err ? el('p', { class: 'err' }, err) : null, el('div', { class: 'bigcard' }, el('b', null, t.name), el('span', null, playersOf(t))),
+        return { body: [err ? el('p', { class: 'err' }, err) : null, el('div', { class: 'bigcard' }, faces(t), el('b', null, t.name), el('span', null, playersOf(t))),
           el('p', { class: 'sub center' }, 'Saving makes this phone the only one that can enter scores for this team.'), el('p', { class: 'center', style: 'margin:0' }, back)], foot: save };
       }
       return { body: [err ? el('p', { class: 'err' }, err) : null, el('p', { class: 'sub' }, 'Tap your team. One phone per team keeps score.'),
         el('ul', { class: 'teams' }, teams.map(t => {
           const taken = claimed.has(t.id);
-          const b = el('button', { type: 'button', disabled: taken, 'aria-label': taken ? `${t.name}, already has a scorer` : t.name }, el('b', null, t.name), el('em', null, taken ? 'Taken' : (t.start_hole && t.start_hole !== 1 ? `Hole ${t.start_hole}` : '')), el('span', null, playersOf(t)));
+          const b = el('button', { type: 'button', disabled: taken, 'aria-label': taken ? `${t.name}, already has a scorer` : t.name }, faces(t), el('b', null, t.name), el('em', null, taken ? 'Taken' : (t.start_hole && t.start_hole !== 1 ? `Hole ${t.start_hole}` : '')), el('span', null, playersOf(t)));
           b.onclick = () => { picking = t.id; err = ''; sheetRender(); };
           return el('li', null, b);
         }))] };
@@ -545,7 +568,7 @@ button { -webkit-tap-highlight-color: transparent; }
       const copy = el('button', { type: 'button', class: 'linkbtn' }, 'Copy link instead');
       copy.onclick = async () => { try { await navigator.clipboard.writeText(myLink()); toast('Link copied.'); } catch (e) { toast("Couldn't copy. Use Text my link to myself."); } };
       const done = el('button', { type: 'button', class: 'linkbtn', data: { close: '1' } }, fresh ? 'Skip, start scoring' : 'Done');
-      return { body: [el('div', { class: 'bigcard' }, el('b', null, t ? t.name : 'Your team'), el('span', null, t ? playersOf(t) : '')),
+      return { body: [el('div', { class: 'bigcard' }, t ? faces(t) : null, el('b', null, t ? t.name : 'Your team'), el('span', null, t ? playersOf(t) : '')),
         el('p', { class: 'center' }, "Save your personal link. If this phone forgets your team, open the link and you're back in."),
         el('p', { class: 'sub center' }, "Don't add this site to your home screen: that copy won't know your team. Keep the link to yourself."),
         el('p', { class: 'center', style: 'margin:8px 0 0' }, copy), el('p', { class: 'center', style: 'margin:4px 0 0' }, done)], foot: share };
