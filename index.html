@@ -11,15 +11,15 @@
 <meta property="og:title" content="The Gerlachelor Party">
 <meta property="og:description" content="The Gerlachelor Party in Cabo San Lucas. Roster, live golf leaderboard and polls.">
 <meta property="og:url" content="https://gerlachelor.com/">
-<meta property="og:image" content="https://gerlachelor.com/preview.jpg?v=51">
-<meta property="og:image:secure_url" content="https://gerlachelor.com/preview.jpg?v=51">
+<meta property="og:image" content="https://gerlachelor.com/preview.jpg?v=52">
+<meta property="og:image:secure_url" content="https://gerlachelor.com/preview.jpg?v=52">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Gerlachelor, Cabo San Lucas: a beer with a lime and a golf flag on a green above the ocean, sun setting by El Arco">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Gerlachelor Party">
-<meta name="twitter:image" content="https://gerlachelor.com/preview.jpg?v=51">
+<meta name="twitter:image" content="https://gerlachelor.com/preview.jpg?v=52">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0F1E28">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23EFE0C4'/%3E%3Crect y='10' width='16' height='6' fill='%231D4B5B'/%3E%3Crect x='6' y='2' width='1' height='8' fill='%2313293A'/%3E%3Cpath d='M7 2 L12 3.6 L7 5.2 Z' fill='%23E8733A'/%3E%3C/svg%3E">
@@ -139,7 +139,7 @@ section { margin-top: 44px; }
 .cardlg::backdrop { background: rgba(5, 12, 18, 0.8); }
 .pc-x { position: absolute; top: 10px; right: 10px; z-index: 6; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); font: 400 28px/1 var(--body); cursor: pointer; }
 .pc-x:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
-.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=51") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
+.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=52") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
 .pc-shade { position: absolute; inset: 0; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); background: linear-gradient(180deg, rgba(10, 22, 32, 0.28) 0%, rgba(10, 22, 32, 0.45) 60%, rgba(10, 22, 32, 0.7) 100%); }
 .pc-cut { position: absolute; right: 3%; bottom: 0; height: 64%; max-width: 34%; object-fit: contain; object-position: bottom; width: auto; z-index: 3; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
 .pc-bar { position: absolute; left: 2.5%; right: 2.5%; bottom: 8%; height: 19%; z-index: 2; display: flex; background: linear-gradient(90deg, color-mix(in srgb, var(--c1) 82%, #fff) 0%, var(--c1) 35%, color-mix(in srgb, var(--c1) 70%, #000) 100%); box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.35); }
@@ -458,6 +458,21 @@ details.lbt .lbrow::after { content: ""; display: none; }
 .err { margin: 0 0 12px; color: var(--firm-ink); font-size: 14px; }
 .who-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .who-grid button { display: grid; justify-items: center; gap: 6px; padding: 10px 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: 600 15px/1.1 var(--body); cursor: pointer; }
+.who-grid button:disabled { opacity: 0.4; cursor: default; }
+.who-grid button:disabled .face-s { filter: grayscale(1); }
+.who-grid small { font-size: 12px; font-weight: 700; color: var(--muted); }
+.me-card { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; }
+.me-card .face-s { width: 64px; height: 64px; flex: none; }
+.me-card.big { flex-direction: column; text-align: center; }
+.me-card.big .face-s { width: 120px; height: 120px; }
+.me-card p { margin: 0; font-size: 16px; line-height: 1.45; }
+.resets { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.resets h3 { margin: 0 0 8px; font: 800 20px/1 var(--display); text-transform: uppercase; color: var(--sand); }
+.resets ul { margin: 0; padding: 0; list-style: none; }
+.resets li { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.pick-team button:disabled { opacity: 0.45; cursor: default; }
+.why-off { display: block; font-size: 12px; font-weight: 600; color: var(--muted); }
+.hsel:disabled { opacity: 1; background-image: none; padding-right: 10px; cursor: default; border-color: transparent; background-color: transparent; }
 .who-grid button[aria-pressed="true"] { border-color: var(--sun); box-shadow: inset 0 0 0 1px var(--sun); }
 .who-grid img, .who-grid .ini { width: 64px; height: 64px; border-radius: 50%; }
 .pars { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; margin: 0 0 6px; }
@@ -521,18 +536,18 @@ details.lbt .lbrow::after { content: ""; display: none; }
   <!-- Home -->
   <section class="view" id="v-home" aria-labelledby="title">
     <h1 class="vh" id="title">The Gerlachelor Party, Cabo San Lucas</h1>
-    <img class="poster" src="poster.jpg?v=51" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
+    <img class="poster" src="poster.jpg?v=52" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
     <nav class="home-cards" aria-label="Sections">
       <a class="hcard" href="#roster">
-        <img src="cards/roster.webp?v=51" width="1200" height="600" alt="Circle headshots of all 15 guys: Jack on top, then two rows of seven">
+        <img src="cards/roster.webp?v=52" width="1200" height="600" alt="Circle headshots of all 15 guys: Jack on top, then two rows of seven">
         <div class="hc-body"><div class="hc-txt"><h2>Roster</h2><p id="sum-roster">15 guys &middot; Apr 15-18</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
       <a class="hcard" href="#golf">
-        <img src="cards/golf.webp?v=51" width="1200" height="600" alt="A flag on a striped green above the ocean at sunset">
+        <img src="cards/golf.webp?v=52" width="1200" height="600" alt="A flag on a striped green above the ocean at sunset">
         <div class="hc-body"><div class="hc-txt"><h2>Golf</h2><p id="sum-golf">Leaderboard and scorecards</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
       <a class="hcard" href="#polls">
-        <img src="cards/polls.webp?v=51" width="1200" height="600" alt="Poll result bars with the guys' faces stacked on the winning answer">
+        <img src="cards/polls.webp?v=52" width="1200" height="600" alt="Poll result bars with the guys' faces stacked on the winning answer">
         <div class="hc-body"><div class="hc-txt"><h2>Polls</h2><p id="sum-polls">Vote on the plans</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
     </nav>
@@ -745,7 +760,8 @@ details.lbt .lbrow::after { content: ""; display: none; }
     const cur = fmtH(hcp[person]);
     const vals = Array.from({ length: 26 }, (_, i) => String(i));
     if (cur && !vals.includes(cur)) vals.push(cur);
-    return el('select', { class: 'hsel', 'aria-label': `${person}'s handicap`, data: { person } },
+    const mine = (typeof claimOK === 'function' && claimOK(person));
+    return el('select', { class: 'hsel', 'aria-label': `${person}'s handicap${mine ? '' : ' (only he can change it)'}`, data: { person }, disabled: !mine },
       el('option', { value: '', selected: !cur }, 'Add'),
       vals.map(v => el('option', { value: v, selected: v === cur }, v)));
   }
@@ -765,20 +781,15 @@ details.lbt .lbrow::after { content: ""; display: none; }
     const person = sel.dataset.person, before = fmtH(hcp[person]), v = sel.value;
     document.querySelectorAll('select.hsel').forEach(s => { if (s.dataset.person === person) { s.value = v; s.disabled = true; } });
     try {
-      const r = await fetch(`${HCP_URL}?name=eq.${encodeURIComponent(person)}`, {
-        method: 'PATCH', headers: { apikey: HCP_KEY, 'Content-Type': 'application/json', Prefer: 'return=representation' },
-        body: JSON.stringify({ handicap: v === '' ? null : +v }),
-      });
-      const rows = r.ok ? await r.json() : [];
-      if (!rows.length) throw new Error(`HTTP ${r.status}`);
-      hcp[person] = rows[0].handicap; hcpText = null;
+      await api('rpc/bp_set_handicap', { method: 'POST', body: { p_name: person, p_hcp: v === '' ? null : +v, ...auth() } });
+      hcp[person] = v === '' ? null : +v; hcpText = null;
       showNotice([]);
     } catch (e) {
       console.warn('Handicap not saved:', e);
       document.querySelectorAll('select.hsel').forEach(s => { if (s.dataset.person === person) s.value = before; });
-      showNotice([`${person}'s handicap didn't save. Check your connection and try again.`]);
+      toast(friendly(e, `${person}'s handicap didn't save.`));
     } finally {
-      document.querySelectorAll('select.hsel').forEach(s => { if (s.dataset.person === person) s.disabled = false; });
+      document.querySelectorAll('select.hsel').forEach(s => { if (s.dataset.person === person) s.disabled = !claimOK(person); });
     }
   }
   document.addEventListener('change', e => { if (e.target.matches && e.target.matches('select.hsel')) saveHcp(e.target); });
@@ -995,9 +1006,27 @@ details.lbt .lbrow::after { content: ""; display: none; }
     return out;
   }
 
-  const ME_KEY = 'gerlachelor-me';
-  let me = null;
-  try { me = localStorage.getItem(ME_KEY); } catch (e) { me = null; }
+  // Each phone claims one name. The phone keeps a random key; the database keeps only its fingerprint
+  // and accepts votes, scores and handicaps for that name only from that phone.
+  const CLAIM_KEY = 'gerlachelor-claim';
+  let claim = null;
+  try { claim = JSON.parse(localStorage.getItem(CLAIM_KEY) || 'null'); } catch (e) { claim = null; }
+  let me = claim && claim.name || null;
+  let claimed = new Set(), claimsLoaded = false;
+  const GROOM = 'Jack';   // not in the picker; the admin phone is Jack
+  const auth = () => ({ p_token: (claim && claim.token) || '', p_admin: (typeof adminKey !== 'undefined' && adminKey) || null });
+  const claimOK = person => !!((claim && claim.name === person) || (typeof isAdmin !== 'undefined' && isAdmin));
+  const friendly = (e, lead) => {
+    const m = String(e && e.message || '');
+    if (/not your (name|team)/i.test(m)) return `${lead} Only that guy's phone can do that.`;
+    if (/no name/i.test(m)) return `${lead} Pick who you are first.`;
+    return `${lead} Check your connection and try again.`;
+  };
+  async function loadClaims() {
+    try { const rows = await api('rpc/bp_claimed_names', { method: 'POST', body: {} }); claimed = new Set(rows.map(r => r.name)); claimsLoaded = true; } catch (e) { /* keep last */ }
+    // This phone's key was reset by the admin: forget it so the guy can claim again.
+    if (claimsLoaded && claim && !claimed.has(claim.name)) { claim = null; me = null; try { localStorage.removeItem(CLAIM_KEY); } catch (e) { /* ok */ } }
+  }
   const people = () => (lastModel ? lastModel.people : []);
   const shownName = p => (lastModel ? lastModel.shown(p) : p);
   function face(p, cls = 'face-s') {
@@ -1038,18 +1067,63 @@ details.lbt .lbrow::after { content: ""; display: none; }
   const closeSheet = () => { if (sheet.open) sheet.close(); };
   sheet.addEventListener('click', e => { if (e.target === sheet || (e.target.closest && e.target.closest('[data-close]'))) closeSheet(); });
 
-  // "Who are you?" Votes, new polls and new rounds go under this name. Remembered on this phone.
+  // "Who are you?" Tap your face once; that name is then this phone's. Taken names are greyed out.
   function pickWho(then) {
-    openSheet('Who are you?', () => ({
-      body: [el('p', { class: 'sec-sub', style: 'margin:0 0 14px' }, 'Pick your name once. This phone will remember it.'),
-        el('div', { class: 'who-grid' }, people().filter(p => p !== 'Jack' || me === 'Jack').map(p => {
-          const b = el('button', { type: 'button', 'aria-pressed': String(p === me) }, face(p, 'face-s'), shownName(p));
-          b.onclick = () => { me = p; try { localStorage.setItem(ME_KEY, p); } catch (e) { /* private mode */ } closeSheet(); updateChrome(); renderPolls(); if (then) then(); };
+    let picking = null, busy = false, err = '';
+    loadClaims().then(() => { if (sheetRender) sheetRender(); });
+    openSheet(() => (picking ? `You're ${shownName(picking)}?` : 'Who are you?'), () => {
+      if (!claim && isAdmin) {
+        return { body: [el('div', { class: 'me-card' }, face(GROOM, 'face-s'), el('p', null, 'This phone is ', el('b', null, GROOM), ", and it's the admin.")), adminResets()], foot: el('button', { type: 'button', class: 'btn block', data: { close: '1' } }, 'Done') };
+      }
+      if (claim) {
+        return { body: [el('div', { class: 'me-card' }, face(claim.name, 'face-s'), el('p', null, 'This phone is ', el('b', null, shownName(claim.name)), '. Your votes, scores and handicap go under your name, and no other phone can use it.')),
+          el('p', { class: 'sec-sub' }, 'New phone or wrong name? Text Jack to reset it.'), isAdmin ? adminResets() : null], foot: el('button', { type: 'button', class: 'btn block', data: { close: '1' } }, 'Done') };
+      }
+      if (picking) {
+        const yes = el('button', { type: 'button', class: 'btn block', disabled: busy }, busy ? 'Saving...' : `Yes, I'm ${shownName(picking)}`);
+        yes.onclick = async () => {
+          busy = true; err = ''; sheetRender();
+          const bytes = crypto.getRandomValues(new Uint8Array(32));
+          const token = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+          try {
+            const res = await api('rpc/bp_claim_name', { method: 'POST', body: { p_name: picking, p_token: token } });
+            if (res === 'claimed' || res === 'yours') {
+              claim = { name: picking, token }; me = picking;
+              try { localStorage.setItem(CLAIM_KEY, JSON.stringify(claim)); } catch (e) { /* private mode: lasts this visit */ }
+              claimed.add(picking); closeSheet(); updateChrome(); renderPolls(); renderGolf(); if (lastModel) drawBoard(lastModel);
+              toast(`Welcome, ${shownName(picking)}.`); if (then) then(); return;
+            }
+            claimed.add(picking); err = `${shownName(picking)} is already taken on another phone. If that's wrong, text Jack.`; picking = null;
+          } catch (e) { err = "Couldn't save that. Check your connection and try again."; }
+          busy = false; sheetRender();
+        };
+        const back = el('button', { type: 'button', class: 'linkbtn' }, 'Back'); back.onclick = () => { picking = null; sheetRender(); };
+        return { body: [el('div', { class: 'me-card big' }, face(picking, 'face-s'), el('p', null, 'This phone becomes ', el('b', null, shownName(picking)), "'s for the whole trip. Votes, scores and your handicap go under this name, and no other phone can use it.")), el('p', { style: 'text-align:center' }, back)], foot: yes };
+      }
+      return { body: [err ? el('p', { class: 'err' }, err) : null, el('p', { class: 'sec-sub', style: 'margin:0 0 14px' }, 'Tap your name. You only do this once on this phone.'),
+        el('div', { class: 'who-grid' }, people().filter(p => p !== GROOM).map(p => {
+          const taken = claimed.has(p);
+          const b = el('button', { type: 'button', disabled: taken, 'aria-label': taken ? `${shownName(p)}, already taken` : shownName(p) }, face(p, 'face-s'), shownName(p), taken ? el('small', null, 'Taken') : null);
+          b.onclick = () => { picking = p; err = ''; sheetRender(); };
           return b;
-        }))],
-    }));
+        })), isAdmin ? adminResets() : null] };
+    });
   }
-  const needMe = then => (me && people().includes(me) ? then() : pickWho(then));
+  // Admin phone: free up a name (new phone, or someone grabbed the wrong one).
+  function adminResets() {
+    const names = people().filter(p => claimed.has(p));
+    if (!names.length) return null;
+    return el('div', { class: 'resets' }, el('h3', null, 'Admin: reset a name'), el('ul', null, names.map(p => {
+      const b = el('button', { type: 'button', class: 'linkbtn' }, 'Reset');
+      b.onclick = async () => {
+        if (!confirm(`Reset ${shownName(p)}? His phone loses the name and he can claim it again.`)) return;
+        try { await api('rpc/bp_reset_claim', { method: 'POST', body: { p_name: p, p_admin: adminKey } }); claimed.delete(p); toast(`${shownName(p)} reset.`); if (sheetRender) sheetRender(); }
+        catch (e) { toast("Couldn't reset it."); }
+      };
+      return el('li', null, face(p), el('span', null, shownName(p)), b);
+    })));
+  }
+  const needMe = then => ((claim && people().includes(claim.name)) || isAdmin ? then() : pickWho(then));
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-who]')) pickWho(); });
 
   /* ================= Golf ================= */
@@ -1287,13 +1361,12 @@ details.lbt .lbrow::after { content: ""; display: none; }
       if (!picker.valid()) { errBox.textContent = 'Set the teams: 2 or 3 guys on each team.'; errBox.hidden = false; return; }
       save.disabled = true; save.textContent = 'Creating...';
       try {
-        const [r] = await api('bp_rounds', { method: 'POST', prefer: 'return=representation', body: { course: name, play_date: date.value || null, pars: st.pars, created_by: me } });
-        const rows = Object.entries(st.teams).filter(([, t]) => t).map(([player, team_no]) => ({ round_id: r.id, player, team_no }));
-        await api('bp_round_players', { method: 'POST', body: rows });
-        golfSel = r.id; await loadGolf(); renderGolf(); renderHome(); closeSheet();
-        toast(`${r.course} added. Hit Keep score when you tee off.`);
+        const teams = Object.fromEntries(Object.entries(st.teams).filter(([, t]) => t));
+        const id = await api('rpc/bp_add_round', { method: 'POST', body: { p_course: name, p_date: date.value || null, p_pars: st.pars, p_teams: teams, p_by: me, ...auth() } });
+        golfSel = id; await loadGolf(); renderGolf(); renderHome(); closeSheet();
+        toast(`${name} added. Hit Keep score when you tee off.`);
       } catch (e) {
-        errBox.textContent = `Couldn't create the round (${e.message}). Check your connection and try again.`; errBox.hidden = false;
+        errBox.textContent = friendly(e, "Couldn't create the round."); errBox.hidden = false;
         save.disabled = false; save.textContent = 'Create round';
       }
     };
@@ -1320,13 +1393,10 @@ details.lbt .lbrow::after { content: ""; display: none; }
       if (!picker.valid()) { errBox.textContent = 'Each team needs 2 or 3 guys.'; errBox.hidden = false; return; }
       save.disabled = true; save.textContent = 'Saving...';
       try {
-        const ups = people().filter(p => cur[p] && cur[p] !== before[p]).map(p => ({ round_id: r.id, player: p, team_no: cur[p] }));
-        const outs = people().filter(p => !cur[p] && before[p]);
-        if (ups.length) await api('bp_round_players', { method: 'POST', prefer: 'resolution=merge-duplicates', body: ups });
-        for (const p of outs) await api(`bp_round_players?round_id=eq.${r.id}&player=eq.${encodeURIComponent(p)}`, { method: 'DELETE' });
+        await api('rpc/bp_set_teams', { method: 'POST', body: { p_round: r.id, p_teams: Object.fromEntries(Object.entries(cur).filter(([, t]) => t)), ...auth() } });
         await loadGolf(); renderGolf(); closeSheet(); toast('Teams saved.');
       } catch (e) {
-        errBox.textContent = `Couldn't save the teams (${e.message}). Try again.`; errBox.hidden = false;
+        errBox.textContent = friendly(e, "Couldn't save the teams."); errBox.hidden = false;
         save.disabled = false; save.textContent = 'Save teams';
       }
     };
@@ -1334,7 +1404,8 @@ details.lbt .lbrow::after { content: ""; display: none; }
   }
 
   // Keep score: pick your team, then step through the holes. Every tap saves.
-  function scoreSheet(rid) {
+  function scoreSheet(rid) { return needMe(() => scoreSheetFor(rid)); }
+  function scoreSheetFor(rid) {
     const teamKey = `gerlachelor-team-${rid}`;
     let teamNo = null, hole = 1;
     try { teamNo = +localStorage.getItem(teamKey) || null; } catch (e) { /* ok */ }
@@ -1347,7 +1418,8 @@ details.lbt .lbrow::after { content: ""; display: none; }
       if (!teamNo) {
         return { body: [el('p', { class: 'sec-sub', style: 'margin:0 0 12px' }, `${r().course}. Which team are you scoring?`),
           el('div', { class: 'pick-team' }, rm.teams.map(t => {
-            const b = el('button', { type: 'button' }, stack(t.players.map(p => p.player)), el('span', null, `Team ${t.no}: `, t.players.map(p => shownName(p.player)).join(' / ')));
+            const ok = isAdmin || t.players.some(p => p.player === me);
+            const b = el('button', { type: 'button', disabled: !ok }, stack(t.players.map(p => p.player)), el('span', null, `Team ${t.no}: `, t.players.map(p => shownName(p.player)).join(' / '), ok ? null : el('small', { class: 'why-off' }, 'Only this team can score it')));
             b.onclick = () => { teamNo = t.no; try { localStorage.setItem(teamKey, String(t.no)); } catch (e) { /* ok */ } hole = firstOpen(t.no); sheetRender(); };
             return b;
           }))] };
@@ -1395,7 +1467,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
     if (!pending.has(k)) return;
     const v = pending.get(k);
     try {
-      await api('bp_scores', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', body: [{ round_id: rid, player, hole, strokes: v }] });
+      await api('rpc/bp_set_score', { method: 'POST', body: { p_round: rid, p_player: player, p_hole: hole, p_strokes: v, ...auth() } });
       const row = golf.scores.find(s => s.round_id === rid && s.player === player && s.hole === hole);
       if (row) row.strokes = v; else golf.scores.push({ round_id: rid, player, hole, strokes: v });
       golfText = null;
@@ -1433,11 +1505,11 @@ details.lbt .lbrow::after { content: ""; display: none; }
     const setLocal = ch => { const v = polls.votes.find(x => x.poll_id === poll.id && x.voter === me); if (v) v.choices = ch; else polls.votes.push({ poll_id: poll.id, voter: me, choices: ch }); };
     setLocal(next); renderPolls(); renderHome();
     try {
-      await api('bp_votes', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', body: { poll_id: poll.id, voter: me, choices: next } });
+      await api('rpc/bp_vote', { method: 'POST', body: { p_poll: poll.id, p_voter: me, p_choices: next, ...auth() } });
       pollsText = null;
     } catch (e) {
       setLocal(before); renderPolls(); renderHome();
-      toast("Your vote didn't save. Check your connection.", { label: 'Retry', run: () => vote(poll, i) });
+      toast(friendly(e, "Your vote didn't save."), { label: 'Retry', run: () => vote(poll, i) });
     }
   }
   // Admin phone: a random key made on the phone; the database keeps only its SHA-256. Only that phone can delete polls.
@@ -1447,11 +1519,12 @@ details.lbt .lbrow::after { content: ""; display: none; }
   async function checkAdmin() {
     if (!adminKey) { isAdmin = false; return; }
     try { isAdmin = await api('rpc/bp_is_admin', { method: 'POST', body: { token: adminKey } }) === true; } catch (e) { /* keep last answer */ }
-    renderPolls();
+    if (isAdmin && !claim) me = GROOM;
+    renderPolls(); updateChrome(); if (lastModel) drawBoard(lastModel);
   }
   function adminSheet() {
     openSheet('Admin', () => {
-      if (isAdmin) return { body: [el('p', null, 'This phone is the admin. Each poll has a delete button on this phone only.')], foot: el('button', { type: 'button', class: 'btn block', data: { close: '1' } }, 'Done') };
+      if (isAdmin) return { body: [el('p', null, "This phone is Jack's and the admin. Polls have a delete button here, and you can reset a guy's name under Who are you.")], foot: el('button', { type: 'button', class: 'btn block', data: { close: '1' } }, 'Done') };
       const go = el('button', { type: 'button', class: 'btn block' }, 'Make this phone the admin');
       const msg = el('p', { class: 'err', hidden: true });
       go.onclick = async () => {
@@ -1461,7 +1534,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
         try {
           const ok = await api('rpc/bp_claim_admin', { method: 'POST', body: { token: key } });
           if (ok === true) {
-            adminKey = key; isAdmin = true;
+            adminKey = key; isAdmin = true; if (!claim) me = GROOM; updateChrome(); if (lastModel) drawBoard(lastModel);
             try { localStorage.setItem(ADMIN_KEY, key); } catch (e) { /* private mode: admin lasts this visit only */ }
             closeSheet(); renderPolls(); toast('This phone is now the admin.');
           } else {
@@ -1473,7 +1546,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
           go.disabled = false; go.textContent = 'Make this phone the admin';
         }
       };
-      return { body: [msg, el('p', null, 'The admin phone can delete polls. Only one phone can be the admin, so do this on your own phone.')], foot: go };
+      return { body: [msg, el('p', null, "This makes this phone Jack's and the admin: it can delete polls and reset names. Only one phone can be the admin, so do this on your own phone.")], foot: go };
     });
   }
   async function deletePoll(p) {
@@ -1540,10 +1613,10 @@ details.lbt .lbrow::after { content: ""; display: none; }
       if (options.length < 2) { errBox.textContent = 'Add at least 2 options.'; errBox.hidden = false; return; }
       post.disabled = true; post.textContent = 'Posting...';
       try {
-        await api('bp_polls', { method: 'POST', body: { question, options, multi: multi.checked, created_by: me } });
+        await api('rpc/bp_add_poll', { method: 'POST', body: { p_question: question, p_options: options, p_multi: multi.checked, p_by: me, ...auth() } });
         await loadPolls(); renderPolls(); renderHome(); closeSheet(); toast('Poll posted.');
       } catch (e) {
-        errBox.textContent = `Couldn't post it (${e.message}). Try again.`; errBox.hidden = false;
+        errBox.textContent = friendly(e, "Couldn't post it."); errBox.hidden = false;
         post.disabled = false; post.textContent = 'Post poll';
       }
     };
@@ -1642,7 +1715,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '51';
+  const BUILD = '52';
   let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {
@@ -1703,7 +1776,13 @@ details.lbt .lbrow::after { content: ""; display: none; }
     if (today !== dayShown && lastModel) { dayShown = today; drawBoard(lastModel); }
   }, 60 * 1000);
   refresh();
-  Promise.all([loadGolf(), loadPolls()]).then(() => { renderHome(); renderGolf(); renderPolls(); checkAdmin(); });
+  Promise.all([loadGolf(), loadPolls(), loadClaims()]).then(async () => {
+    await checkAdmin();
+    renderHome(); renderGolf(); renderPolls(); updateChrome(); if (lastModel) drawBoard(lastModel);
+    // First time on this phone: show the roster and ask who they are.
+    const ask = () => { if (!claim && !isAdmin && lastModel && !sheet.open && !$('card').open) pickWho(); };
+    if (lastModel) ask(); else setTimeout(ask, 1500);
+  });
   window.addEventListener('load', startLive);
   setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, CHECK_EVERY_MS);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
