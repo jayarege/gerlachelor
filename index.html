@@ -11,15 +11,15 @@
 <meta property="og:title" content="The Gerlachelor Party">
 <meta property="og:description" content="The Gerlachelor Party in Cabo San Lucas. Roster, live golf leaderboard and polls.">
 <meta property="og:url" content="https://gerlachelor.com/">
-<meta property="og:image" content="https://gerlachelor.com/preview.jpg?v=43">
-<meta property="og:image:secure_url" content="https://gerlachelor.com/preview.jpg?v=43">
+<meta property="og:image" content="https://gerlachelor.com/preview.jpg?v=44">
+<meta property="og:image:secure_url" content="https://gerlachelor.com/preview.jpg?v=44">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Gerlachelor, Cabo San Lucas: a beer with a lime and a golf flag on a green above the ocean, sun setting by El Arco">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Gerlachelor Party">
-<meta name="twitter:image" content="https://gerlachelor.com/preview.jpg?v=43">
+<meta name="twitter:image" content="https://gerlachelor.com/preview.jpg?v=44">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0F1E28">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23EFE0C4'/%3E%3Crect y='10' width='16' height='6' fill='%231D4B5B'/%3E%3Crect x='6' y='2' width='1' height='8' fill='%2313293A'/%3E%3Cpath d='M7 2 L12 3.6 L7 5.2 Z' fill='%23E8733A'/%3E%3C/svg%3E">
@@ -139,7 +139,7 @@ section { margin-top: 44px; }
 .cardlg::backdrop { background: rgba(5, 12, 18, 0.8); }
 .pc-x { position: absolute; top: 10px; right: 10px; z-index: 6; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); font: 400 28px/1 var(--body); cursor: pointer; }
 .pc-x:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
-.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=43") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
+.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=44") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
 .pc-shade { position: absolute; inset: 0; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); background: linear-gradient(180deg, rgba(10, 22, 32, 0.28) 0%, rgba(10, 22, 32, 0.45) 60%, rgba(10, 22, 32, 0.7) 100%); }
 .pc-cut { position: absolute; right: 3%; bottom: 0; height: 64%; max-width: 34%; object-fit: contain; object-position: bottom; width: auto; z-index: 3; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
 .pc-bar { position: absolute; left: 2.5%; right: 2.5%; bottom: 8%; height: 19%; z-index: 2; display: flex; background: linear-gradient(90deg, color-mix(in srgb, var(--c1) 82%, #fff) 0%, var(--c1) 35%, color-mix(in srgb, var(--c1) 70%, #000) 100%); box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.35); }
@@ -193,35 +193,45 @@ section { margin-top: 44px; }
 }
 
 
-/* April calendar */
-.calwrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-.calhd, .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
-.calhd li { padding: 0 0 6px 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
-.cd { position: relative; min-height: 78px; padding: 6px; border-radius: 3px; background: var(--surface); overflow: hidden; }
-.cd.pad { background: transparent; }
-.cd .dn { font-weight: 700; font-variant-numeric: tabular-nums; }
-.cd .cl { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; line-height: 1.2; }
-.cd.tr { background: var(--open-bg); color: var(--open-ink); box-shadow: inset 0 0 0 1px var(--open-solid); }
-.cd.ev { background: var(--soft-bg); color: var(--soft-ink); }
-.cd.clash { background: linear-gradient(180deg, var(--open-bg) 0 72%, var(--soft-bg) 72%); color: var(--open-ink); box-shadow: inset 0 0 0 1px var(--open-solid); }
-.cd .cl-ev { position: absolute; left: 6px; right: 4px; bottom: 4px; color: var(--soft-ink); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.calkey { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
-.calkey li { display: flex; align-items: center; gap: 7px; }
-.calkey .k { width: 12px; height: 12px; border-radius: 2px; }
-.calkey .k.tr { background: var(--open-solid); }
-.calkey .k.ev { background: var(--soft-solid); }
-.trips { display: grid; gap: 16px; }
-.trip { padding: 14px 4px 4px; border-top: 1px solid var(--line); }
-.trip h3 { margin: 0; font: 800 30px/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
-.trip .days { margin: 4px 0 0; font-size: 15px; color: var(--ink); }
-.clash-note { margin: 4px 0 0; color: var(--soft-ink); }
-@media (max-width: 899px) { .calwrap { grid-template-columns: minmax(0, 1fr); } }
+/* April calendar: scorecard-style grid, no boxes. The trip is one sand band across Thu to Sun;
+   festivals are a thin ochre rule under the dates with the name written out below. */
+.calwrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.cal2 { margin: 0; padding: 0; list-style: none; }
+.calhd2 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 0 4px; padding: 0; list-style: none; }
+.calhd2 li { font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; letter-spacing: 0.02em; }
+.wkr { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: auto; row-gap: 3px; padding: 6px 0 8px; border-top: 1px solid var(--line); }
+.wkr:last-child { border-bottom: 1px solid var(--line); }
+.wkr .d { grid-row: 1; z-index: 1; display: grid; place-items: center; height: 38px; font: 600 16px/1 var(--body); font-variant-numeric: tabular-nums; color: var(--ink); }
+.wkr .d.off { color: transparent; }
+.wkr .d.in { color: #13293A; font-weight: 800; }
+.wkr .band { grid-row: 1; height: 38px; background: var(--sand); }
+.wkr .band.s { border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
+.wkr .band.e { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
+.wkr .lane { min-width: 0; padding: 0 4px; font-size: 12px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wkr .lane.trip { color: var(--sand); }
+.wkr .lane.ev { padding-top: 4px; border-top: 3px solid var(--soft-solid); color: var(--soft-ink); }
+.calkey2 { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+.calkey2 li { display: flex; align-items: center; gap: 8px; }
+.calkey2 .k-trip { width: 18px; height: 12px; border-radius: 3px; background: var(--sand); }
+.calkey2 .k-ev { width: 18px; height: 3px; background: var(--soft-solid); }
+.tripcard { padding-top: 4px; }
+.tripcard h3 { margin: 0; font: 800 34px/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; color: var(--sand); }
+.tripcard .days { margin: 6px 0 0; font-size: 16px; color: var(--ink); }
+.crew { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 10px; padding: 0; list-style: none; }
+.crew li { position: relative; }
+.crew .face-s { width: 36px; height: 36px; }
+.crew .soft .face-s { box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--soft-solid); }
+.crew .firm .face-s { box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--firm-solid); }
+.crew .none .face-s { opacity: 0.35; filter: grayscale(1); }
+.tally2 { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.tally2 b { color: var(--ink); font-weight: 700; }
+.clash2 { margin: 10px 0 0; font-size: 14px; color: var(--soft-ink); }
+@media (max-width: 899px) { .calwrap { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 @media (max-width: 599px) {
-  .calhd, .cal { gap: 3px; }
-  .calhd li { padding-left: 2px; font-size: 11px; }
-  .cd { min-height: 58px; padding: 4px; overflow: visible; }
-  .cd .cl { position: relative; z-index: 1; font-size: 10px; white-space: nowrap; }
-  .cd .cl-ev { position: absolute; left: 3px; right: auto; overflow: visible; font-size: 9px; }
+  .wkr .d { height: 34px; font-size: 15px; }
+  .wkr .band { height: 34px; }
+  .wkr .lane { font-size: 11px; padding: 0 2px; }
+  .wkr .lane.ev { padding-top: 3px; }
 }
 
 /* April */
@@ -490,18 +500,18 @@ details.lbt .lbrow::after { content: ""; display: none; }
   <!-- Home -->
   <section class="view" id="v-home" aria-labelledby="title">
     <h1 class="vh" id="title">The Gerlachelor Party, Cabo San Lucas</h1>
-    <img class="poster" src="poster.jpg?v=43" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
+    <img class="poster" src="poster.jpg?v=44" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
     <nav class="home-cards" aria-label="Sections">
       <a class="hcard" href="#roster">
-        <img src="cards/roster.webp?v=43" width="1200" height="600" alt="Circle headshots of all 15 guys: Jack on top, then two rows of seven">
+        <img src="cards/roster.webp?v=44" width="1200" height="600" alt="Circle headshots of all 15 guys: Jack on top, then two rows of seven">
         <div class="hc-body"><div class="hc-txt"><h2>Roster</h2><p id="sum-roster">15 guys &middot; Apr 15-18</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
       <a class="hcard" href="#golf">
-        <img src="cards/golf.webp?v=43" width="1200" height="600" alt="A flag on a striped green above the ocean at sunset">
+        <img src="cards/golf.webp?v=44" width="1200" height="600" alt="A flag on a striped green above the ocean at sunset">
         <div class="hc-body"><div class="hc-txt"><h2>Golf</h2><p id="sum-golf">Leaderboard and scorecards</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
       <a class="hcard" href="#polls">
-        <img src="cards/polls.webp?v=43" width="1200" height="600" alt="Poll result bars with the guys' faces stacked on the winning answer">
+        <img src="cards/polls.webp?v=44" width="1200" height="600" alt="Poll result bars with the guys' faces stacked on the winning answer">
         <div class="hc-body"><div class="hc-txt"><h2>Polls</h2><p id="sum-polls">Vote on the plans</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
     </nav>
@@ -845,51 +855,75 @@ details.lbt .lbrow::after { content: ""; display: none; }
           })))))));
   }
 
-  // April as a calendar: trip options in green (Thu to Sun), festivals in yellow.
+  // April as a scorecard-style month: the trip is one sand band, festivals a thin ochre rule with the name under it.
   function renderWeeks(model) {
-    const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     const ref = model.weekends[0] ? model.weekends[0].sat : new Date();
     const [y, m] = model.showMonth ? model.showMonth.split('-').map(Number) : [ref.getFullYear(), ref.getMonth() + 1];
     const first = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate();
-    const trips = model.live.map((w, i) => ({ w, n: i + 1, name: model.live.length > 1 ? `Option ${i + 1}` : 'The Gerlachelor' }));
-    const info = new Map();
-    const at = d => { const k = iso(d); if (!info.has(k)) info.set(k, { ev: [] }); return info.get(k); };
-    for (const t of trips) for (let d = new Date(t.w.start); d <= t.w.sun; d.setDate(d.getDate() + 1)) {
-      const x = at(d); x.trip = t; x.tripFirst = +d === +t.w.start;
-    }
-    for (const e of model.events) for (let d = new Date(e.from); d <= e.to; d.setDate(d.getDate() + 1)) {
-      at(d).ev.push({ name: e.name, first: +d === +e.from });
-    }
-    const cells = [];
-    for (let i = 0; i < first.getDay(); i++) cells.push(el('li', { class: 'cd pad', 'aria-hidden': 'true' }));
-    for (let n = 1; n <= days; n++) {
-      const d = new Date(y, m - 1, n), x = info.get(iso(d)) || { ev: [] };
-      const cls = ['cd', x.trip && 'tr', x.ev.length && (x.trip ? 'clash' : 'ev')].filter(Boolean).join(' ');
-      const said = [x.trip && x.trip.name, ...x.ev.map(e => e.name)].filter(Boolean).join(', ');
-      cells.push(el('li', { class: cls, 'aria-label': `${MONTH[m - 1]} ${n}${said ? `, ${said}` : ''}` },
-        el('span', { class: 'dn' }, String(n)),
-        x.tripFirst ? el('span', { class: 'cl' }, x.trip.name) : null,
-        x.ev.filter(e => e.first).map(e => el('span', { class: x.trip ? 'cl cl-ev' : 'cl' }, e.name))));
-    }
-    const clashes = trips.map(t => ({ t, names: [...new Set(model.events.filter(e => e.from <= t.w.sun && e.to >= t.w.start).map(e => e.name))] })).filter(c => c.names.length);
+    const trips = model.live.map((w, i) => ({ w, name: model.live.length > 1 ? `Option ${i + 1}` : 'Gerlachelor' }));
+    const dayNo = d => (d.getFullYear() === y && d.getMonth() === m - 1 ? d.getDate() : d < first ? 0 : days + 1);
+    // Clip a date range to one week row; returns grid columns [start, end) or null.
+    const seg = (from, to, wkStart) => {
+      const a = Math.max(dayNo(from), 1, wkStart), b = Math.min(dayNo(to), days, wkStart + 6);
+      return a > b ? null : { a, b, c1: ((first.getDay() + a - 1) % 7) + 1, c2: ((first.getDay() + b - 1) % 7) + 2, starts: a === dayNo(from), ends: b === dayNo(to) };
+    };
+    const weeks = [];
+    for (let start = 1 - first.getDay(); start <= days; start += 7) weeks.push(start);
+    const rows = weeks.map(ws => {
+      const kids = [], lanesTrip = [], lanesEv = [];
+      for (const t of trips) {
+        const s = seg(t.w.start, t.w.sun, ws);
+        if (!s) continue;
+        kids.push(el('span', { class: `band${s.starts ? ' s' : ''}${s.ends ? ' e' : ''}`, style: `grid-column:${s.c1}/${s.c2}` }));
+        if (s.starts) lanesTrip.push(el('span', { class: 'lane trip', style: `grid-column:${s.c1}/8` }, t.name));
+      }
+      for (const e of model.events) {
+        const s = seg(e.from, e.to, ws);
+        // Name only where the festival starts (or on a stretch wide enough to read); a lone carried-over day just gets the rule.
+        if (s) lanesEv.push(el('span', { class: 'lane ev', style: `grid-column:${s.c1}/${s.c2}`, title: e.name }, s.starts || s.b > s.a ? e.name : ''));
+      }
+      const inTrip = n => trips.some(t => { const s = seg(t.w.start, t.w.sun, ws); return s && n >= s.a && n <= s.b; });
+      for (let k = 0; k < 7; k++) {
+        const n = ws + k, real = n >= 1 && n <= days;
+        kids.push(el('span', { class: `d${real ? '' : ' off'}${real && inTrip(n) ? ' in' : ''}`, style: `grid-column:${k + 1}` }, real ? String(n) : ''));
+      }
+      let r = 2;
+      for (const x of lanesTrip) x.style.gridRow = String(r);
+      if (lanesTrip.length) r++;
+      for (const x of lanesEv) x.style.gridRow = String(r);
+      return el('li', { class: 'wkr' }, kids, lanesTrip, lanesEv);
+    });
+    const fmt = d => `${DOW[d.getDay()]} ${MON[d.getMonth()]} ${d.getDate()}`;
+    const said = [...trips.map(t => `${t.name}: ${fmt(t.w.start)} to ${fmt(t.w.sun)}.`), ...model.events.map(e => `${e.name}: ${fmt(e.from)} to ${fmt(e.to)}.`)].join(' ');
+    const clashes = trips.map(t => ({ t, ev: model.events.filter(e => e.from <= t.w.sun && e.to >= t.w.start) })).filter(c => c.ev.length);
+    const names = list => (list.length <= 1 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`);
     return el('section', { 'aria-labelledby': 'weeks-h' },
       el('div', { class: 'sec-head' }, el('h2', { id: 'weeks-h' }, `${MONTH[m - 1]} ${y}`)),
       el('div', { class: 'calwrap' },
         el('div', null,
-          el('ol', { class: 'calhd', 'aria-hidden': 'true' }, ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(t => el('li', null, t))),
-          el('ol', { class: 'cal' }, cells),
-          el('ul', { class: 'calkey' },
-            el('li', null, el('i', { class: 'k tr' }), trips.length > 1 ? 'Gerlachelor option' : 'Gerlachelor dates'),
-            el('li', null, el('i', { class: 'k ev' }), 'Coachella or Stagecoach'))),
-        el('div', { class: 'trips' }, trips.map(({ w, name }) =>
-          el('article', { class: 'trip', data: { week: w.id } },
-            el('h3', null, name, w.lead && trips.length > 1 && el('span', { class: 'lead' }, 'Most open')),
-            el('p', { class: 'days' }, w.long),
-            el('p', { class: 'tally', data: { tally: w.id, open: w.open, total: w.total } }, el('b', null, String(w.open)), `of ${w.total} open`),
-            el('div', { class: 'strip', 'aria-hidden': 'true' }, w.groups.flatMap(g => g.cells.map(() => el('i', { class: g.key })))),
-            w.plans && el('p', { class: 'note' }, `Plan: ${w.plans}`))),
-          clashes.map(c => el('p', { class: 'note clash-note' }, `Heads up: ${c.t.name} overlaps ${c.names.join(' and ')}.`)))));
+          el('p', { class: 'vh' }, said),
+          el('ol', { class: 'calhd2', 'aria-hidden': 'true' }, DOW.map(t => el('li', null, t))),
+          el('ol', { class: 'cal2', 'aria-hidden': 'true' }, rows),
+          el('ul', { class: 'calkey2' },
+            el('li', null, el('i', { class: 'k-trip' }), trips.length > 1 ? 'Trip options' : 'Trip dates'),
+            el('li', null, el('i', { class: 'k-ev' }), 'Coachella or Stagecoach'))),
+        el('div', { class: 'trips' }, trips.map(({ w, name }) => {
+          const by = k => w.cells.filter(c => c.key === k).map(c => model.shown(c.person));
+          const open = by('open'), soft = by('soft'), firm = by('firm'), none = by('none');
+          const bits = [];
+          if (soft.length) bits.push(`${names(soft)} ${soft.length === 1 ? 'is a' : 'are'} maybe.`);
+          if (firm.length) bits.push(`${names(firm)} can't make it.`);
+          if (none.length) bits.push(`${names(none)} ${none.length === 1 ? "hasn't" : "haven't"} answered.`);
+          return el('article', { class: 'tripcard', data: { week: w.id } },
+            el('h3', null, trips.length > 1 ? name : 'The Gerlachelor'),
+            el('p', { class: 'days' }, `${w.long}, Cabo San Lucas`),
+            el('ul', { class: 'crew', 'aria-label': 'Who is in' }, w.cells.map(c => el('li', { class: c.key, title: `${model.shown(c.person)}: ${c.key === 'none' ? 'no answer' : c.label}` }, model.photos[c.person] ? el('img', { class: 'face-s', src: model.photos[c.person], alt: model.shown(c.person), width: 36, height: 36, loading: 'lazy' }) : face(c.person)))),
+            el('p', { class: 'tally2', data: { tally: w.id, open: w.open, total: w.total } }, el('b', null, `${open.length} of ${w.total} in.`), bits.length ? ` ${bits.join(' ')}` : ''),
+            w.plans && el('p', { class: 'note' }, `Plan: ${w.plans}`));
+        }),
+        clashes.map(c => el('p', { class: 'clash2' }, `Same weekend as ${c.ev.map(e => `${e.name} (${MON[e.from.getMonth()]} ${e.from.getDate()} to ${e.to.getDate()})`).join(' and ')}.`)))));
   }
+
 
 
   // replaceChildren that flattens lists and skips empty bits.
@@ -1507,7 +1541,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '43';
+  const BUILD = '44';
   let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {
