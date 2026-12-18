@@ -11,15 +11,15 @@
 <meta property="og:title" content="The Gerlachelor Party">
 <meta property="og:description" content="The Gerlachelor Party in Cabo San Lucas. Roster, live golf leaderboard and polls.">
 <meta property="og:url" content="https://gerlachelor.com/">
-<meta property="og:image" content="https://gerlachelor.com/preview.jpg?v=47">
-<meta property="og:image:secure_url" content="https://gerlachelor.com/preview.jpg?v=47">
+<meta property="og:image" content="https://gerlachelor.com/preview.jpg?v=48">
+<meta property="og:image:secure_url" content="https://gerlachelor.com/preview.jpg?v=48">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Gerlachelor, Cabo San Lucas: a beer with a lime and a golf flag on a green above the ocean, sun setting by El Arco">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Gerlachelor Party">
-<meta name="twitter:image" content="https://gerlachelor.com/preview.jpg?v=47">
+<meta name="twitter:image" content="https://gerlachelor.com/preview.jpg?v=48">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0F1E28">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23EFE0C4'/%3E%3Crect y='10' width='16' height='6' fill='%231D4B5B'/%3E%3Crect x='6' y='2' width='1' height='8' fill='%2313293A'/%3E%3Cpath d='M7 2 L12 3.6 L7 5.2 Z' fill='%23E8733A'/%3E%3C/svg%3E">
@@ -139,7 +139,7 @@ section { margin-top: 44px; }
 .cardlg::backdrop { background: rgba(5, 12, 18, 0.8); }
 .pc-x { position: absolute; top: 10px; right: 10px; z-index: 6; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); font: 400 28px/1 var(--body); cursor: pointer; }
 .pc-x:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
-.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=47") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
+.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=48") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
 .pc-shade { position: absolute; inset: 0; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); background: linear-gradient(180deg, rgba(10, 22, 32, 0.28) 0%, rgba(10, 22, 32, 0.45) 60%, rgba(10, 22, 32, 0.7) 100%); }
 .pc-cut { position: absolute; right: 3%; bottom: 0; height: 64%; max-width: 34%; object-fit: contain; object-position: bottom; width: auto; z-index: 3; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
 .pc-bar { position: absolute; left: 2.5%; right: 2.5%; bottom: 8%; height: 19%; z-index: 2; display: flex; background: linear-gradient(90deg, color-mix(in srgb, var(--c1) 82%, #fff) 0%, var(--c1) 35%, color-mix(in srgb, var(--c1) 70%, #000) 100%); box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.35); }
@@ -225,11 +225,11 @@ section { margin-top: 44px; }
 .wo-tag { margin-left: 10px; padding: 2px 7px; border-radius: 3px; background: var(--sand); color: #13293A; font-size: 12px; font-weight: 700; vertical-align: 4px; }
 .wopts li { flex-wrap: wrap; padding: 10px 0; }
 .wopts .roll { flex-basis: 100%; }
-.roll { display: flex; flex-wrap: nowrap; padding-left: 5px; }
-.roll .face-s { width: 22px; height: 22px; margin-left: -5px; box-shadow: 0 0 0 1.5px var(--canvas); }
+.roll { display: flex; flex-wrap: wrap; gap: 6px; }
+.roll .face-s { width: 28px; height: 28px; }
 .roll .face-s.off { opacity: 0.28; filter: grayscale(1); }
 .opt .roll { position: relative; grid-column: 1 / -1; margin-top: 4px; }
-.opt .roll .face-s { box-shadow: 0 0 0 1.5px var(--canvas); }
+.opt .roll { margin-top: 8px; }
 .poll.multi .opt .ck { border-radius: 5px; }
 .chk { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; }
 .chk input { width: 22px; height: 22px; accent-color: var(--sun); }
@@ -239,15 +239,6 @@ section { margin-top: 44px; }
 .tripcard { padding-top: 4px; }
 .tripcard h3 { margin: 0; font: 800 34px/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; color: var(--sand); }
 .tripcard .days { margin: 6px 0 0; font-size: 16px; color: var(--ink); }
-.crew { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 10px; padding: 0; list-style: none; }
-.crew li { position: relative; }
-.crew .face-s { width: 36px; height: 36px; }
-.crew .soft .face-s { box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--soft-solid); }
-.crew .firm .face-s { box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--firm-solid); }
-.crew .none .face-s { opacity: 0.35; filter: grayscale(1); }
-.tally2 { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
-.tally2 b { color: var(--ink); font-weight: 700; }
-.clash2 { margin: 10px 0 0; font-size: 14px; color: var(--soft-ink); }
 @media (max-width: 899px) { .calwrap { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 @media (max-width: 599px) {
   .wkr .d { height: 34px; font-size: 15px; }
@@ -522,18 +513,18 @@ details.lbt .lbrow::after { content: ""; display: none; }
   <!-- Home -->
   <section class="view" id="v-home" aria-labelledby="title">
     <h1 class="vh" id="title">The Gerlachelor Party, Cabo San Lucas</h1>
-    <img class="poster" src="poster.jpg?v=47" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
+    <img class="poster" src="poster.jpg?v=48" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
     <nav class="home-cards" aria-label="Sections">
       <a class="hcard" href="#roster">
-        <img src="cards/roster.webp?v=47" width="1200" height="600" alt="Circle headshots of all 15 guys: Jack on top, then two rows of seven">
+        <img src="cards/roster.webp?v=48" width="1200" height="600" alt="Circle headshots of all 15 guys: Jack on top, then two rows of seven">
         <div class="hc-body"><div class="hc-txt"><h2>Roster</h2><p id="sum-roster">15 guys &middot; Apr 15-18</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
       <a class="hcard" href="#golf">
-        <img src="cards/golf.webp?v=47" width="1200" height="600" alt="A flag on a striped green above the ocean at sunset">
+        <img src="cards/golf.webp?v=48" width="1200" height="600" alt="A flag on a striped green above the ocean at sunset">
         <div class="hc-body"><div class="hc-txt"><h2>Golf</h2><p id="sum-golf">Leaderboard and scorecards</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
       <a class="hcard" href="#polls">
-        <img src="cards/polls.webp?v=47" width="1200" height="600" alt="Poll result bars with the guys' faces stacked on the winning answer">
+        <img src="cards/polls.webp?v=48" width="1200" height="600" alt="Poll result bars with the guys' faces stacked on the winning answer">
         <div class="hc-body"><div class="hc-txt"><h2>Polls</h2><p id="sum-polls">Vote on the plans</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
     </nav>
@@ -941,7 +932,6 @@ details.lbt .lbrow::after { content: ""; display: none; }
     });
     const fmt = d => `${DOW[d.getDay()]} ${MON[d.getMonth()]} ${d.getDate()}`;
     const said = [...trips.map(t => `${st.dp && !st.decided ? `Option, ${t.voters.length} votes` : 'Trip'}: ${fmt(t.w.start)} to ${fmt(t.w.sun)}.`), ...model.events.map(e => `${e.name}: ${fmt(e.from)} to ${fmt(e.to)}.`)].join(' ');
-    const names = list => (list.length <= 1 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`);
     return el('section', { 'aria-labelledby': 'weeks-h' },
       el('div', { class: 'sec-head' }, el('h2', { id: 'weeks-h' }, `${MONTH[m - 1]} ${y}`)),
       el('div', { class: 'calwrap' },
@@ -960,25 +950,14 @@ details.lbt .lbrow::after { content: ""; display: none; }
               el('span', { class: 'wo-d' }, el('b', null, t.w.label), t.lead ? el('span', { class: 'wo-tag' }, 'Leading') : null),
               el('span', { class: 'wo-n' }, `${t.voters.length}`), roll(t.voters)))),
             el('a', { class: 'btn small', href: '#polls' }, 'Vote in Polls')) : null,
-          model.live.map(w => {
-            const by = k => w.cells.filter(c => c.key === k).map(c => model.shown(c.person));
-            const open = by('open'), soft = by('soft'), firm = by('firm'), none = by('none');
-            const bits = [];
-            if (soft.length) bits.push(`${names(soft)} ${soft.length === 1 ? 'is a' : 'are'} maybe.`);
-            if (firm.length) bits.push(`${names(firm)} can't make it.`);
-            if (none.length) bits.push(`${names(none)} ${none.length === 1 ? "hasn't" : "haven't"} answered.`);
-            const confirmedHere = st.decided && st.decided.w.id === w.id;
-            if (st.decided && !confirmedHere) return null;
-            return el('article', { class: 'tripcard', data: { week: w.id } },
-              st.dp && !st.decided ? el('h4', null, `Who's open ${w.label}`) : el('h3', null, 'The Gerlachelor'),
-              st.dp && !st.decided ? null : el('p', { class: 'days' }, `${w.long}, Cabo San Lucas`),
-              confirmedHere ? el('p', { class: 'locked' }, `Locked in by vote, ${st.decided.voters.length} of ${model.people.length}.`) : null,
-              el('ul', { class: 'crew', 'aria-label': 'Who is in' }, w.cells.map(c => el('li', { class: c.key, title: `${model.shown(c.person)}: ${c.key === 'none' ? 'no answer' : c.label}` }, model.photos[c.person] ? el('img', { class: 'face-s', src: model.photos[c.person], alt: model.shown(c.person), width: 36, height: 36, loading: 'lazy' }) : face(c.person)))),
-              el('p', { class: 'tally2', data: { tally: w.id, open: w.open, total: w.total } }, el('b', null, `${open.length} of ${w.total} in.`), bits.length ? ` ${bits.join(' ')}` : ''),
-              w.plans && el('p', { class: 'note' }, `Plan: ${w.plans}`));
-          }),
-          st.decided && st.decided.w.event ? el('article', { class: 'tripcard' }, el('h3', null, 'The Gerlachelor'), el('p', { class: 'days' }, `${st.decided.w.long}, Cabo San Lucas`), el('p', { class: 'locked' }, `Locked in by vote, ${st.decided.voters.length} of ${model.people.length}.`)) : null,
-          (st.decided ? [st.decided] : st.all || trips).map(t => ({ t, ev: model.events.filter(e => e.from <= t.w.sun && e.to >= t.w.start) })).filter(c => c.ev.length).map(c => el('p', { class: 'clash2' }, `${c.t.w.label} is the same weekend as ${c.ev.map(e => `${e.name} (${MON[e.from.getMonth()]} ${e.from.getDate()} to ${e.to.getDate()})`).join(' and ')}.`)))));
+          (() => {
+            const t = st.decided || (!st.dp ? st.trips[0] : null);
+            if (!t) return null;
+            return el('article', { class: 'tripcard', data: { week: t.w.id } },
+              el('h3', null, 'The Gerlachelor'),
+              el('p', { class: 'days' }, `${t.w.long}, Cabo San Lucas`),
+              st.decided ? el('p', { class: 'locked' }, `Locked in by vote, ${t.voters.length} of ${model.people.length}.`) : null);
+          })())));
   }
 
 
@@ -1606,7 +1585,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '47';
+  const BUILD = '48';
   let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {
