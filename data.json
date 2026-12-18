@@ -1,5 +1,5 @@
 {
-  "build": "59",
+  "build": "61",
   "title": "The Gerlachelor Party",
   "showMonth": "2027-04",
   "tripStartsDaysBeforeSat": 2,
@@ -128,7 +128,8 @@
         "Bucky Kentucky",
         "The Big Fella"
       ],
-      "age": 29
+      "age": 29,
+      "flag": "us"
     },
     "Kyle": {
       "ht": "5'10\"",
@@ -147,7 +148,8 @@
         "Meat Stick",
         "Heat Stick"
       ],
-      "age": 29
+      "age": 29,
+      "flag": "us"
     },
     "Tiegen": {
       "ht": "5'8\"",
@@ -164,7 +166,8 @@
         "T-Bag",
         "Lil Fella"
       ],
-      "age": 29
+      "age": 29,
+      "flag": "us"
     },
     "Brian": {
       "ht": "6'7\"",
@@ -181,7 +184,8 @@
         "Bry Guy",
         "Bigfoot"
       ],
-      "born": "1998-02-04"
+      "born": "1998-02-04",
+      "flag": "us"
     },
     "Dane": {
       "ht": "6'2\"",
@@ -199,7 +203,8 @@
         "The Reaper",
         "Savage Servant"
       ],
-      "born": "1998-03-23"
+      "born": "1998-03-23",
+      "flag": "us"
     },
     "Josh": {
       "ht": "5'11\"",
@@ -216,7 +221,8 @@
         "Joshy G",
         "Lil Fella"
       ],
-      "born": "2003-05-24"
+      "born": "2003-05-24",
+      "flag": "us"
     },
     "Patrick": {
       "ht": "6'6\"",
@@ -232,7 +238,8 @@
       "aka": [
         "POB"
       ],
-      "born": "2006-09-19"
+      "born": "2006-09-19",
+      "flag": "us"
     },
     "Cooper": {
       "ht": "5'8\"",
@@ -253,7 +260,8 @@
         "The Hound",
         "Baguette"
       ],
-      "age": 29
+      "age": 29,
+      "flag": "us"
     },
     "Bones": {
       "ht": "5'11\"",
@@ -273,7 +281,8 @@
         "Bones",
         "Bonesy"
       ],
-      "born": "1996-09-19"
+      "born": "1996-09-19",
+      "flag": "us"
     },
     "Luke": {
       "ht": "6'0\"",
@@ -291,7 +300,8 @@
         "Nuker",
         "Bateman"
       ],
-      "age": 29
+      "age": 29,
+      "flag": "us"
     },
     "Scotty": {
       "ht": "6'2\"",
@@ -312,7 +322,8 @@
         "Gargantuan Bro",
         "Ahab"
       ],
-      "born": "1998-06-26"
+      "born": "1998-06-26",
+      "flag": "ca"
     },
     "Danny": {
       "ht": "6'1\"",
@@ -329,7 +340,8 @@
         "D-Ro",
         "Calvin"
       ],
-      "age": 28
+      "age": 28,
+      "flag": "us"
     },
     "Jonny Newton": {
       "ht": "5'11\"",
@@ -349,7 +361,8 @@
         "J Town",
         "Roomah"
       ],
-      "age": 29
+      "age": 29,
+      "flag": "us"
     },
     "Jagger": {
       "ht": "5'10\"",
@@ -365,7 +378,8 @@
       "aka": [
         "William"
       ],
-      "born": "1999-01-12"
+      "born": "1999-01-12",
+      "flag": "us"
     },
     "Jack": {
       "ht": "6'4\"",
@@ -383,7 +397,8 @@
         "Lackey",
         "Marfans"
       ],
-      "born": "1998-01-03"
+      "born": "1998-01-03",
+      "flag": "us"
     }
   },
   "weekends": [
