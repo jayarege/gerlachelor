@@ -1,5 +1,5 @@
 {
-  "build": "38",
+  "build": "39",
   "title": "The Gerlachelor Party",
   "showMonth": "2027-04",
   "tripStartsDaysBeforeSat": 2,
@@ -127,7 +127,8 @@
         "Bucky",
         "Bucky Kentucky",
         "The Big Fella"
-      ]
+      ],
+      "age": 29
     },
     "Kyle": {
       "ht": "5'10\"",
@@ -145,7 +146,8 @@
         "Meat Man",
         "Meat Stick",
         "Heat Stick"
-      ]
+      ],
+      "age": 29
     },
     "Tiegen": {
       "ht": "5'8\"",
@@ -161,7 +163,8 @@
       "aka": [
         "T-Bag",
         "Lil Fella"
-      ]
+      ],
+      "age": 29
     },
     "Brian": {
       "ht": "6'7\"",
@@ -177,7 +180,8 @@
       "aka": [
         "Bry Guy",
         "Bigfoot"
-      ]
+      ],
+      "born": "1998-02-04"
     },
     "Dane": {
       "ht": "6'2\"",
@@ -194,7 +198,8 @@
         "Dano",
         "The Reaper",
         "Savage Servant"
-      ]
+      ],
+      "born": "1998-03-23"
     },
     "Josh": {
       "ht": "5'11\"",
@@ -210,7 +215,8 @@
       "aka": [
         "Joshy G",
         "Lil Fella"
-      ]
+      ],
+      "born": "2003-05-24"
     },
     "Patrick": {
       "ht": "6'6\"",
@@ -225,7 +231,8 @@
       "weaknesses": "CFP Playoff Committee",
       "aka": [
         "POB"
-      ]
+      ],
+      "born": "2006-09-19"
     },
     "Cooper": {
       "ht": "5'8\"",
@@ -245,7 +252,8 @@
         "The Point Guard",
         "The Hound",
         "Baguette"
-      ]
+      ],
+      "age": 29
     },
     "Bones": {
       "ht": "5'11\"",
@@ -264,7 +272,8 @@
       "aka": [
         "Bones",
         "Bonesy"
-      ]
+      ],
+      "born": "1996-09-19"
     },
     "Luke": {
       "ht": "6'0\"",
@@ -281,7 +290,8 @@
         "Nuke",
         "Nuker",
         "Bateman"
-      ]
+      ],
+      "age": 29
     },
     "Scotty": {
       "ht": "6'2\"",
@@ -301,7 +311,8 @@
         "Lil Bro",
         "Gargantuan Bro",
         "Ahab"
-      ]
+      ],
+      "born": "1998-06-26"
     },
     "Danny": {
       "ht": "6'1\"",
@@ -317,7 +328,8 @@
       "aka": [
         "D-Ro",
         "Calvin"
-      ]
+      ],
+      "age": 28
     },
     "Jonny Newton": {
       "ht": "5'11\"",
@@ -336,7 +348,8 @@
         "Johntown",
         "J Town",
         "Roomah"
-      ]
+      ],
+      "age": 29
     },
     "Jagger": {
       "ht": "5'10\"",
@@ -351,7 +364,8 @@
       "weaknesses": "Giving Health Advice",
       "aka": [
         "William"
-      ]
+      ],
+      "born": "1999-01-12"
     },
     "Jack": {
       "ht": "6'4\"",
@@ -368,7 +382,8 @@
       "aka": [
         "Lackey",
         "Marfans"
-      ]
+      ],
+      "born": "1998-01-03"
     }
   },
   "weekends": [
