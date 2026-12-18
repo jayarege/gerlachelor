@@ -1,526 +1,527 @@
 {
- "build": "32",
- "title": "The Gerlachelor Party",
- "showMonth": "2027-04",
- "tripStartsDaysBeforeSat": 2,
- "calendar": {
-  "events": [
-   {
-    "name": "Coachella",
-    "from": "2027-04-09",
-    "to": "2027-04-11"
-   },
-   {
-    "name": "Coachella W2",
-    "from": "2027-04-16",
-    "to": "2027-04-18"
-   },
-   {
-    "name": "Stagecoach",
-    "from": "2027-04-23",
-    "to": "2027-04-25"
-   }
-  ]
- },
- "people": [
-  "Jack",
-  "Josh",
-  "Bones",
-  "Brian",
-  "Chad",
-  "Cooper",
-  "Dane",
-  "Danny",
-  "Jagger",
-  "Jonny Newton",
-  "Kyle",
-  "Luke",
-  "Patrick",
-  "Scotty",
-  "Tiegen"
- ],
- "photos": {
-  "Chad": "headshots/chad.webp",
-  "Luke": "headshots/luke.webp",
-  "Patrick": "headshots/patrick.webp",
-  "Jonny Newton": "headshots/jonny-newton-2.webp",
-  "Dane": "headshots/dane.webp",
-  "Kyle": "headshots/kyle.webp",
-  "Cooper": "headshots/cooper.webp",
-  "Scotty": "headshots/scotty.webp",
-  "Jack": "headshots/jack.webp",
-  "Jagger": "headshots/jagger.webp",
-  "Danny": "headshots/danny.webp",
-  "Tiegen": "headshots/tiegen.webp",
-  "Brian": "headshots/brian-2.webp",
-  "Josh": "headshots/josh.webp",
-  "Bones": "headshots/bones.webp"
- },
- "cutouts": {
-  "Chad": "cutouts/chad.webp",
-  "Luke": "cutouts/luke.webp",
-  "Patrick": "cutouts/patrick.webp",
-  "Jonny Newton": "cutouts/jonny-newton-2.webp",
-  "Dane": "cutouts/dane.webp",
-  "Kyle": "cutouts/kyle.webp",
-  "Cooper": "cutouts/cooper.webp",
-  "Scotty": "cutouts/scotty.webp",
-  "Jack": "cutouts/jack.webp",
-  "Jagger": "cutouts/jagger.webp",
-  "Danny": "cutouts/danny.webp",
-  "Tiegen": "cutouts/tiegen.webp",
-  "Brian": "cutouts/brian-2.webp",
-  "Josh": "cutouts/josh.webp",
-  "Bones": "cutouts/bones.webp"
- },
- "schools": {
-  "sdsu": {
-   "name": "San Diego State",
-   "logo": "logos/sdsu.webp",
-   "c1": "#A6192E",
-   "c2": "#000000"
+  "build": "33",
+  "title": "The Gerlachelor Party",
+  "showMonth": "2027-04",
+  "tripStartsDaysBeforeSat": 2,
+  "calendar": {
+    "events": [
+      {
+        "name": "Coachella",
+        "from": "2027-04-09",
+        "to": "2027-04-11"
+      },
+      {
+        "name": "Coachella W2",
+        "from": "2027-04-16",
+        "to": "2027-04-18"
+      },
+      {
+        "name": "Stagecoach",
+        "from": "2027-04-23",
+        "to": "2027-04-25"
+      }
+    ]
   },
-  "ucla": {
-   "name": "UCLA",
-   "logo": "logos/ucla.webp",
-   "c1": "#2774AE",
-   "c2": "#FFD100"
-  },
-  "usc": {
-   "name": "USC",
-   "logo": "logos/usc.webp",
-   "c1": "#990000",
-   "c2": "#FFC72C"
-  },
-  "boise": {
-   "name": "Boise State",
-   "logo": "logos/boise.webp",
-   "c1": "#0033A0",
-   "c2": "#D64309"
-  },
-  "ucsb": {
-   "name": "UCSB",
-   "logo": "logos/ucsb.webp",
-   "c1": "#003660",
-   "c2": "#FEBC11"
-  },
-  "asu": {
-   "name": "Arizona State",
-   "logo": "logos/asu.webp",
-   "c1": "#8C1D40",
-   "c2": "#FFC627"
-  }
- },
- "bio": {
-  "Chad": {
-   "ht": "5'11\"",
-   "wt": 180,
-   "schools": [
-    "sdsu"
-   ],
-   "job": "Tech Sales",
-   "last": "Bourgeois",
-   "hometown": "Palos Verdes, CA",
-   "strengths": "Drinking",
-   "weaknesses": "Drinking",
-   "aka": [
-    "Bucky",
-    "Bucky Kentucky",
-    "The Big Fella"
-   ]
-  },
-  "Kyle": {
-   "ht": "5'10\"",
-   "wt": 170,
-   "schools": [
-    "sdsu"
-   ],
-   "job": "Wealth Management",
-   "last": "McCarthy",
-   "hometown": "Coto de Caza, CA",
-   "strengths": "Distance Running",
-   "weaknesses": "Southwest Airlines",
-   "aka": [
-    "Meaty",
-    "Meat Man",
-    "Meat Stick",
-    "Heat Stick"
-   ]
-  },
-  "Tiegen": {
-   "ht": "5'8\"",
-   "wt": 160,
-   "schools": [
-    "boise"
-   ],
-   "job": "CPG Sales",
-   "last": "Bagnall",
-   "hometown": "San Ramon, CA",
-   "strengths": "Low Center of Gravity",
-   "weaknesses": "None",
-   "aka": [
-    "T-Bag",
-    "Lil Fella"
-   ]
-  },
-  "Brian": {
-   "ht": "6'7\"",
-   "wt": 210,
-   "schools": [
-    "boise"
-   ],
-   "job": "CPG Sales",
-   "last": "Bergman",
-   "hometown": "San Ramon, CA",
-   "strengths": "Inbound Leads",
-   "weaknesses": "Mini Cooper",
-   "aka": [
-    "Bry Guy",
-    "Bigfoot"
-   ]
-  },
-  "Dane": {
-   "ht": "6'2\"",
-   "wt": 190,
-   "schools": [
-    "sdsu"
-   ],
-   "job": "Tech Sales",
-   "last": "Rozas",
-   "hometown": "Coto de Caza, CA",
-   "strengths": "Breaking Salesforce",
-   "weaknesses": "(Fearing) God",
-   "aka": [
-    "Dano",
-    "The Reaper",
-    "Savage Servant"
-   ]
-  },
-  "Josh": {
-   "ht": "5'11\"",
-   "wt": 180,
-   "schools": [
-    "asu"
-   ],
-   "job": "Real Estate",
-   "last": "Gerlach",
-   "hometown": "San Ramon, CA",
-   "strengths": "Closing",
-   "weaknesses": "Converting Put-Ons",
-   "aka": [
-    "Joshy G",
-    "Lil Fella"
-   ]
-  },
-  "Patrick": {
-   "ht": "6'6\"",
-   "wt": 245,
-   "schools": [
-    "usc"
-   ],
-   "job": "Athlete",
-   "last": "O'Brien",
-   "hometown": "San Diego, CA",
-   "strengths": "Strength",
-   "weaknesses": "CFP Playoff Committee",
-   "aka": [
-    "POB"
-   ]
-  },
-  "Cooper": {
-   "ht": "5'8\"",
-   "wt": 155,
-   "schools": [
-    "sdsu"
-   ],
-   "job": "Asset Management",
-   "last": "McCarthy",
-   "hometown": "Coto de Caza, CA",
-   "strengths": "Giving Presentations, Put-Ons",
-   "weaknesses": "Portland Pearls",
-   "aka": [
-    "Polanski",
-    "Weaver",
-    "Ringleader",
-    "The Point Guard",
-    "The Hound",
-    "Baguette"
-   ]
-  },
-  "Bones": {
-   "ht": "5'11\"",
-   "wt": 185,
-   "schools": [
-    "sdsu",
-    "usc"
-   ],
-   "job": "Aerospace",
-   "last": "Buoncristiani",
-   "hometown": "Coto de Caza, CA",
-   "first": "Matt",
-   "display": "Bones",
-   "strengths": "Fighting the Liberal Left",
-   "weaknesses": "Cookie Dough",
-   "aka": [
+  "people": [
+    "Jack",
+    "Josh",
     "Bones",
-    "Bonesy"
-   ]
+    "Brian",
+    "Chad",
+    "Cooper",
+    "Dane",
+    "Danny",
+    "Jagger",
+    "Jonny Newton",
+    "Kyle",
+    "Luke",
+    "Patrick",
+    "Scotty",
+    "Tiegen"
+  ],
+  "photos": {
+    "Chad": "headshots/chad.webp",
+    "Luke": "headshots/luke.webp",
+    "Patrick": "headshots/patrick.webp",
+    "Jonny Newton": "headshots/jonny-newton-2.webp",
+    "Dane": "headshots/dane.webp",
+    "Kyle": "headshots/kyle.webp",
+    "Cooper": "headshots/cooper.webp",
+    "Scotty": "headshots/scotty.webp",
+    "Jack": "headshots/jack.webp",
+    "Jagger": "headshots/jagger.webp",
+    "Danny": "headshots/danny.webp",
+    "Tiegen": "headshots/tiegen.webp",
+    "Brian": "headshots/brian-2.webp",
+    "Josh": "headshots/josh.webp",
+    "Bones": "headshots/bones.webp"
   },
-  "Luke": {
-   "ht": "6'0\"",
-   "wt": 180,
-   "schools": [
-    "sdsu"
-   ],
-   "job": "GTM Strategy",
-   "last": "Newquist",
-   "hometown": "Morgan Hill, CA",
-   "strengths": "Benders",
-   "weaknesses": "Jensen Huang Pillow Talk",
-   "aka": [
-    "Nuke",
-    "Nuker",
-    "Bateman"
-   ]
+  "cutouts": {
+    "Chad": "cutouts/chad.webp",
+    "Luke": "cutouts/luke.webp",
+    "Patrick": "cutouts/patrick.webp",
+    "Jonny Newton": "cutouts/jonny-newton-2.webp",
+    "Dane": "cutouts/dane.webp",
+    "Kyle": "cutouts/kyle.webp",
+    "Cooper": "cutouts/cooper.webp",
+    "Scotty": "cutouts/scotty.webp",
+    "Jack": "cutouts/jack.webp",
+    "Jagger": "cutouts/jagger.webp",
+    "Danny": "cutouts/danny.webp",
+    "Tiegen": "cutouts/tiegen.webp",
+    "Brian": "cutouts/brian-2.webp",
+    "Josh": "cutouts/josh.webp",
+    "Bones": "cutouts/bones.webp"
   },
-  "Scotty": {
-   "ht": "6'2\"",
-   "wt": 235,
-   "schools": [
-    "sdsu"
-   ],
-   "job": "Finance",
-   "last": "Searl",
-   "hometown": "Irvine, CA",
-   "strengths": "Spreadsheets",
-   "weaknesses": "Brown",
-   "aka": [
-    "Scoot",
-    "Goat",
-    "Measly Bro",
-    "Lil Bro",
-    "Gargantuan Bro",
-    "Ahab"
-   ]
+  "schools": {
+    "sdsu": {
+      "name": "San Diego State",
+      "logo": "logos/sdsu.webp",
+      "c1": "#A6192E",
+      "c2": "#000000"
+    },
+    "ucla": {
+      "name": "UCLA",
+      "logo": "logos/ucla.webp",
+      "c1": "#2774AE",
+      "c2": "#FFD100"
+    },
+    "usc": {
+      "name": "USC",
+      "logo": "logos/usc.webp",
+      "c1": "#990000",
+      "c2": "#FFC72C"
+    },
+    "boise": {
+      "name": "Boise State",
+      "logo": "logos/boise.webp",
+      "c1": "#0033A0",
+      "c2": "#D64309"
+    },
+    "ucsb": {
+      "name": "UCSB",
+      "logo": "logos/ucsb.webp",
+      "c1": "#003660",
+      "c2": "#FEBC11"
+    },
+    "asu": {
+      "name": "Arizona State",
+      "logo": "logos/asu.webp",
+      "c1": "#8C1D40",
+      "c2": "#FFC627"
+    }
   },
-  "Danny": {
-   "ht": "6'1\"",
-   "wt": 190,
-   "schools": [
-    "ucsb"
-   ],
-   "job": "Biotech Sales",
-   "last": "Romero",
-   "hometown": "San Ramon, CA",
-   "strengths": "Wing Man",
-   "weaknesses": "PT Senior Year",
-   "aka": [
-    "D-Ro",
-    "Calvin"
-   ]
+  "bio": {
+    "Chad": {
+      "ht": "5'11\"",
+      "wt": 180,
+      "schools": [
+        "sdsu"
+      ],
+      "job": "Tech Sales",
+      "last": "Bourgeois",
+      "hometown": "Palos Verdes, CA",
+      "strengths": "Drinking",
+      "weaknesses": "Drinking",
+      "aka": [
+        "Bucky",
+        "Bucky Kentucky",
+        "The Big Fella"
+      ]
+    },
+    "Kyle": {
+      "ht": "5'10\"",
+      "wt": 170,
+      "schools": [
+        "sdsu"
+      ],
+      "job": "Wealth Management",
+      "last": "McCarthy",
+      "hometown": "Coto de Caza, CA",
+      "strengths": "Distance Running",
+      "weaknesses": "Southwest Airlines",
+      "aka": [
+        "Meaty",
+        "Meat Man",
+        "Meat Stick",
+        "Heat Stick"
+      ]
+    },
+    "Tiegen": {
+      "ht": "5'8\"",
+      "wt": 160,
+      "schools": [
+        "boise"
+      ],
+      "job": "CPG Sales",
+      "last": "Bagnall",
+      "hometown": "San Ramon, CA",
+      "strengths": "Low Center of Gravity",
+      "weaknesses": "None",
+      "aka": [
+        "T-Bag",
+        "Lil Fella"
+      ]
+    },
+    "Brian": {
+      "ht": "6'7\"",
+      "wt": 210,
+      "schools": [
+        "boise"
+      ],
+      "job": "CPG Sales",
+      "last": "Bergman",
+      "hometown": "San Ramon, CA",
+      "strengths": "Inbound Leads",
+      "weaknesses": "Mini Cooper",
+      "aka": [
+        "Bry Guy",
+        "Bigfoot"
+      ]
+    },
+    "Dane": {
+      "ht": "6'2\"",
+      "wt": 190,
+      "schools": [
+        "sdsu"
+      ],
+      "job": "Tech Sales",
+      "last": "Rozas",
+      "hometown": "Coto de Caza, CA",
+      "strengths": "Breaking Salesforce",
+      "weaknesses": "(Fearing) God",
+      "aka": [
+        "Dano",
+        "The Reaper",
+        "Savage Servant"
+      ]
+    },
+    "Josh": {
+      "ht": "5'11\"",
+      "wt": 180,
+      "schools": [
+        "asu"
+      ],
+      "job": "Real Estate",
+      "last": "Gerlach",
+      "hometown": "San Ramon, CA",
+      "strengths": "Closing",
+      "weaknesses": "Converting Put-Ons",
+      "aka": [
+        "Joshy G",
+        "Lil Fella"
+      ]
+    },
+    "Patrick": {
+      "ht": "6'6\"",
+      "wt": 245,
+      "schools": [
+        "usc"
+      ],
+      "job": "Athlete",
+      "last": "O'Brien",
+      "hometown": "San Diego, CA",
+      "strengths": "Strength",
+      "weaknesses": "CFP Playoff Committee",
+      "aka": [
+        "POB"
+      ]
+    },
+    "Cooper": {
+      "ht": "5'8\"",
+      "wt": 155,
+      "schools": [
+        "sdsu"
+      ],
+      "job": "Asset Management",
+      "last": "McCarthy",
+      "hometown": "Coto de Caza, CA",
+      "strengths": "Giving Presentations, Put-Ons",
+      "weaknesses": "Portland Pearls",
+      "aka": [
+        "Polanski",
+        "Weaver",
+        "Ringleader",
+        "The Point Guard",
+        "The Hound",
+        "Baguette"
+      ]
+    },
+    "Bones": {
+      "ht": "5'11\"",
+      "wt": 185,
+      "schools": [
+        "sdsu",
+        "usc"
+      ],
+      "job": "Aerospace",
+      "last": "Buoncristiani",
+      "hometown": "Coto de Caza, CA",
+      "first": "Matt",
+      "display": "Bones",
+      "strengths": "Fighting the Liberal Left",
+      "weaknesses": "Cookie Dough",
+      "aka": [
+        "Bones",
+        "Bonesy"
+      ]
+    },
+    "Luke": {
+      "ht": "6'0\"",
+      "wt": 180,
+      "schools": [
+        "sdsu"
+      ],
+      "job": "GTM Strategy",
+      "last": "Newquist",
+      "hometown": "Morgan Hill, CA",
+      "strengths": "Benders",
+      "weaknesses": "Jensen Huang Pillow Talk",
+      "aka": [
+        "Nuke",
+        "Nuker",
+        "Bateman"
+      ]
+    },
+    "Scotty": {
+      "ht": "6'2\"",
+      "wt": 235,
+      "schools": [
+        "sdsu"
+      ],
+      "job": "Finance",
+      "last": "Searl",
+      "hometown": "Irvine, CA",
+      "strengths": "Spreadsheets",
+      "weaknesses": "Brown",
+      "aka": [
+        "Scoot",
+        "Goat",
+        "Measly Bro",
+        "Lil Bro",
+        "Gargantuan Bro",
+        "Ahab"
+      ]
+    },
+    "Danny": {
+      "ht": "6'1\"",
+      "wt": 190,
+      "schools": [
+        "ucsb"
+      ],
+      "job": "Biotech Sales",
+      "last": "Romero",
+      "hometown": "San Ramon, CA",
+      "strengths": "Wing Man",
+      "weaknesses": "PT Senior Year",
+      "aka": [
+        "D-Ro",
+        "Calvin"
+      ]
+    },
+    "Jonny Newton": {
+      "ht": "5'11\"",
+      "wt": 180,
+      "schools": [
+        "sdsu"
+      ],
+      "job": "Medical Devices",
+      "last": "Newton",
+      "hometown": "Rancho Santa Margarita, CA",
+      "first": "Jonny",
+      "display": "Jonny",
+      "strengths": "Impressions",
+      "weaknesses": "Sinusitis",
+      "aka": [
+        "Johntown",
+        "J Town",
+        "Roomah"
+      ]
+    },
+    "Jagger": {
+      "ht": "5'10\"",
+      "wt": 185,
+      "schools": [
+        "sdsu"
+      ],
+      "job": "Firefighter",
+      "last": "Gin",
+      "hometown": "San Ramon, CA",
+      "strengths": "Saving Lives",
+      "weaknesses": "Giving Health Advice",
+      "aka": [
+        "William"
+      ]
+    },
+    "Jack": {
+      "ht": "6'4\"",
+      "wt": 200,
+      "schools": [
+        "sdsu",
+        "ucla"
+      ],
+      "job": "Aerospace Sales",
+      "last": "Gerlach",
+      "hometown": "San Ramon, CA",
+      "strengths": "Wife",
+      "weaknesses": "None",
+      "aka": [
+        "Lackey",
+        "Marfans"
+      ]
+    }
   },
-  "Jonny Newton": {
-   "ht": "5'11\"",
-   "wt": 180,
-   "schools": [
-    "sdsu"
-   ],
-   "job": "Medical Devices",
-   "last": "Newton",
-   "hometown": "Rancho Santa Margarita, CA",
-   "first": "Jonny",
-   "display": "Jonny",
-   "strengths": "Impressions",
-   "weaknesses": "Sinusitis",
-   "aka": [
-    "Johntown",
-    "J Town",
-    "Roomah"
-   ]
-  },
-  "Jagger": {
-   "ht": "5'10\"",
-   "wt": 185,
-   "schools": [
-    "sdsu"
-   ],
-   "job": "Firefighter",
-   "last": "Gin",
-   "hometown": "San Ramon, CA",
-   "strengths": "Saving Lives",
-   "weaknesses": "Giving Health Advice",
-   "aka": [
-    "William"
-   ]
-  },
-  "Jack": {
-   "ht": "6'4\"",
-   "wt": 200,
-   "schools": [
-    "sdsu",
-    "ucla"
-   ],
-   "job": "Aerospace Sales",
-   "last": "Gerlach",
-   "hometown": "San Ramon, CA",
-   "strengths": "Wife",
-   "weaknesses": "None",
-   "aka": [
-    "Lackey",
-    "Marfans"
-   ]
-  }
- },
- "weekends": [
-  {
-   "sat": "2027-04-03",
-   "note": "",
-   "plans": "",
-   "answers": {
-    "Chad": "Open",
-    "Kyle": "Open",
-    "Tiegen": "Open",
-    "Brian": "Open",
-    "Dane": "Open",
-    "Josh": "Open",
-    "Cooper": "Open",
-    "Bones": "Open",
-    "Luke": "Open",
-    "Scotty": "Open",
-    "Danny": "Open",
-    "Jack": "Open",
-    "Patrick": "Maybe"
-   }
-  },
-  {
-   "sat": "2027-04-10",
-   "note": "Coachella",
-   "plans": "",
-   "answers": {
-    "Chad": "Coachella",
-    "Kyle": "Coachella",
-    "Tiegen": "Coachella",
-    "Brian": "Coachella",
-    "Dane": "Coachella",
-    "Josh": "Coachella",
-    "Patrick": "Coachella",
-    "Cooper": "Coachella",
-    "Bones": "Coachella",
-    "Luke": "Coachella",
-    "Scotty": "Coachella",
-    "Danny": "Coachella",
-    "Jonny Newton": "Coachella",
-    "Jagger": "Coachella",
-    "Jack": "Coachella"
-   }
-  },
-  {
-   "sat": "2027-04-17",
-   "note": "Coachella weekend 2 (Fri 4/16 to Sun 4/18)",
-   "plans": "",
-   "answers": {
-    "Chad": "Open",
-    "Kyle": "Open",
-    "Tiegen": "Open",
-    "Brian": "Open",
-    "Dane": "Open",
-    "Josh": "Open",
-    "Cooper": "Open",
-    "Bones": "Open",
-    "Luke": "Open",
-    "Scotty": "Open",
-    "Danny": "Open",
-    "Jack": "Open",
-    "Patrick": "Maybe"
-   }
-  },
-  {
-   "sat": "2027-04-24",
-   "note": "Stagecoach",
-   "plans": "",
-   "answers": {
-    "Chad": "Stagecoach",
-    "Kyle": "Stagecoach",
-    "Tiegen": "Stagecoach",
-    "Brian": "Stagecoach",
-    "Dane": "Stagecoach",
-    "Josh": "Stagecoach",
-    "Patrick": "Stagecoach",
-    "Cooper": "Stagecoach",
-    "Bones": "Stagecoach",
-    "Luke": "Stagecoach",
-    "Scotty": "Stagecoach",
-    "Danny": "Stagecoach",
-    "Jonny Newton": "Stagecoach",
-    "Jagger": "Stagecoach",
-    "Jack": "Stagecoach"
-   }
-  },
-  {
-   "sat": "2027-05-01",
-   "note": "",
-   "plans": "",
-   "answers": {
-    "Chad": "Firm no",
-    "Kyle": "Open",
-    "Tiegen": "Firm no",
-    "Brian": "Open"
-   }
-  },
-  {
-   "sat": "2027-05-08",
-   "note": "Sun 5/9: Mother's Day",
-   "plans": "",
-   "answers": {
-    "Chad": "Open",
-    "Kyle": "Open",
-    "Tiegen": "Firm no",
-    "Brian": "Open"
-   }
-  },
-  {
-   "sat": "2027-05-15",
-   "note": "",
-   "plans": "",
-   "answers": {
-    "Chad": "Open",
-    "Kyle": "Firm no",
-    "Tiegen": "Firm no",
-    "Brian": "Open"
-   }
-  },
-  {
-   "sat": "2027-05-22",
-   "note": "Weekend of Fri 5/21",
-   "plans": "",
-   "answers": {
-    "Chad": "Soft no",
-    "Kyle": "Open",
-    "Tiegen": "Firm no",
-    "Brian": "Open"
-   }
-  },
-  {
-   "sat": "2027-05-29",
-   "note": "Mon 5/31: Memorial Day (3-day weekend)",
-   "plans": "",
-   "answers": {
-    "Chad": "Open",
-    "Kyle": "Open",
-    "Tiegen": "Firm no",
-    "Brian": "Open"
-   }
-  },
-  {
-   "sat": "2027-06-05",
-   "note": "",
-   "plans": "",
-   "answers": {
-    "Chad": "Firm no",
-    "Kyle": "Open",
-    "Tiegen": "Open",
-    "Brian": "Open"
-   }
-  }
- ]
+  "weekends": [
+    {
+      "sat": "2027-04-03",
+      "note": "",
+      "plans": "",
+      "answers": {
+        "Chad": "Open",
+        "Kyle": "Open",
+        "Tiegen": "Open",
+        "Brian": "Open",
+        "Dane": "Open",
+        "Josh": "Open",
+        "Cooper": "Open",
+        "Bones": "Open",
+        "Luke": "Open",
+        "Scotty": "Open",
+        "Danny": "Open",
+        "Jack": "Open",
+        "Patrick": "Maybe"
+      }
+    },
+    {
+      "sat": "2027-04-10",
+      "note": "Coachella",
+      "plans": "",
+      "answers": {
+        "Chad": "Coachella",
+        "Kyle": "Coachella",
+        "Tiegen": "Coachella",
+        "Brian": "Coachella",
+        "Dane": "Coachella",
+        "Josh": "Coachella",
+        "Patrick": "Coachella",
+        "Cooper": "Coachella",
+        "Bones": "Coachella",
+        "Luke": "Coachella",
+        "Scotty": "Coachella",
+        "Danny": "Coachella",
+        "Jonny Newton": "Coachella",
+        "Jagger": "Coachella",
+        "Jack": "Coachella"
+      }
+    },
+    {
+      "sat": "2027-04-17",
+      "note": "Coachella weekend 2 (Fri 4/16 to Sun 4/18)",
+      "plans": "",
+      "answers": {
+        "Chad": "Open",
+        "Kyle": "Open",
+        "Tiegen": "Open",
+        "Brian": "Open",
+        "Dane": "Open",
+        "Josh": "Open",
+        "Cooper": "Open",
+        "Bones": "Open",
+        "Luke": "Open",
+        "Scotty": "Open",
+        "Danny": "Open",
+        "Jack": "Open",
+        "Patrick": "Maybe"
+      }
+    },
+    {
+      "sat": "2027-04-24",
+      "note": "Stagecoach",
+      "plans": "",
+      "answers": {
+        "Chad": "Stagecoach",
+        "Kyle": "Stagecoach",
+        "Tiegen": "Stagecoach",
+        "Brian": "Stagecoach",
+        "Dane": "Stagecoach",
+        "Josh": "Stagecoach",
+        "Patrick": "Stagecoach",
+        "Cooper": "Stagecoach",
+        "Bones": "Stagecoach",
+        "Luke": "Stagecoach",
+        "Scotty": "Stagecoach",
+        "Danny": "Stagecoach",
+        "Jonny Newton": "Stagecoach",
+        "Jagger": "Stagecoach",
+        "Jack": "Stagecoach"
+      }
+    },
+    {
+      "sat": "2027-05-01",
+      "note": "",
+      "plans": "",
+      "answers": {
+        "Chad": "Firm no",
+        "Kyle": "Open",
+        "Tiegen": "Firm no",
+        "Brian": "Open"
+      }
+    },
+    {
+      "sat": "2027-05-08",
+      "note": "Sun 5/9: Mother's Day",
+      "plans": "",
+      "answers": {
+        "Chad": "Open",
+        "Kyle": "Open",
+        "Tiegen": "Firm no",
+        "Brian": "Open"
+      }
+    },
+    {
+      "sat": "2027-05-15",
+      "note": "",
+      "plans": "",
+      "answers": {
+        "Chad": "Open",
+        "Kyle": "Firm no",
+        "Tiegen": "Firm no",
+        "Brian": "Open"
+      }
+    },
+    {
+      "sat": "2027-05-22",
+      "note": "Weekend of Fri 5/21",
+      "plans": "",
+      "answers": {
+        "Chad": "Soft no",
+        "Kyle": "Open",
+        "Tiegen": "Firm no",
+        "Brian": "Open"
+      }
+    },
+    {
+      "sat": "2027-05-29",
+      "note": "Mon 5/31: Memorial Day (3-day weekend)",
+      "plans": "",
+      "answers": {
+        "Chad": "Open",
+        "Kyle": "Open",
+        "Tiegen": "Firm no",
+        "Brian": "Open"
+      }
+    },
+    {
+      "sat": "2027-06-05",
+      "note": "",
+      "plans": "",
+      "answers": {
+        "Chad": "Firm no",
+        "Kyle": "Open",
+        "Tiegen": "Open",
+        "Brian": "Open"
+      }
+    }
+  ],
+  "tripSat": "2027-04-17"
 }
