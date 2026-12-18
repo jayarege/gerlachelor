@@ -11,15 +11,15 @@
 <meta property="og:title" content="The Gerlachelor Party">
 <meta property="og:description" content="The Gerlachelor Party in Cabo San Lucas. Roster, live golf leaderboard and polls.">
 <meta property="og:url" content="https://gerlachelor.com/">
-<meta property="og:image" content="https://gerlachelor.com/preview.jpg?v=49">
-<meta property="og:image:secure_url" content="https://gerlachelor.com/preview.jpg?v=49">
+<meta property="og:image" content="https://gerlachelor.com/preview.jpg?v=50">
+<meta property="og:image:secure_url" content="https://gerlachelor.com/preview.jpg?v=50">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Gerlachelor, Cabo San Lucas: a beer with a lime and a golf flag on a green above the ocean, sun setting by El Arco">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Gerlachelor Party">
-<meta name="twitter:image" content="https://gerlachelor.com/preview.jpg?v=49">
+<meta name="twitter:image" content="https://gerlachelor.com/preview.jpg?v=50">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0F1E28">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23EFE0C4'/%3E%3Crect y='10' width='16' height='6' fill='%231D4B5B'/%3E%3Crect x='6' y='2' width='1' height='8' fill='%2313293A'/%3E%3Cpath d='M7 2 L12 3.6 L7 5.2 Z' fill='%23E8733A'/%3E%3C/svg%3E">
@@ -139,7 +139,7 @@ section { margin-top: 44px; }
 .cardlg::backdrop { background: rgba(5, 12, 18, 0.8); }
 .pc-x { position: absolute; top: 10px; right: 10px; z-index: 6; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); font: 400 28px/1 var(--body); cursor: pointer; }
 .pc-x:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
-.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=49") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
+.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=50") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
 .pc-shade { position: absolute; inset: 0; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); background: linear-gradient(180deg, rgba(10, 22, 32, 0.28) 0%, rgba(10, 22, 32, 0.45) 60%, rgba(10, 22, 32, 0.7) 100%); }
 .pc-cut { position: absolute; right: 3%; bottom: 0; height: 64%; max-width: 34%; object-fit: contain; object-position: bottom; width: auto; z-index: 3; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
 .pc-bar { position: absolute; left: 2.5%; right: 2.5%; bottom: 8%; height: 19%; z-index: 2; display: flex; background: linear-gradient(90deg, color-mix(in srgb, var(--c1) 82%, #fff) 0%, var(--c1) 35%, color-mix(in srgb, var(--c1) 70%, #000) 100%); box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.35); }
@@ -411,6 +411,11 @@ details.lbt .lbrow::after { content: ""; display: none; }
 .polls { display: grid; gap: 14px; margin-top: 14px; }
 .poll { padding: 14px; border-radius: 10px; background: var(--surface); }
 .poll h3 { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3; }
+.poll { position: relative; }
+.pdel { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; }
+.pdel svg { width: 20px; height: 20px; }
+.pdel:hover, .pdel:focus-visible { color: var(--firm-ink); background: rgba(224, 91, 78, 0.12); outline: none; }
+.poll h3 { padding-right: 40px; }
 .poll .byline { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; font-size: 14px; color: var(--muted); }
 .poll .byline .face-s { width: 26px; height: 26px; }
 .poll .byline b { color: var(--ink); font-weight: 600; }
@@ -516,18 +521,18 @@ details.lbt .lbrow::after { content: ""; display: none; }
   <!-- Home -->
   <section class="view" id="v-home" aria-labelledby="title">
     <h1 class="vh" id="title">The Gerlachelor Party, Cabo San Lucas</h1>
-    <img class="poster" src="poster.jpg?v=49" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
+    <img class="poster" src="poster.jpg?v=50" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
     <nav class="home-cards" aria-label="Sections">
       <a class="hcard" href="#roster">
-        <img src="cards/roster.webp?v=49" width="1200" height="600" alt="Circle headshots of all 15 guys: Jack on top, then two rows of seven">
+        <img src="cards/roster.webp?v=50" width="1200" height="600" alt="Circle headshots of all 15 guys: Jack on top, then two rows of seven">
         <div class="hc-body"><div class="hc-txt"><h2>Roster</h2><p id="sum-roster">15 guys &middot; Apr 15-18</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
       <a class="hcard" href="#golf">
-        <img src="cards/golf.webp?v=49" width="1200" height="600" alt="A flag on a striped green above the ocean at sunset">
+        <img src="cards/golf.webp?v=50" width="1200" height="600" alt="A flag on a striped green above the ocean at sunset">
         <div class="hc-body"><div class="hc-txt"><h2>Golf</h2><p id="sum-golf">Leaderboard and scorecards</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
       <a class="hcard" href="#polls">
-        <img src="cards/polls.webp?v=49" width="1200" height="600" alt="Poll result bars with the guys' faces stacked on the winning answer">
+        <img src="cards/polls.webp?v=50" width="1200" height="600" alt="Poll result bars with the guys' faces stacked on the winning answer">
         <div class="hc-body"><div class="hc-txt"><h2>Polls</h2><p id="sum-polls">Vote on the plans</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
     </nav>
@@ -1435,6 +1440,51 @@ details.lbt .lbrow::after { content: ""; display: none; }
       toast("Your vote didn't save. Check your connection.", { label: 'Retry', run: () => vote(poll, i) });
     }
   }
+  // Admin phone: a random key made on the phone; the database keeps only its SHA-256. Only that phone can delete polls.
+  const ADMIN_KEY = 'gerlachelor-admin';
+  let adminKey = null, isAdmin = false;
+  try { adminKey = localStorage.getItem(ADMIN_KEY); } catch (e) { adminKey = null; }
+  async function checkAdmin() {
+    if (!adminKey) { isAdmin = false; return; }
+    try { isAdmin = await api('rpc/bp_is_admin', { method: 'POST', body: { token: adminKey } }) === true; } catch (e) { /* keep last answer */ }
+    renderPolls();
+  }
+  function adminSheet() {
+    openSheet('Admin', () => {
+      if (isAdmin) return { body: [el('p', null, 'This phone is the admin. Each poll has a delete button on this phone only.')], foot: el('button', { type: 'button', class: 'btn block', data: { close: '1' } }, 'Done') };
+      const go = el('button', { type: 'button', class: 'btn block' }, 'Make this phone the admin');
+      const msg = el('p', { class: 'err', hidden: true });
+      go.onclick = async () => {
+        go.disabled = true; go.textContent = 'Setting up...';
+        const bytes = crypto.getRandomValues(new Uint8Array(32));
+        const key = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+        try {
+          const ok = await api('rpc/bp_claim_admin', { method: 'POST', body: { token: key } });
+          if (ok === true) {
+            adminKey = key; isAdmin = true;
+            try { localStorage.setItem(ADMIN_KEY, key); } catch (e) { /* private mode: admin lasts this visit only */ }
+            closeSheet(); renderPolls(); toast('This phone is now the admin.');
+          } else {
+            msg.textContent = 'An admin phone is already set up. To move it to this phone, ask Claude to reset it.'; msg.hidden = false;
+            go.disabled = false; go.textContent = 'Make this phone the admin';
+          }
+        } catch (e) {
+          msg.textContent = `Couldn't set it up (${e.message}). Try again.`; msg.hidden = false;
+          go.disabled = false; go.textContent = 'Make this phone the admin';
+        }
+      };
+      return { body: [msg, el('p', null, 'The admin phone can delete polls. Only one phone can be the admin, so do this on your own phone.')], foot: go };
+    });
+  }
+  async function deletePoll(p) {
+    const drives = lastModel && lastModel.datePoll && lastModel.datePoll.id === p.id;
+    if (!confirm(`Delete "${p.question}"? Its votes go with it.${drives ? ' This is the weekend vote the calendar uses.' : ''}`)) return;
+    try {
+      await api('rpc/bp_delete_poll', { method: 'POST', body: { poll_id: p.id, token: adminKey } });
+      await loadPolls(); renderPolls(); renderHome(); toast('Poll deleted.');
+    } catch (e) { toast(`Couldn't delete it (${e.message}).`); }
+  }
+
   // All 15 faces, greyed out until that guy picks this option.
   const roll = picked => el('span', { class: 'roll', 'aria-hidden': 'true' }, people().map(p => { const f = face(p); if (!picked.includes(p)) f.classList.add('off'); return f; }));
   function renderPolls() {
@@ -1453,8 +1503,10 @@ details.lbt .lbrow::after { content: ""; display: none; }
       const mine = picksOf(p.id, me);
       const waiting = people().filter(x => !voters.has(x));
       const when = new Date(p.created_at);
+      const del = isAdmin ? el('button', { type: 'button', class: 'pdel', 'aria-label': `Delete poll: ${p.question}` }, el('svg', null)) : null;
+      if (del) { del.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; del.onclick = () => deletePoll(p); }
       return el('article', { class: `poll${p.multi ? ' multi' : ''}`, data: { poll: p.id } },
-        el('h3', null, p.question),
+        del, el('h3', null, p.question),
         el('p', { class: 'byline' }, face(p.created_by), el('span', null, 'Created by ', el('b', null, shownName(p.created_by)), ` on ${MON[when.getMonth()]} ${when.getDate()}`)),
         el('p', { class: 'pm' }, `${voters.size} of ${people().length} voted.${p.multi && !/pick all/i.test(p.question) ? ' Pick all that work.' : ''}`),
         el('ul', { class: 'opts' }, p.options.map((o, i) => {
@@ -1528,6 +1580,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
   }
   function route() {
     const h = location.hash.replace(/^#\/?/, '');
+    if (h === 'admin') { history.replaceState(null, '', '#polls'); route(); adminSheet(); return; }
     const [v, title] = VIEWS[h] || VIEWS[''];
     const changed = v !== view;
     view = v;
@@ -1589,7 +1642,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '49';
+  const BUILD = '50';
   let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {
@@ -1650,7 +1703,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
     if (today !== dayShown && lastModel) { dayShown = today; drawBoard(lastModel); }
   }, 60 * 1000);
   refresh();
-  Promise.all([loadGolf(), loadPolls()]).then(() => { renderHome(); renderGolf(); renderPolls(); });
+  Promise.all([loadGolf(), loadPolls()]).then(() => { renderHome(); renderGolf(); renderPolls(); checkAdmin(); });
   window.addEventListener('load', startLive);
   setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, CHECK_EVERY_MS);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
