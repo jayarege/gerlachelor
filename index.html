@@ -11,15 +11,15 @@
 <meta property="og:title" content="The Gerlachelor Party">
 <meta property="og:description" content="The Gerlachelor Party in Cabo San Lucas. Roster, live golf leaderboard and polls.">
 <meta property="og:url" content="https://gerlachelor.com/">
-<meta property="og:image" content="https://gerlachelor.com/preview.jpg?v=52">
-<meta property="og:image:secure_url" content="https://gerlachelor.com/preview.jpg?v=52">
+<meta property="og:image" content="https://gerlachelor.com/preview.jpg?v=54">
+<meta property="og:image:secure_url" content="https://gerlachelor.com/preview.jpg?v=54">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Gerlachelor, Cabo San Lucas: a beer with a lime and a golf flag on a green above the ocean, sun setting by El Arco">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Gerlachelor Party">
-<meta name="twitter:image" content="https://gerlachelor.com/preview.jpg?v=52">
+<meta name="twitter:image" content="https://gerlachelor.com/preview.jpg?v=54">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0F1E28">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23EFE0C4'/%3E%3Crect y='10' width='16' height='6' fill='%231D4B5B'/%3E%3Crect x='6' y='2' width='1' height='8' fill='%2313293A'/%3E%3Cpath d='M7 2 L12 3.6 L7 5.2 Z' fill='%23E8733A'/%3E%3C/svg%3E">
@@ -139,7 +139,7 @@ section { margin-top: 44px; }
 .cardlg::backdrop { background: rgba(5, 12, 18, 0.8); }
 .pc-x { position: absolute; top: 10px; right: 10px; z-index: 6; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); font: 400 28px/1 var(--body); cursor: pointer; }
 .pc-x:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
-.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=52") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
+.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=54") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
 .pc-shade { position: absolute; inset: 0; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); background: linear-gradient(180deg, rgba(10, 22, 32, 0.28) 0%, rgba(10, 22, 32, 0.45) 60%, rgba(10, 22, 32, 0.7) 100%); }
 .pc-cut { position: absolute; right: 3%; bottom: 0; height: 64%; max-width: 34%; object-fit: contain; object-position: bottom; width: auto; z-index: 3; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
 .pc-bar { position: absolute; left: 2.5%; right: 2.5%; bottom: 8%; height: 19%; z-index: 2; display: flex; background: linear-gradient(90deg, color-mix(in srgb, var(--c1) 82%, #fff) 0%, var(--c1) 35%, color-mix(in srgb, var(--c1) 70%, #000) 100%); box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.35); }
@@ -203,7 +203,7 @@ section { margin-top: 44px; }
 .wkr:last-child { border-bottom: 1px solid var(--line); }
 .wkr .d { grid-row: 1; z-index: 1; display: grid; place-items: center; height: 38px; font: 600 16px/1 var(--body); font-variant-numeric: tabular-nums; color: var(--ink); }
 .wkr .d.off { color: transparent; }
-.wkr .d.in { color: #13293A; font-weight: 800; }
+.wkr .d.in { margin: 0 2px; border-radius: 6px; background: var(--open-bg); box-shadow: inset 0 0 0 1px var(--open-solid); color: var(--open-ink); font-weight: 800; }
 .wkr .band { grid-row: 1; height: 38px; background: var(--sand); }
 .wkr .band.s { border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
 .wkr .band.e { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
@@ -212,7 +212,7 @@ section { margin-top: 44px; }
 .wkr .lane.ev { padding-top: 3px; border-top: 1px solid var(--soft-solid); color: var(--soft-ink); }
 .calkey2 { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
 .calkey2 li { display: flex; align-items: center; gap: 8px; }
-.calkey2 .k-trip { width: 18px; height: 12px; border-radius: 3px; background: var(--sand); }
+.calkey2 .k-trip { width: 16px; height: 16px; border-radius: 4px; background: var(--open-bg); box-shadow: inset 0 0 0 1px var(--open-solid); }
 .wkr .band.ghost { background: transparent; box-shadow: inset 0 0 0 2px var(--sand); }
 .calkey2 .k-trip.ghost { background: transparent; box-shadow: inset 0 0 0 2px var(--sand); }
 .tripcard.vote { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
@@ -536,18 +536,18 @@ details.lbt .lbrow::after { content: ""; display: none; }
   <!-- Home -->
   <section class="view" id="v-home" aria-labelledby="title">
     <h1 class="vh" id="title">The Gerlachelor Party, Cabo San Lucas</h1>
-    <img class="poster" src="poster.jpg?v=52" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
+    <img class="poster" src="poster.jpg?v=54" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
     <nav class="home-cards" aria-label="Sections">
       <a class="hcard" href="#roster">
-        <img src="cards/roster.webp?v=52" width="1200" height="600" alt="Circle headshots of all 15 guys: Jack on top, then two rows of seven">
+        <img src="cards/roster.webp?v=54" width="1200" height="600" alt="Circle headshots of all 15 guys: Jack on top, then two rows of seven">
         <div class="hc-body"><div class="hc-txt"><h2>Roster</h2><p id="sum-roster">15 guys &middot; Apr 15-18</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
       <a class="hcard" href="#golf">
-        <img src="cards/golf.webp?v=52" width="1200" height="600" alt="A flag on a striped green above the ocean at sunset">
+        <img src="cards/golf.webp?v=54" width="1200" height="600" alt="A flag on a striped green above the ocean at sunset">
         <div class="hc-body"><div class="hc-txt"><h2>Golf</h2><p id="sum-golf">Leaderboard and scorecards</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
       <a class="hcard" href="#polls">
-        <img src="cards/polls.webp?v=52" width="1200" height="600" alt="Poll result bars with the guys' faces stacked on the winning answer">
+        <img src="cards/polls.webp?v=54" width="1200" height="600" alt="Poll result bars with the guys' faces stacked on the winning answer">
         <div class="hc-body"><div class="hc-txt"><h2>Polls</h2><p id="sum-polls">Vote on the plans</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
     </nav>
@@ -916,7 +916,6 @@ details.lbt .lbrow::after { content: ""; display: none; }
     const [y, m] = model.showMonth ? model.showMonth.split('-').map(Number) : [ref.getFullYear(), ref.getMonth() + 1];
     const first = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate();
     const st = dateState(model), trips = st.trips;
-    const laneText = t => (st.dp && !st.decided ? `${t.voters.length} ${plural(t.voters.length, 'vote', 'votes')}${t.lead ? ', leading' : ''}` : 'Gerlachelor');
     const dayNo = d => (d.getFullYear() === y && d.getMonth() === m - 1 ? d.getDate() : d < first ? 0 : days + 1);
     // Clip a date range to one week row; returns grid columns [start, end) or null.
     const seg = (from, to, wkStart) => {
@@ -930,15 +929,14 @@ details.lbt .lbrow::after { content: ""; display: none; }
       for (const t of trips) {
         const s = seg(t.w.start, t.w.sun, ws);
         if (!s) continue;
-        kids.push(el('span', { class: `band${t.solid ? '' : ' ghost'}${s.starts ? ' s' : ''}${s.ends ? ' e' : ''}`, style: `grid-column:${s.c1}/${s.c2}` }));
-        if (s.starts) lanesTrip.push(el('span', { class: 'lane trip', style: `grid-column:${s.c1}/8` }, laneText(t)));
+        if (s.starts && st.decided) lanesTrip.push(el('span', { class: 'lane trip', style: `grid-column:${s.c1}/8` }, 'Gerlachelor'));
       }
       for (const e of model.events) {
         const s = seg(e.from, e.to, ws);
         // Name only where the festival starts (or on a stretch wide enough to read); a lone carried-over day just gets the rule.
         if (s) lanesEv.push(el('span', { class: 'lane ev', style: `grid-column:${s.c1}/${s.c2}`, title: e.name }, s.starts || s.b > s.a ? e.name : ''));
       }
-      const inTrip = n => trips.some(t => { const s = seg(t.w.start, t.w.sun, ws); return t.solid && s && n >= s.a && n <= s.b; });
+      const inTrip = n => trips.some(t => { const s = seg(t.w.start, t.w.sun, ws); return s && n >= s.a && n <= s.b; });
       for (let k = 0; k < 7; k++) {
         const n = ws + k, real = n >= 1 && n <= days;
         kids.push(el('span', { class: `d${real ? '' : ' off'}${real && inTrip(n) ? ' in' : ''}`, style: `grid-column:${k + 1}` }, real ? String(n) : ''));
@@ -959,7 +957,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
           el('ol', { class: 'calhd2', 'aria-hidden': 'true' }, DOW.map(t => el('li', null, t))),
           el('ol', { class: 'cal2', 'aria-hidden': 'true' }, rows),
           el('ul', { class: 'calkey2' },
-            st.dp && !st.decided ? [el('li', null, el('i', { class: 'k-trip' }), 'Leading weekend'), el('li', null, el('i', { class: 'k-trip ghost' }), 'Other option')] : el('li', null, el('i', { class: 'k-trip' }), 'Trip dates'),
+            el('li', null, el('i', { class: 'k-trip' }), st.dp && !st.decided ? 'Weekend options' : 'Trip dates'),
             el('li', null, el('i', { class: 'k-ev' }), 'Coachella or Stagecoach'))),
         el('div', { class: 'trips' },
           st.dp && !st.decided ? el('article', { class: 'tripcard vote' },
@@ -1077,7 +1075,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
       }
       if (claim) {
         return { body: [el('div', { class: 'me-card' }, face(claim.name, 'face-s'), el('p', null, 'This phone is ', el('b', null, shownName(claim.name)), '. Your votes, scores and handicap go under your name, and no other phone can use it.')),
-          el('p', { class: 'sec-sub' }, 'New phone or wrong name? Text Jack to reset it.'), isAdmin ? adminResets() : null], foot: el('button', { type: 'button', class: 'btn block', data: { close: '1' } }, 'Done') };
+          el('p', { class: 'sec-sub' }, 'New phone or wrong name? Text Jack to reset it.'), isAdmin ? adminResets() : null], foot: (() => { const b = el('button', { type: 'button', class: 'btn block' }, 'Get my personal link'); b.onclick = () => linkSheet(false); return b; })() };
       }
       if (picking) {
         const yes = el('button', { type: 'button', class: 'btn block', disabled: busy }, busy ? 'Saving...' : `Yes, I'm ${shownName(picking)}`);
@@ -1091,7 +1089,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
               claim = { name: picking, token }; me = picking;
               try { localStorage.setItem(CLAIM_KEY, JSON.stringify(claim)); } catch (e) { /* private mode: lasts this visit */ }
               claimed.add(picking); closeSheet(); updateChrome(); renderPolls(); renderGolf(); if (lastModel) drawBoard(lastModel);
-              toast(`Welcome, ${shownName(picking)}.`); if (then) then(); return;
+              const after = then; setTimeout(() => linkSheet(true, after), 150); return;
             }
             claimed.add(picking); err = `${shownName(picking)} is already taken on another phone. If that's wrong, text Jack.`; picking = null;
           } catch (e) { err = "Couldn't save that. Check your connection and try again."; }
@@ -1109,6 +1107,45 @@ details.lbt .lbrow::after { content: ""; display: none; }
         })), isAdmin ? adminResets() : null] };
     });
   }
+  // Personal link: opening it puts this guy's key back on a phone that forgot it (Safari clears site data after ~7 days unused).
+  const myLink = () => (claim ? `${location.origin}/#me=${encodeURIComponent(claim.name)}.${claim.token}` : '');
+  function linkSheet(fresh, then) {
+    if (!claim) return;
+    openSheet(fresh ? `Welcome, ${shownName(claim.name)}` : 'Your link', () => {
+      const share = el('button', { type: 'button', class: 'btn block' }, 'Text it to myself');
+      share.onclick = async () => {
+        const url = myLink();
+        try {
+          if (navigator.share) await navigator.share({ title: 'My Gerlachelor link', text: `My Gerlachelor link (${shownName(claim.name)}). Open it if the site ever asks who I am again:`, url });
+          else { await navigator.clipboard.writeText(url); toast('Link copied. Paste it in a text to yourself.'); }
+        } catch (e) { /* closed the share sheet */ }
+      };
+      const copy = el('button', { type: 'button', class: 'linkbtn' }, 'Copy link instead');
+      copy.onclick = async () => { try { await navigator.clipboard.writeText(myLink()); toast('Link copied.'); } catch (e) { toast("Couldn't copy. Use Text it to myself."); } };
+      const done = el('button', { type: 'button', class: 'linkbtn', data: { close: '1' } }, fresh ? 'Skip for now' : 'Done');
+      return { body: [el('div', { class: 'me-card big' }, face(claim.name, 'face-s'),
+        el('p', null, fresh ? "You're all set. One more thing: " : '', 'Save your personal link. If this phone ever forgets you (iPhones clear sites that sit unused for a week or so), open the link and you\'re back in.')),
+        el('p', { class: 'sec-sub', style: 'text-align:center' }, "Keep it to yourself. Anyone with your link can vote as you."),
+        el('p', { style: 'text-align:center;margin:8px 0 0' }, copy), el('p', { style: 'text-align:center;margin:4px 0 0' }, done)], foot: share };
+    }, { onClose: () => { if (then) then(); } });
+  }
+  let restoring = location.hash.startsWith('#me=');
+  async function restoreFromLink(raw) {
+    const dot = raw.lastIndexOf('.');
+    const name = decodeURIComponent(raw.slice(0, dot)), token = raw.slice(dot + 1);
+    history.replaceState(null, '', location.pathname + location.search);
+    if (!name || !/^[0-9a-f]{64}$/.test(token)) { toast("That link doesn't look right."); return; }
+    try {
+      const res = await api('rpc/bp_claim_name', { method: 'POST', body: { p_name: name, p_token: token } });
+      if (res === 'yours' || res === 'claimed') {
+        claim = { name, token }; me = name;
+        try { localStorage.setItem(CLAIM_KEY, JSON.stringify(claim)); } catch (e) { /* ok */ }
+        claimed.add(name); if (sheet.open) closeSheet(); updateChrome(); renderPolls(); renderGolf(); if (lastModel) drawBoard(lastModel);
+        toast(`Welcome back, ${shownName(name)}.`); restoring = false;
+      } else toast('That link is out of date. Text Jack to reset your name.');
+    } catch (e) { toast("Couldn't restore you. Check your connection and open the link again."); }
+  }
+
   // Admin phone: free up a name (new phone, or someone grabbed the wrong one).
   function adminResets() {
     const names = people().filter(p => claimed.has(p));
@@ -1654,6 +1691,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
   function route() {
     const h = location.hash.replace(/^#\/?/, '');
     if (h === 'admin') { history.replaceState(null, '', '#polls'); route(); adminSheet(); return; }
+    if (h.startsWith('me=')) { const raw = h.slice(3); history.replaceState(null, '', location.pathname); route(); restoreFromLink(raw); return; }
     const [v, title] = VIEWS[h] || VIEWS[''];
     const changed = v !== view;
     view = v;
@@ -1715,7 +1753,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '52';
+  const BUILD = '54';
   let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {
@@ -1780,7 +1818,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
     await checkAdmin();
     renderHome(); renderGolf(); renderPolls(); updateChrome(); if (lastModel) drawBoard(lastModel);
     // First time on this phone: show the roster and ask who they are.
-    const ask = () => { if (!claim && !isAdmin && lastModel && !sheet.open && !$('card').open) pickWho(); };
+    const ask = () => { if (!claim && !isAdmin && !restoring && lastModel && !sheet.open && !$('card').open) pickWho(); };
     if (lastModel) ask(); else setTimeout(ask, 1500);
   });
   window.addEventListener('load', startLive);
