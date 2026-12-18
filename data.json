@@ -1,5 +1,5 @@
 {
-  "build": "39",
+  "build": "40",
   "title": "The Gerlachelor Party",
   "showMonth": "2027-04",
   "tripStartsDaysBeforeSat": 2,
@@ -176,7 +176,7 @@
       "last": "Bergman",
       "hometown": "San Ramon, CA",
       "strengths": "Inbound Leads",
-      "weaknesses": "Mini Cooper",
+      "weaknesses": "Mini Coppers",
       "aka": [
         "Bry Guy",
         "Bigfoot"
@@ -268,7 +268,7 @@
       "first": "Matt",
       "display": "Bones",
       "strengths": "Fighting the Liberal Left",
-      "weaknesses": "Cookie Dough",
+      "weaknesses": "Pigeon Feed, Cookie Dough",
       "aka": [
         "Bones",
         "Bonesy"
