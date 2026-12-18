@@ -11,15 +11,15 @@
 <meta property="og:title" content="The Gerlachelor Party">
 <meta property="og:description" content="The Gerlachelor Party in Cabo San Lucas. Roster, live golf leaderboard and polls.">
 <meta property="og:url" content="https://gerlachelor.com/">
-<meta property="og:image" content="https://gerlachelor.com/preview.jpg?v=54">
-<meta property="og:image:secure_url" content="https://gerlachelor.com/preview.jpg?v=54">
+<meta property="og:image" content="https://gerlachelor.com/preview.jpg?v=55">
+<meta property="og:image:secure_url" content="https://gerlachelor.com/preview.jpg?v=55">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Gerlachelor, Cabo San Lucas: a beer with a lime and a golf flag on a green above the ocean, sun setting by El Arco">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Gerlachelor Party">
-<meta name="twitter:image" content="https://gerlachelor.com/preview.jpg?v=54">
+<meta name="twitter:image" content="https://gerlachelor.com/preview.jpg?v=55">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0F1E28">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23EFE0C4'/%3E%3Crect y='10' width='16' height='6' fill='%231D4B5B'/%3E%3Crect x='6' y='2' width='1' height='8' fill='%2313293A'/%3E%3Cpath d='M7 2 L12 3.6 L7 5.2 Z' fill='%23E8733A'/%3E%3C/svg%3E">
@@ -139,7 +139,7 @@ section { margin-top: 44px; }
 .cardlg::backdrop { background: rgba(5, 12, 18, 0.8); }
 .pc-x { position: absolute; top: 10px; right: 10px; z-index: 6; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); font: 400 28px/1 var(--body); cursor: pointer; }
 .pc-x:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
-.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=54") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
+.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=55") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
 .pc-shade { position: absolute; inset: 0; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); background: linear-gradient(180deg, rgba(10, 22, 32, 0.28) 0%, rgba(10, 22, 32, 0.45) 60%, rgba(10, 22, 32, 0.7) 100%); }
 .pc-cut { position: absolute; right: 3%; bottom: 0; height: 64%; max-width: 34%; object-fit: contain; object-position: bottom; width: auto; z-index: 3; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
 .pc-bar { position: absolute; left: 2.5%; right: 2.5%; bottom: 8%; height: 19%; z-index: 2; display: flex; background: linear-gradient(90deg, color-mix(in srgb, var(--c1) 82%, #fff) 0%, var(--c1) 35%, color-mix(in srgb, var(--c1) 70%, #000) 100%); box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.35); }
@@ -203,7 +203,11 @@ section { margin-top: 44px; }
 .wkr:last-child { border-bottom: 1px solid var(--line); }
 .wkr .d { grid-row: 1; z-index: 1; display: grid; place-items: center; height: 38px; font: 600 16px/1 var(--body); font-variant-numeric: tabular-nums; color: var(--ink); }
 .wkr .d.off { color: transparent; }
-.wkr .d.in { margin: 0 2px; border-radius: 6px; background: var(--open-bg); box-shadow: inset 0 0 0 1px var(--open-solid); color: var(--open-ink); font-weight: 800; }
+.wkr { position: relative; }
+.wkr .fill-trip { position: absolute; top: 0; bottom: 0; background: var(--open-bg); }
+.wkr .d, .wkr .lane { position: relative; }
+.wkr .d.in { color: var(--open-ink); font-weight: 800; }
+.wkr .lane.trip { color: var(--open-ink); }
 .wkr .band { grid-row: 1; height: 38px; background: var(--sand); }
 .wkr .band.s { border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
 .wkr .band.e { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
@@ -212,7 +216,7 @@ section { margin-top: 44px; }
 .wkr .lane.ev { padding-top: 3px; border-top: 1px solid var(--soft-solid); color: var(--soft-ink); }
 .calkey2 { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
 .calkey2 li { display: flex; align-items: center; gap: 8px; }
-.calkey2 .k-trip { width: 16px; height: 16px; border-radius: 4px; background: var(--open-bg); box-shadow: inset 0 0 0 1px var(--open-solid); }
+.calkey2 .k-trip { width: 16px; height: 16px; background: var(--open-bg); }
 .wkr .band.ghost { background: transparent; box-shadow: inset 0 0 0 2px var(--sand); }
 .calkey2 .k-trip.ghost { background: transparent; box-shadow: inset 0 0 0 2px var(--sand); }
 .tripcard.vote { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
@@ -466,6 +470,8 @@ details.lbt .lbrow::after { content: ""; display: none; }
 .me-card.big { flex-direction: column; text-align: center; }
 .me-card.big .face-s { width: 120px; height: 120px; }
 .me-card p { margin: 0; font-size: 16px; line-height: 1.45; }
+.hcp-fld { max-width: 240px; margin: 4px auto 16px; text-align: center; }
+.hcp-sel { min-height: 56px; text-align: center; text-align-last: center; font: 800 28px/1 var(--display); appearance: none; -webkit-appearance: none; }
 .resets { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
 .resets h3 { margin: 0 0 8px; font: 800 20px/1 var(--display); text-transform: uppercase; color: var(--sand); }
 .resets ul { margin: 0; padding: 0; list-style: none; }
@@ -536,18 +542,18 @@ details.lbt .lbrow::after { content: ""; display: none; }
   <!-- Home -->
   <section class="view" id="v-home" aria-labelledby="title">
     <h1 class="vh" id="title">The Gerlachelor Party, Cabo San Lucas</h1>
-    <img class="poster" src="poster.jpg?v=54" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
+    <img class="poster" src="poster.jpg?v=55" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
     <nav class="home-cards" aria-label="Sections">
       <a class="hcard" href="#roster">
-        <img src="cards/roster.webp?v=54" width="1200" height="600" alt="Circle headshots of all 15 guys: Jack on top, then two rows of seven">
+        <img src="cards/roster.webp?v=55" width="1200" height="600" alt="Circle headshots of all 15 guys: Jack on top, then two rows of seven">
         <div class="hc-body"><div class="hc-txt"><h2>Roster</h2><p id="sum-roster">15 guys &middot; Apr 15-18</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
       <a class="hcard" href="#golf">
-        <img src="cards/golf.webp?v=54" width="1200" height="600" alt="A flag on a striped green above the ocean at sunset">
+        <img src="cards/golf.webp?v=55" width="1200" height="600" alt="A flag on a striped green above the ocean at sunset">
         <div class="hc-body"><div class="hc-txt"><h2>Golf</h2><p id="sum-golf">Leaderboard and scorecards</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
       <a class="hcard" href="#polls">
-        <img src="cards/polls.webp?v=54" width="1200" height="600" alt="Poll result bars with the guys' faces stacked on the winning answer">
+        <img src="cards/polls.webp?v=55" width="1200" height="600" alt="Poll result bars with the guys' faces stacked on the winning answer">
         <div class="hc-body"><div class="hc-txt"><h2>Polls</h2><p id="sum-polls">Vote on the plans</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
     </nav>
@@ -929,6 +935,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
       for (const t of trips) {
         const s = seg(t.w.start, t.w.sun, ws);
         if (!s) continue;
+        kids.push(el('span', { class: 'fill-trip', style: `left:${((s.c1 - 1) / 7 * 100).toFixed(4)}%;width:${((s.c2 - s.c1) / 7 * 100).toFixed(4)}%` }));
         if (s.starts && st.decided) lanesTrip.push(el('span', { class: 'lane trip', style: `grid-column:${s.c1}/8` }, 'Gerlachelor'));
       }
       for (const e of model.events) {
@@ -1047,27 +1054,30 @@ details.lbt .lbrow::after { content: ""; display: none; }
   /* ================= Sheets (full-screen dialogs) ================= */
   const sheet = $('sheet');
   let sheetRender = null;
+  let sheetLocked = false;
   function openSheet(title, render, { onClose } = {}) {
     sheetRender = () => {
       const keepScroll = sheet.scrollTop;
       const parts = render();
+      sheetLocked = !!parts.locked;
       put($('sheetin'), 
-        el('div', { class: 'sh-top' }, el('button', { type: 'button', class: 'sh-x', data: { close: '1' } }, 'Close'), el('h2', { id: 'sheettitle' }, typeof title === 'function' ? title() : title), el('span', { class: 'sp' })),
+        el('div', { class: 'sh-top' }, sheetLocked ? el('span', { class: 'sp' }) : el('button', { type: 'button', class: 'sh-x', data: { close: '1' } }, 'Close'), el('h2', { id: 'sheettitle' }, typeof title === 'function' ? title() : title), el('span', { class: 'sp' })),
         el('div', { class: 'sh-body' }, parts.body),
         parts.foot ? el('div', { class: 'sh-foot' }, parts.foot) : null);
       sheet.scrollTop = keepScroll;
     };
-    sheet.onclose = () => { sheetRender = null; if (onClose) onClose(); };
+    sheet.onclose = () => { sheetRender = null; sheetLocked = false; if (onClose) onClose(); };
     sheetRender();
     if (!sheet.open) sheet.showModal();
     sheet.scrollTop = 0;
   }
-  const closeSheet = () => { if (sheet.open) sheet.close(); };
+  const closeSheet = force => { if (sheet.open && (!sheetLocked || force === true)) sheet.close(); };
+  sheet.addEventListener('cancel', e => { if (sheetLocked) e.preventDefault(); });
   sheet.addEventListener('click', e => { if (e.target === sheet || (e.target.closest && e.target.closest('[data-close]'))) closeSheet(); });
 
   // "Who are you?" Tap your face once; that name is then this phone's. Taken names are greyed out.
   function pickWho(then) {
-    let picking = null, busy = false, err = '';
+    let picking = null, busy = false, err = '', hcpPick = '';
     loadClaims().then(() => { if (sheetRender) sheetRender(); });
     openSheet(() => (picking ? `You're ${shownName(picking)}?` : 'Who are you?'), () => {
       if (!claim && isAdmin) {
@@ -1078,27 +1088,34 @@ details.lbt .lbrow::after { content: ""; display: none; }
           el('p', { class: 'sec-sub' }, 'New phone or wrong name? Text Jack to reset it.'), isAdmin ? adminResets() : null], foot: (() => { const b = el('button', { type: 'button', class: 'btn block' }, 'Get my personal link'); b.onclick = () => linkSheet(false); return b; })() };
       }
       if (picking) {
-        const yes = el('button', { type: 'button', class: 'btn block', disabled: busy }, busy ? 'Saving...' : `Yes, I'm ${shownName(picking)}`);
-        yes.onclick = async () => {
+        const sel = hcpPicker(hcpPick, v => { hcpPick = v; save.disabled = busy || v === ''; });
+        const save = el('button', { type: 'button', class: 'btn block', disabled: busy || hcpPick === '' }, busy ? 'Saving...' : `Save, I'm ${shownName(picking)}`);
+        save.onclick = async () => {
+          if (hcpPick === '') return;
           busy = true; err = ''; sheetRender();
           const bytes = crypto.getRandomValues(new Uint8Array(32));
           const token = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
-          try {
-            const res = await api('rpc/bp_claim_name', { method: 'POST', body: { p_name: picking, p_token: token } });
-            if (res === 'claimed' || res === 'yours') {
-              claim = { name: picking, token }; me = picking;
-              try { localStorage.setItem(CLAIM_KEY, JSON.stringify(claim)); } catch (e) { /* private mode: lasts this visit */ }
-              claimed.add(picking); closeSheet(); updateChrome(); renderPolls(); renderGolf(); if (lastModel) drawBoard(lastModel);
-              const after = then; setTimeout(() => linkSheet(true, after), 150); return;
-            }
-            claimed.add(picking); err = `${shownName(picking)} is already taken on another phone. If that's wrong, text Jack.`; picking = null;
-          } catch (e) { err = "Couldn't save that. Check your connection and try again."; }
-          busy = false; sheetRender();
+          let res;
+          try { res = await api('rpc/bp_claim_name', { method: 'POST', body: { p_name: picking, p_token: token } }); }
+          catch (e) { err = "Couldn't save that. Check your connection and try again."; busy = false; sheetRender(); return; }
+          if (res !== 'claimed' && res !== 'yours') { claimed.add(picking); err = `${shownName(picking)} is already taken on another phone. If that's wrong, text Jack.`; picking = null; busy = false; sheetRender(); return; }
+          claim = { name: picking, token }; me = picking;
+          try { localStorage.setItem(CLAIM_KEY, JSON.stringify(claim)); } catch (e) { /* private mode: lasts this visit */ }
+          claimed.add(picking);
+          const ok = await saveMyHcp(+hcpPick);
+          updateChrome(); renderPolls(); renderGolf(); if (lastModel) drawBoard(lastModel);
+          if (!ok) { closeSheet(true); hcpSheet(then); return; }
+          closeSheet(true);
+          const after = then; setTimeout(() => linkSheet(true, after), 150);
         };
-        const back = el('button', { type: 'button', class: 'linkbtn' }, 'Back'); back.onclick = () => { picking = null; sheetRender(); };
-        return { body: [el('div', { class: 'me-card big' }, face(picking, 'face-s'), el('p', null, 'This phone becomes ', el('b', null, shownName(picking)), "'s for the whole trip. Votes, scores and your handicap go under this name, and no other phone can use it.")), el('p', { style: 'text-align:center' }, back)], foot: yes };
+        const notMe = el('button', { type: 'button', class: 'linkbtn', disabled: busy }, `Not ${shownName(picking)}? Pick again`); notMe.onclick = () => { picking = null; hcpPick = ''; sheetRender(); };
+        return { body: [err ? el('p', { class: 'err' }, err) : null,
+          el('div', { class: 'me-card big' }, face(picking, 'face-s'), el('p', null, `Hey ${shownName(picking)}. What's your handicap?`)),
+          el('label', { class: 'fld hcp-fld' }, el('span', null, 'Handicap'), sel),
+          el('p', { class: 'sec-sub', style: 'text-align:center' }, `Saving locks this phone to ${shownName(picking)} for the trip. It can't be changed after.`),
+          el('p', { style: 'text-align:center;margin:0' }, notMe)], foot: save };
       }
-      return { body: [err ? el('p', { class: 'err' }, err) : null, el('p', { class: 'sec-sub', style: 'margin:0 0 14px' }, 'Tap your name. You only do this once on this phone.'),
+      return { body: [err ? el('p', { class: 'err' }, err) : null, el('p', { class: 'sec-sub', style: 'margin:0 0 14px' }, 'Tap your name. Make sure it\'s you: once you save, this phone is locked to that name.'),
         el('div', { class: 'who-grid' }, people().filter(p => p !== GROOM).map(p => {
           const taken = claimed.has(p);
           const b = el('button', { type: 'button', disabled: taken, 'aria-label': taken ? `${shownName(p)}, already taken` : shownName(p) }, face(p, 'face-s'), shownName(p), taken ? el('small', null, 'Taken') : null);
@@ -1107,6 +1124,32 @@ details.lbt .lbrow::after { content: ""; display: none; }
         })), isAdmin ? adminResets() : null] };
     });
   }
+  function hcpPicker(cur, onPick) {
+    const sel = el('select', { class: 'inp hcp-sel', 'aria-label': 'Your handicap' }, el('option', { value: '' }, 'Pick a number'),
+      Array.from({ length: 26 }, (_, i) => el('option', { value: String(i) }, String(i))));
+    sel.value = cur;
+    sel.onchange = () => onPick(sel.value);
+    return sel;
+  }
+  async function saveMyHcp(v) {
+    try { await api('rpc/bp_set_handicap', { method: 'POST', body: { p_name: claim.name, p_hcp: v, ...auth() } }); hcp[claim.name] = v; hcpText = null; return true; }
+    catch (e) { return false; }
+  }
+  // A claimed name with no handicap yet: ask before anything else, and don't let the sheet close until it's in.
+  function hcpSheet(then) {
+    let pick = '', busy = false, err = '';
+    openSheet('Your handicap', () => {
+      const save = el('button', { type: 'button', class: 'btn block', disabled: busy || pick === '' }, busy ? 'Saving...' : 'Save');
+      const sel = hcpPicker(pick, v => { pick = v; save.disabled = busy || v === ''; });
+      save.onclick = async () => {
+        busy = true; err = ''; sheetRender();
+        if (await saveMyHcp(+pick)) { closeSheet(true); if (lastModel) drawBoard(lastModel); renderGolf(); toast('Handicap saved.'); if (then) then(); return; }
+        busy = false; err = "Couldn't save it. Check your connection and try again."; sheetRender();
+      };
+      return { locked: true, body: [err ? el('p', { class: 'err' }, err) : null, el('div', { class: 'me-card big' }, face(claim.name, 'face-s'), el('p', null, `${shownName(claim.name)}, what's your handicap?`)), el('label', { class: 'fld hcp-fld' }, el('span', null, 'Handicap'), sel)], foot: save };
+    });
+  }
+
   // Personal link: opening it puts this guy's key back on a phone that forgot it (Safari clears site data after ~7 days unused).
   const myLink = () => (claim ? `${location.origin}/#me=${encodeURIComponent(claim.name)}.${claim.token}` : '');
   function linkSheet(fresh, then) {
@@ -1753,7 +1796,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '54';
+  const BUILD = '55';
   let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {
@@ -1818,7 +1861,12 @@ details.lbt .lbrow::after { content: ""; display: none; }
     await checkAdmin();
     renderHome(); renderGolf(); renderPolls(); updateChrome(); if (lastModel) drawBoard(lastModel);
     // First time on this phone: show the roster and ask who they are.
-    const ask = () => { if (!claim && !isAdmin && !restoring && lastModel && !sheet.open && !$('card').open) pickWho(); };
+    await loadHcp();
+    const ask = () => {
+      if (!lastModel || sheet.open || $('card').open || restoring) return;
+      if (!claim && !isAdmin) pickWho();
+      else if (claim && hcp[claim.name] == null) hcpSheet();
+    };
     if (lastModel) ask(); else setTimeout(ask, 1500);
   });
   window.addEventListener('load', startLive);
