@@ -108,3 +108,10 @@ festival lands on a trip option, the page says so under the trips.
 - Live updates use Supabase Realtime (supabase-js 2.120.1 from jsdelivr). If that can't connect, the page re-checks every 15 seconds. Scores that fail to save are kept and retried when the phone is back online.
 - "Who are you?" is remembered per phone in localStorage (`gerlachelor-me`). It's the honor system.
 - To remove test or junk data, delete rows in the Supabase dashboard (or ask Claude).
+
+## Name claims (Dec 18, 2026)
+
+- First visit on a phone shows the 14 groomsmen with "Who are you?" (Jack is never in the picker). Tapping a face claims that name for this phone: the phone keeps a random key in localStorage (`gerlachelor-claim`), and `bp_claims` stores only its SHA-256. The page cannot read `bp_claims`.
+- Every write goes through checked functions: `bp_vote`, `bp_add_poll`, `bp_set_score` (your own score or your teammates' in that round), `bp_add_round`, `bp_set_teams`, `bp_set_handicap` (your own only). Direct insert/update/delete on the bp_ tables is revoked for the publishable key.
+- The admin phone (opened `/#admin`, key in `gerlachelor-admin`, hash in `bp_admin`) is Jack, can act for anyone, delete polls (`bp_delete_poll`) and reset a guy's name (`bp_reset_claim`) from the Who are you sheet.
+- If a guy loses his name (new phone, cleared Safari, or a home-screen web app, which has its own storage), reset it from the admin phone and he claims it again.
