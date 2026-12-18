@@ -1,5 +1,5 @@
 {
-  "build": "34",
+  "build": "35",
   "title": "The Gerlachelor Party",
   "showMonth": "2027-04",
   "tripStartsDaysBeforeSat": 2,
@@ -157,7 +157,7 @@
       "last": "Bagnall",
       "hometown": "San Ramon, CA",
       "strengths": "Low Center of Gravity",
-      "weaknesses": "None",
+      "weaknesses": "Fear of Heights",
       "aka": [
         "T-Bag",
         "Lil Fella"
