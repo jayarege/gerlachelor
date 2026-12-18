@@ -11,15 +11,15 @@
 <meta property="og:title" content="The Gerlachelor Party">
 <meta property="og:description" content="The Gerlachelor Party in Cabo San Lucas. Roster, live golf leaderboard and polls.">
 <meta property="og:url" content="https://gerlachelor.com/">
-<meta property="og:image" content="https://gerlachelor.com/preview.jpg?v=63">
-<meta property="og:image:secure_url" content="https://gerlachelor.com/preview.jpg?v=63">
+<meta property="og:image" content="https://gerlachelor.com/preview.jpg?v=64">
+<meta property="og:image:secure_url" content="https://gerlachelor.com/preview.jpg?v=64">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Gerlachelor, Cabo San Lucas: a beer with a lime and a golf flag on a green above the ocean, sun setting by El Arco">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Gerlachelor Party">
-<meta name="twitter:image" content="https://gerlachelor.com/preview.jpg?v=63">
+<meta name="twitter:image" content="https://gerlachelor.com/preview.jpg?v=64">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0F1E28">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23EFE0C4'/%3E%3Crect y='10' width='16' height='6' fill='%231D4B5B'/%3E%3Crect x='6' y='2' width='1' height='8' fill='%2313293A'/%3E%3Cpath d='M7 2 L12 3.6 L7 5.2 Z' fill='%23E8733A'/%3E%3C/svg%3E">
@@ -139,7 +139,7 @@ section { margin-top: 44px; }
 .cardlg::backdrop { background: rgba(5, 12, 18, 0.8); }
 .pc-x { position: absolute; top: 10px; right: 10px; z-index: 6; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); font: 400 28px/1 var(--body); cursor: pointer; }
 .pc-x:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
-.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=63") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
+.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=64") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
 .pc-shade { position: absolute; inset: 0; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); background: linear-gradient(180deg, rgba(10, 22, 32, 0.28) 0%, rgba(10, 22, 32, 0.45) 60%, rgba(10, 22, 32, 0.7) 100%); }
 .pc-cut { position: absolute; right: 3%; bottom: 0; height: 64%; max-width: 34%; object-fit: contain; object-position: bottom; width: auto; z-index: 3; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
 .pc-bar { position: absolute; left: 2.5%; right: 2.5%; bottom: 8%; height: 19%; z-index: 2; display: flex; background: linear-gradient(90deg, color-mix(in srgb, var(--c1) 82%, #fff) 0%, var(--c1) 35%, color-mix(in srgb, var(--c1) 70%, #000) 100%); box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.35); }
@@ -374,6 +374,38 @@ button.hcard { width: 100%; padding: 0; border: 0; font: inherit; text-align: le
   .tv-pos { padding-right: 6px; font-size: 16px; }
   .tv-par, .tv-thru { font-size: 16px; }
 }
+/* Polls as broadcast results panels */
+.pl-bar { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 12px; font-size: 14px; color: var(--muted); }
+.pl-new { min-height: 40px; padding: 0 14px; border: 1px solid var(--sand); border-radius: 6px; background: none; color: var(--sand); font: 700 15px/1 var(--body); cursor: pointer; }
+.pl-new:active { background: rgba(239, 224, 196, 0.1); }
+.pl-new:focus-visible, .pl-opt:focus-visible, .pl-del:focus-visible { outline: 2px solid #F2C230; outline-offset: 2px; }
+.tvlb.pl { margin-bottom: 18px; }
+.pl-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 14px 16px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
+.pl-q { margin: 0; font: 400 22px/1.2 Georgia, "Times New Roman", serif; color: #fff; text-transform: none; letter-spacing: 0; }
+.pl-head .tv-sub { margin-top: 6px; }
+.pl-del { flex: none; width: 40px; height: 40px; margin: -6px -8px 0 0; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: rgba(255, 255, 255, 0.6); cursor: pointer; }
+.pl-del svg { width: 20px; height: 20px; }
+.pl-cols { grid-template-columns: 1fr auto; padding-left: 16px; padding-right: 16px; }
+.pl-cols span:first-child { grid-column: auto; padding-left: 0; }
+.pl-opts { margin: 0; padding: 0 0 4px; list-style: none; }
+.pl-opts li + li { border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.pl-opt { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; column-gap: 10px; row-gap: 8px; width: 100%; padding: 12px 16px 14px; border: 0; background: none; color: #fff; text-align: left; cursor: pointer; }
+.pl-opt:active { background: rgba(255, 255, 255, 0.04); }
+.pl-ck { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.7); display: grid; place-items: center; }
+.multi .pl-ck { border-radius: 4px; }
+.pl-opt.mine .pl-ck { background: #F2C230; box-shadow: none; }
+.pl-opt.mine .pl-ck::after { content: ""; width: 9px; height: 5px; margin-top: -3px; border: solid #0D2140; border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+.pl-o { font: 800 22px/1.05 var(--display); letter-spacing: 0.02em; text-transform: uppercase; overflow-wrap: anywhere; }
+.pl-n { font: 800 24px/1 var(--display); color: #F2C230; font-variant-numeric: tabular-nums; }
+.pl-track { grid-column: 2 / 4; height: 3px; background: rgba(255, 255, 255, 0.12); }
+.pl-track i { display: block; height: 100%; background: #F2C230; transition: width 0.25s ease-out; }
+.pl-opt .roll { grid-column: 2 / 4; gap: 5px; }
+.pl-opt .roll .face-s { width: 24px; height: 24px; }
+.pl-opt .roll .face-s.off { opacity: 0.25; }
+.pl-tick { gap: 10px; }
+.pl-out { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 599px) { .tvlb.pl { margin-left: -16px; margin-right: -16px; } }
+@media (prefers-reduced-motion: reduce) { .pl-track i { transition: none; } }
 .cs-img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .cs-big { margin: 22px 0 4px; text-align: center; font: 800 44px/1 var(--display); text-transform: uppercase; color: var(--sand); }
 .cs-sub { margin: 0; text-align: center; font-size: 16px; color: var(--muted); }
@@ -590,18 +622,18 @@ details.lbt .lbrow::after { content: ""; display: none; }
   <!-- Home -->
   <section class="view" id="v-home" aria-labelledby="title">
     <h1 class="vh" id="title">The Gerlachelor Party, Cabo San Lucas</h1>
-    <img class="poster" src="poster.jpg?v=63" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
+    <img class="poster" src="poster.jpg?v=64" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
     <nav class="home-cards" aria-label="Sections">
       <a class="hcard" href="#roster">
-        <img src="cards/roster.webp?v=63" width="1200" height="600" alt="Circle headshots of all 15 guys: Jack on top, then two rows of seven">
+        <img src="cards/roster.webp?v=64" width="1200" height="600" alt="Circle headshots of all 15 guys: Jack on top, then two rows of seven">
         <div class="hc-body"><div class="hc-txt"><h2>Roster</h2><p id="sum-roster">15 guys &middot; Apr 15-18</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
       <a class="hcard" href="#golf">
-        <img src="cards/golf.webp?v=63" width="1200" height="600" alt="A flag on a striped green above the ocean at sunset">
+        <img src="cards/golf.webp?v=64" width="1200" height="600" alt="A flag on a striped green above the ocean at sunset">
         <div class="hc-body"><div class="hc-txt"><h2>Golf</h2><p id="sum-golf">Leaderboard and scorecards</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
       <a class="hcard" href="#polls">
-        <img src="cards/polls.webp?v=63" width="1200" height="600" alt="Poll result bars with the guys' faces stacked on the winning answer">
+        <img src="cards/polls.webp?v=64" width="1200" height="600" alt="Poll result bars with the guys' faces stacked on the winning answer">
         <div class="hc-body"><div class="hc-txt"><h2>Polls</h2><p id="sum-polls">Vote on the plans</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
     </nav>
@@ -1414,8 +1446,8 @@ details.lbt .lbrow::after { content: ""; display: none; }
 
   // Golf page: everyone's individual standing, then the two events.
   const EVENTS = [
-    { id: 'a', title: 'Course A Scramble', img: 'cards/course-a.webp?v=63', alt: 'Four drives landing around the pin, the best ball circled', blurb: 'The serious one. Teams, best shot every time.' },
-    { id: 'b', title: 'Course B Beer a Hole', img: 'cards/course-b.webp?v=63', alt: 'A row of beer bottles marching down the fairway to the flag', blurb: 'One beer every hole. Scores optional.' },
+    { id: 'a', title: 'Course A Scramble', img: 'cards/course-a.webp?v=64', alt: 'Four drives landing around the pin, the best ball circled', blurb: 'The serious one. Teams, best shot every time.' },
+    { id: 'b', title: 'Course B Beer a Hole', img: 'cards/course-b.webp?v=64', alt: 'A row of beer bottles marching down the fairway to the flag', blurb: 'One beer every hole. Scores optional.' },
   ];
   function comingSoon(ev) {
     openSheet(ev.title, () => ({ body: [el('img', { class: 'cs-img', src: ev.img, alt: ev.alt, width: 1200, height: 600 }),
@@ -1437,7 +1469,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
     }));
     // Broadcast-style board: position once per tie, school logo where the flag goes, caps names, yellow THRU.
     const fullName = p => { const bb = lastModel.bio[p] || {}; return (bb.display && bb.display !== bb.first ? bb.display : [bb.first || p.split(' ')[0], bb.last].filter(Boolean).join(' ')).toUpperCase(); };
-    const logoOf = p => { const f = (lastModel.bio[p] || {}).flag || 'us'; return el('img', { class: 'tv-flag', src: `flags/${f}.svg?v=63`, alt: f === 'ca' ? 'Canada' : 'USA', width: 26, height: 17 }); };
+    const logoOf = p => { const f = (lastModel.bio[p] || {}).flag || 'us'; return el('img', { class: 'tv-flag', src: `flags/${f}.svg?v=64`, alt: f === 'ca' ? 'Canada' : 'USA', width: 26, height: 17 }); };
     const headOf = p => { const src = lastModel.cutouts[p] || lastModel.photos[p]; return el('span', { class: 'tv-head-img' }, src ? el('img', { src, alt: '', width: 40, height: 40, loading: 'lazy' }) : null); };
     let lastPos = null;
     const board = el('section', { class: 'tvlb', 'aria-label': 'Leaderboard' },
@@ -1752,39 +1784,47 @@ details.lbt .lbrow::after { content: ""; display: none; }
   function renderPolls() {
     const box = $('polls');
     if (!box || !lastModel) return;
-    const add = el('button', { type: 'button', class: 'btn block' }, '+ New poll');
+    const add = el('button', { type: 'button', class: 'pl-new' }, '+ New poll');
     add.onclick = () => needMe(pollSheet);
     if (!polls.list.length) {
       put(box, el('div', { class: 'empty' }, el('h3', null, pollsLoaded ? 'No polls yet' : 'Loading'), pollsLoaded ? [el('p', null, 'Ask the group anything: which course, Saturday dinner, who rooms with who.'), add] : null));
       return;
     }
-    put(box, add, el('div', { class: 'polls' }, polls.list.map(p => {
-      const voters = new Set(votersOf(p.id));
-      const counts = p.options.map((_, i) => pickedBy(p.id, i).length);
-      const maxN = Math.max(1, ...counts);
-      const mine = picksOf(p.id, me);
-      const waiting = people().filter(x => !voters.has(x));
-      const when = new Date(p.created_at);
-      const del = isAdmin ? el('button', { type: 'button', class: 'pdel', 'aria-label': `Delete poll: ${p.question}` }, el('svg', null)) : null;
-      if (del) { del.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; del.onclick = () => deletePoll(p); }
-      return el('article', { class: `poll${p.multi ? ' multi' : ''}`, data: { poll: p.id } },
-        del, el('h3', null, p.question),
-        el('p', { class: 'byline' }, face(p.created_by), el('span', null, 'Created by ', el('b', null, shownName(p.created_by)), ` on ${MON[when.getMonth()]} ${when.getDate()}`)),
-        el('p', { class: 'pm' }, `${voters.size} of ${people().length} voted.${p.multi && !/pick all/i.test(p.question) ? ' Pick all that work.' : ''}`),
-        el('ul', { class: 'opts' }, p.options.map((o, i) => {
-          const who = pickedBy(p.id, i);
-          const isMine = mine.includes(i);
-          const b = el('button', { type: 'button', class: `opt${isMine ? ' mine' : ''}`, 'aria-pressed': String(isMine), 'aria-label': `${o}, ${who.length} ${plural(who.length, 'vote', 'votes')}${who.length ? `: ${who.map(shownName).join(', ')}` : ''}` },
-            el('span', { class: 'fill', style: `width:${Math.round(who.length / maxN * 100)}%` }),
-            el('span', { class: 'ol' }, el('span', { class: 'ck', 'aria-hidden': 'true' }), el('span', null, o)),
-            el('span', { class: 'or' }, el('span', { class: 'n' }, String(who.length))),
-            roll(who));
-          b.onclick = () => needMe(() => vote(p, i));
-          return el('li', null, b);
-        })),
-        waiting.length ? el('p', { class: 'waiting' }, waiting.length === people().length ? 'No votes yet' : 'Waiting on', stack(waiting, 8)) : el('p', { class: 'waiting' }, 'Everyone voted.'));
-    })));
+    // Each poll is a broadcast results panel, same family as the golf leaderboard.
+    put(box,
+      el('div', { class: 'pl-bar' }, el('span', null, `${polls.list.length} ${plural(polls.list.length, 'poll', 'polls')}`), add),
+      polls.list.map(p => {
+        const voters = new Set(votersOf(p.id));
+        const counts = p.options.map((_, i) => pickedBy(p.id, i).length);
+        const maxN = Math.max(1, ...counts);
+        const mine = picksOf(p.id, me);
+        const out = people().filter(x => !voters.has(x));
+        const when = new Date(p.created_at);
+        const del = isAdmin ? el('button', { type: 'button', class: 'pl-del', 'aria-label': `Delete poll: ${p.question}` }) : null;
+        if (del) { del.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; del.onclick = () => deletePoll(p); }
+        return el('article', { class: `tvlb pl${p.multi ? ' multi' : ''}`, data: { poll: p.id } },
+          el('header', { class: 'pl-head' },
+            el('div', null, el('h2', { class: 'pl-q' }, p.question),
+              el('p', { class: 'tv-sub' }, `Asked by ${shownName(p.created_by)}, ${MON[when.getMonth()]} ${when.getDate()}`)), del),
+          el('div', { class: 'tv-cols pl-cols' }, el('span', null, /pick all|pick one/i.test(p.question) ? 'Options' : (p.multi ? 'Pick all that work' : 'Pick one')), el('span', { class: 'tv-c' }, `${voters.size} of ${people().length} in`)),
+          el('ul', { class: 'pl-opts' }, p.options.map((o, i) => {
+            const who = pickedBy(p.id, i);
+            const isMine = mine.includes(i);
+            const btn = el('button', { type: 'button', class: `pl-opt${isMine ? ' mine' : ''}`, 'aria-pressed': String(isMine), 'aria-label': `${o}, ${who.length} ${plural(who.length, 'vote', 'votes')}${who.length ? `: ${who.map(shownName).join(', ')}` : ''}` },
+              el('span', { class: 'pl-ck', 'aria-hidden': 'true' }),
+              el('span', { class: 'pl-o' }, o),
+              el('span', { class: 'pl-n' }, String(who.length)),
+              el('span', { class: 'pl-track', 'aria-hidden': 'true' }, el('i', { style: `width:${Math.round(who.length / maxN * 100)}%` })),
+              roll(who));
+            btn.onclick = () => needMe(() => vote(p, i));
+            return el('li', null, btn);
+          })),
+          el('div', { class: 'tv-tick pl-tick' },
+            out.length ? [el('span', { class: 'tv-live' }, `${out.length} still out`), el('span', { class: 'pl-out' }, out.map(x => shownName(x).toUpperCase()).join(', '))]
+              : el('span', { class: 'tv-live' }, 'Everyone is in')));
+      }));
   }
+
   function pollSheet() {
     const q = el('input', { class: 'inp', type: 'text', maxlength: '140', placeholder: 'What are we deciding?', autocomplete: 'off' });
     const opts = [el('input', { class: 'inp', type: 'text', maxlength: '60', placeholder: 'Option 1' }), el('input', { class: 'inp', type: 'text', maxlength: '60', placeholder: 'Option 2' })];
@@ -1905,7 +1945,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '63';
+  const BUILD = '64';
   let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {
