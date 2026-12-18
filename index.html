@@ -11,15 +11,15 @@
 <meta property="og:title" content="The Gerlachelor Party">
 <meta property="og:description" content="The Gerlachelor Party in Cabo San Lucas. Roster, live golf leaderboard and polls.">
 <meta property="og:url" content="https://gerlachelor.com/">
-<meta property="og:image" content="https://gerlachelor.com/preview.jpg?v=45">
-<meta property="og:image:secure_url" content="https://gerlachelor.com/preview.jpg?v=45">
+<meta property="og:image" content="https://gerlachelor.com/preview.jpg?v=46">
+<meta property="og:image:secure_url" content="https://gerlachelor.com/preview.jpg?v=46">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Gerlachelor, Cabo San Lucas: a beer with a lime and a golf flag on a green above the ocean, sun setting by El Arco">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Gerlachelor Party">
-<meta name="twitter:image" content="https://gerlachelor.com/preview.jpg?v=45">
+<meta name="twitter:image" content="https://gerlachelor.com/preview.jpg?v=46">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0F1E28">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23EFE0C4'/%3E%3Crect y='10' width='16' height='6' fill='%231D4B5B'/%3E%3Crect x='6' y='2' width='1' height='8' fill='%2313293A'/%3E%3Cpath d='M7 2 L12 3.6 L7 5.2 Z' fill='%23E8733A'/%3E%3C/svg%3E">
@@ -139,7 +139,7 @@ section { margin-top: 44px; }
 .cardlg::backdrop { background: rgba(5, 12, 18, 0.8); }
 .pc-x { position: absolute; top: 10px; right: 10px; z-index: 6; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); font: 400 28px/1 var(--body); cursor: pointer; }
 .pc-x:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
-.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=45") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
+.pc { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #0F1E28 url("poster.jpg?v=46") 88% 100% / cover; font-family: "Barlow Condensed", var(--body); font-style: italic; color: #fff; }
 .pc-shade { position: absolute; inset: 0; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); background: linear-gradient(180deg, rgba(10, 22, 32, 0.28) 0%, rgba(10, 22, 32, 0.45) 60%, rgba(10, 22, 32, 0.7) 100%); }
 .pc-cut { position: absolute; right: 3%; bottom: 0; height: 64%; max-width: 34%; object-fit: contain; object-position: bottom; width: auto; z-index: 3; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
 .pc-bar { position: absolute; left: 2.5%; right: 2.5%; bottom: 8%; height: 19%; z-index: 2; display: flex; background: linear-gradient(90deg, color-mix(in srgb, var(--c1) 82%, #fff) 0%, var(--c1) 35%, color-mix(in srgb, var(--c1) 70%, #000) 100%); box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.35); }
@@ -223,7 +223,16 @@ section { margin-top: 44px; }
 .wo-d b { font: 800 26px/1 var(--display); text-transform: uppercase; color: var(--ink); }
 .wopts li.leading .wo-d b { color: var(--sand); }
 .wo-tag { margin-left: 10px; padding: 2px 7px; border-radius: 3px; background: var(--sand); color: #13293A; font-size: 12px; font-weight: 700; vertical-align: 4px; }
-.wo-v { display: flex; align-items: center; gap: 10px; }
+.wopts li { flex-wrap: wrap; padding: 10px 0; }
+.wopts .roll { flex-basis: 100%; }
+.roll { display: flex; flex-wrap: nowrap; padding-left: 5px; }
+.roll .face-s { width: 22px; height: 22px; margin-left: -5px; box-shadow: 0 0 0 1.5px var(--canvas); }
+.roll .face-s.off { opacity: 0.28; filter: grayscale(1); }
+.opt .roll { position: relative; grid-column: 1 / -1; margin-top: 4px; }
+.opt .roll .face-s { box-shadow: 0 0 0 1.5px var(--canvas); }
+.poll.multi .opt .ck { border-radius: 5px; }
+.chk { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; }
+.chk input { width: 22px; height: 22px; accent-color: var(--sun); }
 .wo-n { min-width: 20px; text-align: right; font: 800 24px/1 var(--display); }
 .locked { margin: 8px 0 0; font-size: 14px; font-weight: 600; color: var(--open-ink); }
 .calkey2 .k-ev { width: 18px; height: 3px; background: var(--soft-solid); }
@@ -426,7 +435,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
 .opt .or .n { min-width: 18px; text-align: right; font-weight: 700; }
 .opt .stack .face-s { width: 26px; height: 26px; box-shadow: 0 0 0 2px var(--canvas); }
 .opt .stack > * + * { margin-left: -9px; }
-.stack > .more { margin-left: 5px; }
+.stack > .more, .waiting .stack > .more, .opt .stack > .more { margin-left: 5px; }
 .more { font-size: 12px; font-weight: 700; color: var(--muted); margin-left: 4px; }
 .waiting { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
 .waiting .stack .face-s { width: 24px; height: 24px; box-shadow: 0 0 0 2px var(--surface); }
@@ -513,18 +522,18 @@ details.lbt .lbrow::after { content: ""; display: none; }
   <!-- Home -->
   <section class="view" id="v-home" aria-labelledby="title">
     <h1 class="vh" id="title">The Gerlachelor Party, Cabo San Lucas</h1>
-    <img class="poster" src="poster.jpg?v=45" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
+    <img class="poster" src="poster.jpg?v=46" width="1200" height="630" alt="The Gerlachelor Party in Cabo San Lucas: a cold beer with a lime and a golf flag on a green above the ocean, the sun setting by the El Arco rocks">
     <nav class="home-cards" aria-label="Sections">
       <a class="hcard" href="#roster">
-        <img src="cards/roster.webp?v=45" width="1200" height="600" alt="Circle headshots of all 15 guys: Jack on top, then two rows of seven">
+        <img src="cards/roster.webp?v=46" width="1200" height="600" alt="Circle headshots of all 15 guys: Jack on top, then two rows of seven">
         <div class="hc-body"><div class="hc-txt"><h2>Roster</h2><p id="sum-roster">15 guys &middot; Apr 15-18</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
       <a class="hcard" href="#golf">
-        <img src="cards/golf.webp?v=45" width="1200" height="600" alt="A flag on a striped green above the ocean at sunset">
+        <img src="cards/golf.webp?v=46" width="1200" height="600" alt="A flag on a striped green above the ocean at sunset">
         <div class="hc-body"><div class="hc-txt"><h2>Golf</h2><p id="sum-golf">Leaderboard and scorecards</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
       <a class="hcard" href="#polls">
-        <img src="cards/polls.webp?v=45" width="1200" height="600" alt="Poll result bars with the guys' faces stacked on the winning answer">
+        <img src="cards/polls.webp?v=46" width="1200" height="600" alt="Poll result bars with the guys' faces stacked on the winning answer">
         <div class="hc-body"><div class="hc-txt"><h2>Polls</h2><p id="sum-polls">Vote on the plans</p></div><span class="go" aria-hidden="true">&rsaquo;</span></div>
       </a>
     </nav>
@@ -874,15 +883,21 @@ details.lbt .lbrow::after { content: ""; display: none; }
   function dateState(model) {
     const dp = model.datePoll;
     if (!dp) return { dp: null, trips: model.live.map(w => ({ w, solid: true, voters: [] })), decided: null };
-    const vs = polls.votes.filter(v => v.poll_id === dp.id);
+    const vs = polls.votes.filter(v => v.poll_id === dp.id && v.choices.length);
     const order = p => model.people.indexOf(p);
-    const trips = dp.options.map((sat, i) => { const w = model.weekends.find(x => x.id === sat); return w && { w, i, voters: vs.filter(v => v.choice === i).map(v => v.voter).sort((a, b) => order(a) - order(b)) }; }).filter(Boolean);
+    const trips = dp.options.map((sat, i) => { const w = model.weekends.find(x => x.id === sat); return w && { w, i, voters: vs.filter(v => v.choices.includes(i)).map(v => v.voter).sort((a, b) => order(a) - order(b)) }; }).filter(Boolean);
     const max = Math.max(0, ...trips.map(t => t.voters.length));
     const leaders = trips.filter(t => max > 0 && t.voters.length === max);
-    for (const t of trips) { t.lead = leaders.length === 1 && leaders[0] === t; t.confirmed = t.lead && t.voters.length >= dp.confirmAt; }
+    // Locks once everyone has answered, or when the leader can't be caught by the guys still out.
+    const out = model.people.length - vs.length;
+    for (const t of trips) {
+      t.lead = leaders.length === 1 && leaders[0] === t;
+      const rest = trips.filter(x => x !== t).map(x => x.voters.length);
+      t.confirmed = t.lead && t.voters.length > Math.max(0, ...rest) + out;
+    }
     const decided = trips.find(t => t.confirmed) || null;
     for (const t of trips) t.solid = decided ? t === decided : t.lead;
-    return { dp, trips: decided ? [decided] : trips, all: trips, decided, voted: vs.length };
+    return { dp, trips: decided ? [decided] : trips, all: trips, decided, voted: vs.length, out, tied: !decided && out === 0 && leaders.length > 1 };
   }
 
   // April as a scorecard-style month: the trip is one sand band, festivals a thin ochre rule with the name under it.
@@ -940,10 +955,10 @@ details.lbt .lbrow::after { content: ""; display: none; }
         el('div', { class: 'trips' },
           st.dp && !st.decided ? el('article', { class: 'tripcard vote' },
             el('h3', null, 'Pick the weekend'),
-            el('p', { class: 'days' }, `Vote in Polls. The first weekend to ${st.dp.confirmAt} of ${model.people.length} votes is locked in.`),
+            el('p', { class: 'days' }, st.tied ? 'Tied with everyone in. Jack makes the call.' : `${st.voted} of ${model.people.length} have answered. Pick every weekend you can make. It locks in once the lead can't be caught.`),
             el('ul', { class: 'wopts' }, st.all.map(t => el('li', { class: t.lead ? 'leading' : null },
               el('span', { class: 'wo-d' }, el('b', null, t.w.label), t.lead ? el('span', { class: 'wo-tag' }, 'Leading') : null),
-              el('span', { class: 'wo-v' }, t.voters.length ? stack(t.voters, 5) : null, el('span', { class: 'wo-n' }, `${t.voters.length}`))))),
+              el('span', { class: 'wo-n' }, `${t.voters.length}`), roll(t.voters)))),
             el('a', { class: 'btn small', href: '#polls' }, 'Vote in Polls')) : null,
           model.live.map(w => {
             const by = k => w.cells.filter(c => c.key === k).map(c => model.shown(c.person));
@@ -1414,28 +1429,32 @@ details.lbt .lbrow::after { content: ""; display: none; }
   let polls = { list: [], votes: [] }, pollsText = null, pollsLoaded = false;
   async function loadPolls() {
     try {
-      const [list, votes] = await Promise.all([api('bp_polls?select=id,question,options,created_by,created_at&order=id.desc'), apiAll('bp_votes?select=poll_id,voter,choice')]);
+      const [list, votes] = await Promise.all([api('bp_polls?select=id,question,options,multi,created_by,created_at&order=id.desc'), apiAll('bp_votes?select=poll_id,voter,choices')]);
       pollsLoaded = true;
       const t = JSON.stringify([list, votes]);
       if (t === pollsText) return false;
       pollsText = t; polls = { list, votes }; return true;
     } catch (e) { console.warn('Polls not loaded', e); return false; }
   }
-  async function vote(poll, choice) {
-    const mine = polls.votes.find(v => v.poll_id === poll.id && v.voter === me);
-    const before = mine ? mine.choice : null;
-    if (mine) mine.choice = choice; else polls.votes.push({ poll_id: poll.id, voter: me, choice });
-    renderPolls();
+  const picksOf = (pollId, who) => { const v = polls.votes.find(x => x.poll_id === pollId && x.voter === who); return v ? v.choices : []; };
+  const pickedBy = (pollId, i) => polls.votes.filter(v => v.poll_id === pollId && v.choices.includes(i)).map(v => v.voter);
+  const votersOf = pollId => polls.votes.filter(v => v.poll_id === pollId && v.choices.length).map(v => v.voter);
+  // Tap an option: single-pick polls switch your pick; pick-all-that-work polls toggle it on or off.
+  async function vote(poll, i) {
+    const before = picksOf(poll.id, me).slice();
+    const next = poll.multi ? (before.includes(i) ? before.filter(x => x !== i) : [...before, i].sort((a, b) => a - b)) : (before.length === 1 && before[0] === i ? [] : [i]);
+    const setLocal = ch => { const v = polls.votes.find(x => x.poll_id === poll.id && x.voter === me); if (v) v.choices = ch; else polls.votes.push({ poll_id: poll.id, voter: me, choices: ch }); };
+    setLocal(next); renderPolls(); renderHome();
     try {
-      await api('bp_votes', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', body: { poll_id: poll.id, voter: me, choice } });
-      pollsText = null; renderHome();
+      await api('bp_votes', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', body: { poll_id: poll.id, voter: me, choices: next } });
+      pollsText = null;
     } catch (e) {
-      const m = polls.votes.find(v => v.poll_id === poll.id && v.voter === me);
-      if (before == null) polls.votes = polls.votes.filter(v => v !== m); else m.choice = before;
-      renderPolls();
-      toast("Your vote didn't save. Check your connection.", { label: 'Retry', run: () => vote(poll, choice) });
+      setLocal(before); renderPolls(); renderHome();
+      toast("Your vote didn't save. Check your connection.", { label: 'Retry', run: () => vote(poll, i) });
     }
   }
+  // All 15 faces, greyed out until that guy picks this option.
+  const roll = picked => el('span', { class: 'roll', 'aria-hidden': 'true' }, people().map(p => { const f = face(p); if (!picked.includes(p)) f.classList.add('off'); return f; }));
   function renderPolls() {
     const box = $('polls');
     if (!box || !lastModel) return;
@@ -1446,22 +1465,23 @@ details.lbt .lbrow::after { content: ""; display: none; }
       return;
     }
     put(box, add, el('div', { class: 'polls' }, polls.list.map(p => {
-      const vs = polls.votes.filter(v => v.poll_id === p.id);
-      const voters = new Set(vs.map(v => v.voter));
-      const maxN = Math.max(1, ...p.options.map((_, i) => vs.filter(v => v.choice === i).length));
-      const myChoice = vs.find(v => v.voter === me);
+      const voters = new Set(votersOf(p.id));
+      const counts = p.options.map((_, i) => pickedBy(p.id, i).length);
+      const maxN = Math.max(1, ...counts);
+      const mine = picksOf(p.id, me);
       const waiting = people().filter(x => !voters.has(x));
       const when = new Date(p.created_at);
-      return el('article', { class: 'poll', data: { poll: p.id } },
+      return el('article', { class: `poll${p.multi ? ' multi' : ''}`, data: { poll: p.id } },
         el('h3', null, p.question),
-        el('p', { class: 'pm' }, `${shownName(p.created_by)} \u00b7 ${MON[when.getMonth()]} ${when.getDate()} \u00b7 ${vs.length} ${plural(vs.length, 'vote', 'votes')}`),
+        el('p', { class: 'pm' }, `${shownName(p.created_by)}, ${MON[when.getMonth()]} ${when.getDate()}. ${voters.size} of ${people().length} voted.${p.multi && !/pick all/i.test(p.question) ? ' Pick all that work.' : ''}`),
         el('ul', { class: 'opts' }, p.options.map((o, i) => {
-          const who = vs.filter(v => v.choice === i).map(v => v.voter).sort((a, b) => people().indexOf(a) - people().indexOf(b));
-          const isMine = myChoice && myChoice.choice === i;
-          const b = el('button', { type: 'button', class: `opt${isMine ? ' mine' : ''}`, 'aria-pressed': String(!!isMine) },
+          const who = pickedBy(p.id, i);
+          const isMine = mine.includes(i);
+          const b = el('button', { type: 'button', class: `opt${isMine ? ' mine' : ''}`, 'aria-pressed': String(isMine), 'aria-label': `${o}, ${who.length} ${plural(who.length, 'vote', 'votes')}${who.length ? `: ${who.map(shownName).join(', ')}` : ''}` },
             el('span', { class: 'fill', style: `width:${Math.round(who.length / maxN * 100)}%` }),
             el('span', { class: 'ol' }, el('span', { class: 'ck', 'aria-hidden': 'true' }), el('span', null, o)),
-            el('span', { class: 'or' }, who.length ? stack(who, 4) : null, el('span', { class: 'n' }, String(who.length))));
+            el('span', { class: 'or' }, el('span', { class: 'n' }, String(who.length))),
+            roll(who));
           b.onclick = () => needMe(() => vote(p, i));
           return el('li', null, b);
         })),
@@ -1476,6 +1496,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
     const addOpt = el('button', { type: 'button', class: 'linkbtn' }, '+ Add an option');
     addOpt.onclick = () => { if (opts.length < 6) { opts.push(el('input', { class: 'inp', type: 'text', maxlength: '60', placeholder: `Option ${opts.length + 1}` })); paint(); opts[opts.length - 1].focus(); } addOpt.hidden = opts.length >= 6; };
     paint();
+    const multi = el('input', { type: 'checkbox', id: 'pmulti' });
     const errBox = el('p', { class: 'err', hidden: true });
     const post = el('button', { type: 'button', class: 'btn block' }, 'Post poll');
     post.onclick = async () => {
@@ -1484,14 +1505,15 @@ details.lbt .lbrow::after { content: ""; display: none; }
       if (options.length < 2) { errBox.textContent = 'Add at least 2 options.'; errBox.hidden = false; return; }
       post.disabled = true; post.textContent = 'Posting...';
       try {
-        await api('bp_polls', { method: 'POST', body: { question, options, created_by: me } });
+        await api('bp_polls', { method: 'POST', body: { question, options, multi: multi.checked, created_by: me } });
         await loadPolls(); renderPolls(); renderHome(); closeSheet(); toast('Poll posted.');
       } catch (e) {
         errBox.textContent = `Couldn't post it (${e.message}). Try again.`; errBox.hidden = false;
         post.disabled = false; post.textContent = 'Post poll';
       }
     };
-    openSheet('New poll', () => ({ body: [errBox, el('label', { class: 'fld' }, el('span', null, 'Question'), q), el('div', { class: 'fld' }, el('span', null, 'Options'), list, addOpt)], foot: post }));
+    openSheet('New poll', () => ({ body: [errBox, el('label', { class: 'fld' }, el('span', null, 'Question'), q), el('div', { class: 'fld' }, el('span', null, 'Options'), list, addOpt),
+      el('label', { class: 'chk', for: 'pmulti' }, multi, el('span', null, 'Let guys pick more than one'))], foot: post }));
     setTimeout(() => q.focus(), 50);
   }
 
@@ -1509,7 +1531,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
     } else g.textContent = 'Leaderboard and team scorecards';
     const p = $('sum-polls');
     if (polls.list.length) {
-      const open = me ? polls.list.filter(x => !polls.votes.some(v => v.poll_id === x.id && v.voter === me)).length : 0;
+      const open = me ? polls.list.filter(x => !picksOf(x.id, me).length).length : 0;
       put(p, `${polls.list.length} ${plural(polls.list.length, 'poll', 'polls')}`, open ? [' \u00b7 ', el('b', null, `${open} waiting on you`)] : '');
     } else p.textContent = 'Vote on the plans';
   }
@@ -1584,7 +1606,7 @@ details.lbt .lbrow::after { content: ""; display: none; }
     $('updated').textContent = when && !isNaN(when) ? `Updated ${fmt(when)}` : `Updated, last checked ${fmt(new Date())}`;
   }
 
-  const BUILD = '45';
+  const BUILD = '46';
   let lastModel = null;
   let lastText = null, hasShown = false, busy = false;
   async function refresh() {

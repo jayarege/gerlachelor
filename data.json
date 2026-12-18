@@ -1,5 +1,5 @@
 {
-  "build": "45",
+  "build": "46",
   "title": "The Gerlachelor Party",
   "showMonth": "2027-04",
   "tripStartsDaysBeforeSat": 2,
@@ -544,7 +544,6 @@
     "options": [
       "2027-04-10",
       "2027-04-17"
-    ],
-    "confirmAt": 8
+    ]
   }
 }
