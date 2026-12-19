@@ -1,5 +1,5 @@
 {
-  "build": "65",
+  "build": "66",
   "title": "The Gerlachelor Party",
   "showMonth": "2027-04",
   "tripStartsDaysBeforeSat": 2,
@@ -54,7 +54,7 @@
     "Tiegen": "headshots/tiegen.webp",
     "Brian": "headshots/brian-2.webp",
     "Josh": "headshots/josh.webp",
-    "Bones": "headshots/bones.webp"
+    "Bones": "headshots/bones-2.webp"
   },
   "cutouts": {
     "Chad": "cutouts/chad.webp",
@@ -71,7 +71,7 @@
     "Tiegen": "cutouts/tiegen.webp",
     "Brian": "cutouts/brian-2.webp",
     "Josh": "cutouts/josh.webp",
-    "Bones": "cutouts/bones.webp"
+    "Bones": "cutouts/bones-2.webp"
   },
   "schools": {
     "sdsu": {
