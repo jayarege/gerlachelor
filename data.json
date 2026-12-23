@@ -1,5 +1,5 @@
 {
-  "build": "66",
+  "build": "67",
   "title": "The Gerlachelor Party",
   "showMonth": "2027-04",
   "tripStartsDaysBeforeSat": 2,
@@ -554,11 +554,8 @@
     }
   ],
   "tripSat": "2027-04-17",
-  "datePoll": {
-    "id": 3,
-    "options": [
-      "2027-04-10",
-      "2027-04-17"
-    ]
-  }
+  "closedPolls": [
+    3
+  ],
+  "lockNote": "Locked in by vote, 13 of 15."
 }
